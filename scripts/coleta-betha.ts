@@ -9,11 +9,11 @@
  *
  * Uma sincronização por ano (origem betha:<portal>:34845:<ano>). Cada ano só é publicado se o nº de
  * linhas únicas for igual ao total que a API informa. Se TODOS os anos pedidos fecharem, as cargas
- * anteriores de empenhos Betha do município (inclusive a do legado) deixam de ser publicadas — por
+ * anteriores de empenhos DO MESMO PORTAL deixam de ser publicadas — por
  * isso rode sempre com todos os anos que devem ficar visíveis.
  */
 import { createHash } from "node:crypto";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { BETHA_VERSAO, CONSULTA_EMPENHOS, ClienteBetha, mapearEmpenhoBetha } from "../packages/core/src/conectores/betha.ts";
@@ -27,14 +27,18 @@ const { values: a } = parseArgs({
     consulta: { type: "string", default: String(CONSULTA_EMPENHOS) },
     anos: { type: "string", default: "2024,2025,2026" },
     saida: { type: "string" },
+    entidade: { type: "string" }, // nome usado quando o portal não devolve a entidade (padrão: nome oficial do portal)
   },
 });
 const PORTAL = a.portal!;
 const IBGE = Number(a.ibge);
 const CONSULTA = Number(a.consulta);
 if (!/^\d{7}$/.test(a.ibge!) || !CONSULTA) throw new Error("--ibge precisa ter 7 dígitos e --consulta um número");
-a.saida ??= IBGE === 4204608 ? "data/seed_criciuma_betha.sql" : `data/seed_${IBGE}_betha.sql`;
+const SLUG = PORTAL.replace(/[^A-Za-z0-9]/g, "").slice(0, 8);
+a.saida ??= PORTAL === "n4W91vnHptoBkiHKAxioOA==" ? "data/seed_criciuma_betha.sql" : `data/seed_${IBGE}_${SLUG}_betha.sql`;
 const FONTE = `https://transparencia.betha.cloud/#/${PORTAL}/consulta/${CONSULTA}`;
+const NOME_PORTAL = a.entidade ?? (JSON.parse(readFileSync(join(import.meta.dirname, "portais-betha-sc.json"), "utf8")).portais as { portal: string; nome: string }[])
+  .find((p) => p.portal === PORTAL)?.nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
 const raiz = join(import.meta.dirname, "..");
 const hoje = new Date().toLocaleDateString("sv-SE");
 const cli = new ClienteBetha(PORTAL, 300, (s) => console.error(s));
@@ -53,9 +57,10 @@ for (const ano of a.anos!.split(",").map(Number)) {
   // Critério: ids únicos (sem repetição) = total que a API informa (sem perda). Avisos de paginação ficam registrados.
   const ok = linhas.length === esperado && esperado > 0;
   todosOk &&= ok;
-  const sid = `betha-${IBGE}-empenhos-${ano}-${hoje}`;
+  // Prefeitura e Câmara da mesma cidade têm o mesmo IBGE: o portal entra no id (a prefeitura de Criciúma mantém o formato antigo).
+  const sid = PORTAL === "n4W91vnHptoBkiHKAxioOA==" ? `betha-${IBGE}-empenhos-${ano}-${hoje}` : `betha-${IBGE}-${SLUG}-empenhos-${ano}-${hoje}`;
   ids.push(sid);
-  const ms = linhas.map(mapearEmpenhoBetha);
+  const ms = linhas.map(mapearEmpenhoBetha).map((m) => (m.entidade.startsWith("(não informada") && NOME_PORTAL ? { ...m, entidade: NOME_PORTAL } : m));
   const pago = ms.reduce((s, m) => s + m.valor_pago, 0);
   sql.push(sqlSincronizacao({
     id: sid, conector_id: "betha", conector_versao: BETHA_VERSAO, municipio_ibge: IBGE, conjunto: "empenhos",
@@ -71,7 +76,7 @@ for (const ano of a.anos!.split(",").map(Number)) {
 }
 if (todosOk) {
   sql.push(`UPDATE sincronizacoes SET publicada = 0 WHERE conector_id = 'betha' AND conjunto = 'empenhos' AND municipio_ibge = ${IBGE}` +
-    ` AND id NOT IN (${ids.map(q).join(", ")});`);
+    ` AND origem LIKE ${q(`betha:${PORTAL}:%`)} AND id NOT IN (${ids.map(q).join(", ")});`);
   // Limite de 500 MB do D1 Free: linhas de cargas substituídas saem da prata (o bruto segue no bronze).
   sql.push(`DELETE FROM empenhos WHERE sinc_id IN (SELECT id FROM sincronizacoes WHERE publicada = 0 AND conector_id = 'betha'` +
     ` AND conjunto = 'empenhos' AND municipio_ibge = ${IBGE});`);

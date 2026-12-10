@@ -1,0 +1,2705 @@
+{
+"_leia": "Todos os portais de transparência Betha de SC (lista pública da própria Betha, 2026-12-10). Endereço: https://transparencia.betha.cloud/#/<portal>",
+"portais": [
+{
+"municipio": "Abdon Batista",
+"ibge": 4200051,
+"nome": "Câmara Municipal Abdon Batista",
+"portal": "zGMBIFjERq9GoD5qnYNaYQ=="
+},
+{
+"municipio": "Abdon Batista",
+"ibge": 4200051,
+"nome": "Município de Abdon Batista",
+"portal": "SBT3IItGYwyL2QDNqpv59A=="
+},
+{
+"municipio": "Alfredo Wagner",
+"ibge": 4200705,
+"nome": "CÂMARA MUNICIPAL ALFREDO WAGNER",
+"portal": "UnsG5XuuoBixbrD6_V-FpA=="
+},
+{
+"municipio": "Alfredo Wagner",
+"ibge": 4200705,
+"nome": "PREFEITURA MUNICIPAL DE ALFREDO WAGNER",
+"portal": "uHVt9wqXK4eq7VCwE292jA=="
+},
+{
+"municipio": "Anchieta",
+"ibge": 4200804,
+"nome": "CÂMARA MUNICIPAL DE ANCHIETA",
+"portal": "mAhdTJAH-oPQx7vanzXVSA=="
+},
+{
+"municipio": "Anchieta",
+"ibge": 4200804,
+"nome": "HOSPITAL MUNICIPAL ANCHIETENSE",
+"portal": "FZ0S3MzZgYtOZEumTvzW3w=="
+},
+{
+"municipio": "Anchieta",
+"ibge": 4200804,
+"nome": "PREFEITURA MUNICIPAL DE ANCHIETA",
+"portal": "CqAliud7q-WzKfYa-8nsQQ=="
+},
+{
+"municipio": "Angelina",
+"ibge": 4200903,
+"nome": "CÂMARA MUNICIPAL DE ANGELINA",
+"portal": "lZ1d0MX7UMoxAqlHEfTarQ=="
+},
+{
+"municipio": "Angelina",
+"ibge": 4200903,
+"nome": "INSTITUTO DE PREV. SOCIAL SERV. PUBLICOS ANGELINA",
+"portal": "33BeD7cJ4NS8lNUKfazhDA=="
+},
+{
+"municipio": "Angelina",
+"ibge": 4200903,
+"nome": "PREFEITURA MUNICIPAL DE ANGELINA",
+"portal": "4mvF4jkoDRh30K80ELbs5g=="
+},
+{
+"municipio": "Anitápolis",
+"ibge": 4201109,
+"nome": "Município de Anitápolis",
+"portal": "2OCUR6obVTy8GTXEwZ7N1A=="
+},
+{
+"municipio": "Antônio Carlos",
+"ibge": 4201208,
+"nome": "Município de Antônio Carlos",
+"portal": "q_R-5YOqyl8aeSrTTyBQuw=="
+},
+{
+"municipio": "Armazém",
+"ibge": 4201505,
+"nome": "Câmara Municipal de Vereadores de Armazém - SC",
+"portal": "BgOZ2C4kWF24Qb86aHLihg=="
+},
+{
+"municipio": "Armazém",
+"ibge": 4201505,
+"nome": "Município de Armazém - SC",
+"portal": "0yTcKjlMn5houAMFfomAZg=="
+},
+{
+"municipio": "Atalanta",
+"ibge": 4201802,
+"nome": "CÂMARA DE VEREADORES DE ATALANTA",
+"portal": "0kn5wB1flSEW3s6zaa-aRw=="
+},
+{
+"municipio": "Atalanta",
+"ibge": 4201802,
+"nome": "PREFEITURA MUNICIPAL DE ATALANTA",
+"portal": "r8CzjYb6SH0KKXylA8y9_g=="
+},
+{
+"municipio": "Balneário Arroio do Silva",
+"ibge": 4201950,
+"nome": "CAMARA MUNICIPAL DE BALNEARIO ARROIO DO SILVA",
+"portal": "c5XgFPrB645BU07UANnLFw=="
+},
+{
+"municipio": "Balneário Gaivota",
+"ibge": 4202073,
+"nome": "CAMARA MUNICIPAL DE BALNEARIO GAIVOTA",
+"portal": "PlgjLmjkt2pPfwDeQAcOqA=="
+},
+{
+"municipio": "Balneário Gaivota",
+"ibge": 4202073,
+"nome": "Município de Balneário Gaivota",
+"portal": "LLL0P0o_xuzlF0HbhRul5w=="
+},
+{
+"municipio": "Balneário Rincão",
+"ibge": 4220000,
+"nome": "Câmara Municipal de Balneário Rincão",
+"portal": "LccVz9wonHMh0cabf92kxg=="
+},
+{
+"municipio": "Balneário Rincão",
+"ibge": 4220000,
+"nome": "Município de Balneário Rincão",
+"portal": "RKnJOJYwtLqFoxpLQvqz1w=="
+},
+{
+"municipio": "Bandeirante",
+"ibge": 4202081,
+"nome": "Câmara Municipal de Bandeirante",
+"portal": "uPFt8zdZEISIxsTAiWYhgg=="
+},
+{
+"municipio": "Bandeirante",
+"ibge": 4202081,
+"nome": "Fundo Municipal Assist. Social Bandeirante",
+"portal": "HNf3hxqreifCNPN3iuB_Vw=="
+},
+{
+"municipio": "Bandeirante",
+"ibge": 4202081,
+"nome": "Fundo Municipal Saúde Bandeirante",
+"portal": "yHAzzr5W4BGgNMcxZ9R0yA=="
+},
+{
+"municipio": "Bandeirante",
+"ibge": 4202081,
+"nome": "Prefeitura Municipal Bandeirante",
+"portal": "TqwHseRWXh7sssJxVVSLEA=="
+},
+{
+"municipio": "Bela Vista do Toldo",
+"ibge": 4202131,
+"nome": "CÂMARA DE VEREADORES DE BELA VISTA DO TOLDO",
+"portal": "PtZNHA6L0wrFpZf-Nf4IAQ=="
+},
+{
+"municipio": "Bela Vista do Toldo",
+"ibge": 4202131,
+"nome": "PREFEITURA MUNICIPAL DE BELA VISTA DO TOLDO",
+"portal": "jzH_jllWQcs1kEFpgF4iaQ=="
+},
+{
+"municipio": "Belmonte",
+"ibge": 4202156,
+"nome": "Câmara Municipal Belmonte",
+"portal": "LueLf7q9RyBDFV_o0-phnA=="
+},
+{
+"municipio": "Belmonte",
+"ibge": 4202156,
+"nome": "Fundo Municipal Saúde Belmonte",
+"portal": "Vjc29WAx9QkHKaN86gyxmw=="
+},
+{
+"municipio": "Belmonte",
+"ibge": 4202156,
+"nome": "Município de Belmonte",
+"portal": "DTsZl1F0jqvj4jWV8vXL5Q=="
+},
+{
+"municipio": "Betha Sistemas Ltda",
+"ibge": 1000001,
+"nome": "BETHA DEMONSTRAÇÃO CLOUD",
+"portal": "wwQ1Ar_XsP8BWgMnCr_8bw=="
+},
+{
+"municipio": "Betha Sistemas Ltda",
+"ibge": 1000001,
+"nome": "BETHA SISTEMAS ESTRATEGIA DE PRODUTOS",
+"portal": "P3UbW0cL_Wx_rg_YBATw-A=="
+},
+{
+"municipio": "Betha Sistemas Ltda",
+"ibge": 1000001,
+"nome": "BETHA TESTE CONVERSAO - CM GALVÃO",
+"portal": "bGLmYTURThCFtJRLwCS6hw=="
+},
+{
+"municipio": "Betha Sistemas Ltda",
+"ibge": 1000001,
+"nome": "CMM SISTEMAS - APRESENTAÇÃO",
+"portal": "4CZ95PKKblU9jHkLNeWL-w=="
+},
+{
+"municipio": "Betha Sistemas Ltda",
+"ibge": 1000001,
+"nome": "DAS Extensões",
+"portal": "Jn0NcIlMv0CSxUL7U6rcMw=="
+},
+{
+"municipio": "Betha Sistemas Ltda",
+"ibge": 1000001,
+"nome": "ENTIDADE DEMONSTRAÇÃO CSM - SÃO PAULO",
+"portal": "8ibXAeaT-b2eNQhcd8UDSA=="
+},
+{
+"municipio": "Betha Sistemas Ltda",
+"ibge": 1000001,
+"nome": "PREFEITURA ARTEFATOS CONTÁBIL TESTES",
+"portal": "3h1prCqcN4sJ3ZQjaKc4tg=="
+},
+{
+"municipio": "Betha Sistemas Ltda",
+"ibge": 1000001,
+"nome": "Portal Modelo",
+"portal": "QGmf4ISDZ_CyYpzzeMJLmQ=="
+},
+{
+"municipio": "Betha Sistemas Ltda",
+"ibge": 1000001,
+"nome": "Portal Modelo de testes Betha Sistemas",
+"portal": "32h3y6F_vJe6uytdLONqvA=="
+},
+{
+"municipio": "Betha Sistemas Ltda",
+"ibge": 1000001,
+"nome": "Portal transparencia de testes do Suporte",
+"portal": "Oiqk3O5pb8-15iPpFUrk8g=="
+},
+{
+"municipio": "Bom Jardim da Serra",
+"ibge": 4202503,
+"nome": "MUNICÍPIO DE BOM JARDIM DA SERRA",
+"portal": "Gp6QOwoIvUYbyiLk4WaSbA=="
+},
+{
+"municipio": "Bom Jesus",
+"ibge": 4202537,
+"nome": "Câmara Municipal Bom Jesus",
+"portal": "bTs4FKfpEL1bmcgCTGdnVQ=="
+},
+{
+"municipio": "Bom Jesus",
+"ibge": 4202537,
+"nome": "Fundo Municipal Saúde Bom Jesus - Ambiente de Testes",
+"portal": "P1Uq0lsYnI2dsgcaE3ER8g=="
+},
+{
+"municipio": "Bom Jesus",
+"ibge": 4202537,
+"nome": "Município de Bom Jesus/SC",
+"portal": "GyrdaPVuWFrqyWkB4ok_yg=="
+},
+{
+"municipio": "Braço do Norte",
+"ibge": 4202800,
+"nome": "CAMARA MUNICIPAL DE BRACO DO NORTE",
+"portal": "FXlHq06-i46KC4cotua7vA=="
+},
+{
+"municipio": "Braço do Norte",
+"ibge": 4202800,
+"nome": "PREFEITURA MUNICIPAL DE BRAÇO DO NORTE",
+"portal": "t8tRxaCxnprOrx3wT4j9Rg=="
+},
+{
+"municipio": "Braço do Trombudo",
+"ibge": 4202859,
+"nome": "Câmara Municipal de Braço do Trombudo - SC",
+"portal": "mJzLRWQ9MamRctS4T_S8lQ=="
+},
+{
+"municipio": "Braço do Trombudo",
+"ibge": 4202859,
+"nome": "PORTAL DA TRANSPARÊNCIA - BRAÇO DO TROMBUDO",
+"portal": "-Mpj4zJCriOkR50jsp3KIg=="
+},
+{
+"municipio": "Brunópolis",
+"ibge": 4202875,
+"nome": "Câmara Municipal de Brunópolis",
+"portal": "Ab58hgQamQlhOVAqV97F8Q=="
+},
+{
+"municipio": "Brunópolis",
+"ibge": 4202875,
+"nome": "MUNICÍPIO DE BRUNÓPOLIS",
+"portal": "h9opAOPWIIumamBvGtPAfg=="
+},
+{
+"municipio": "Campo Alegre",
+"ibge": 4203303,
+"nome": "CÂMARA MUNICIPAL DE CAMPO ALEGRE/SC",
+"portal": "-Se_ZUzUsiWhwyXGjnCmqw=="
+},
+{
+"municipio": "Campo Alegre",
+"ibge": 4203303,
+"nome": "MUNICÍPIO DE CAMPO ALEGRE",
+"portal": "itEb4F9KMBth05d-ZL0kjA=="
+},
+{
+"municipio": "Campo Belo do Sul",
+"ibge": 4203402,
+"nome": "Câmara Municipal de Campo Belo do Sul",
+"portal": "nmqPl9pc9bC2j2UHQCmkrg=="
+},
+{
+"municipio": "Campo Belo do Sul",
+"ibge": 4203402,
+"nome": "Município de Campo Belo do Sul",
+"portal": "fUXD39uQ_M-fkphr-lPKXw=="
+},
+{
+"municipio": "Campo Erê",
+"ibge": 4203501,
+"nome": "Consórcio da Região do Rio Sargento de Integração Municipal - CRESIM",
+"portal": "RIiTpIxisbYdDzqb4bF46w=="
+},
+{
+"municipio": "Campos Novos",
+"ibge": 4203600,
+"nome": "MUNICÍPIO DE CAMPOS NOVOS",
+"portal": "NleVznPTsKNIRWqyA3h2Zw=="
+},
+{
+"municipio": "Campos Novos",
+"ibge": 4203600,
+"nome": "SAMAE - SERV. AUT. MUN. ÁGUA E ESGOTO CAMPOS NOVOS",
+"portal": "dX1nD1vTWJVEtJGYgGY8LA=="
+},
+{
+"municipio": "Canelinha",
+"ibge": 4203709,
+"nome": "CÂMARA MUNICIPAL DE VEREADORES DE CANELINHA",
+"portal": "UbuglZu7itmE4U_9VbdXhA=="
+},
+{
+"municipio": "Canelinha",
+"ibge": 4203709,
+"nome": "FUNDAÇÃO HOSPITALAR MUNICIPAL DE CANELINHA",
+"portal": "qQ7F7G2_wkPQeGjFtBX8rA=="
+},
+{
+"municipio": "Canelinha",
+"ibge": 4203709,
+"nome": "FUNDO MUNICIPAL DE SAUDE DE CANELINHA",
+"portal": "5rFjcTvnvQ9fS12q7k1R5g=="
+},
+{
+"municipio": "Canelinha",
+"ibge": 4203709,
+"nome": "PREFEITURA MUNICIPAL DE CANELINHA",
+"portal": "OQRNbfbvXFhKmEySLlliRQ=="
+},
+{
+"municipio": "Canelinha",
+"ibge": 4203709,
+"nome": "SERV. MUN. DE AGUA INFRA ESTR E SAN. DE CANELINHA",
+"portal": "TwwsQ-ERgb_IQTI74ExTkA=="
+},
+{
+"municipio": "Capinzal",
+"ibge": 4203907,
+"nome": "CONSÓRCIO INTERMUNICIPAL ABRIGO CASA LAR - CIALAR - Ambiente de Testes",
+"portal": "veQPy23_lDwCb3Ez9d6IYw=="
+},
+{
+"municipio": "Capinzal",
+"ibge": 4203907,
+"nome": "Consórcio Intermunicipal Saneamento Ambiental - CISAM  Meio Oeste",
+"portal": "I-rJsSt-s7mZ4SL0kTG-hQ=="
+},
+{
+"municipio": "Capinzal",
+"ibge": 4203907,
+"nome": "CÂMARA MUNICIPAL CAPINZAL",
+"portal": "gybBjP_7IX1UCcnL_6dtlw=="
+},
+{
+"municipio": "Capinzal",
+"ibge": 4203907,
+"nome": "FUNDAÇÃO MUNICIPAL ESPORTES CAPINZAL",
+"portal": "ON62_iESQWQGx1cegtHS4w=="
+},
+{
+"municipio": "Capinzal",
+"ibge": 4203907,
+"nome": "FUNDO MUNICIPAL ASSIST. SOCIAL CAPINZAL",
+"portal": "rj9ecki8sQB633KuzIbptQ=="
+},
+{
+"municipio": "Capinzal",
+"ibge": 4203907,
+"nome": "FUNDO MUNICIPAL CRIANÇA/ADOLESCENTE CAPINZAL",
+"portal": "D0ZT6aY4WvMSYLzN9BTR3w=="
+},
+{
+"municipio": "Capinzal",
+"ibge": 4203907,
+"nome": "FUNDO MUNICIPAL DO IDOSO DE CAPINZAL",
+"portal": "kqvEsa6JEUoAJZcGGHATDw=="
+},
+{
+"municipio": "Capinzal",
+"ibge": 4203907,
+"nome": "FUNDO MUNICIPAL HABITAÇÃO CAPINZAL",
+"portal": "DP224Do-3bml_3vXk9BerQ=="
+},
+{
+"municipio": "Capinzal",
+"ibge": 4203907,
+"nome": "FUNDO MUNICIPAL MEIO AMBIENTE CAPINZAL",
+"portal": "f1Mto3vzbgaeekDMU5gehA=="
+},
+{
+"municipio": "Capinzal",
+"ibge": 4203907,
+"nome": "FUNDO MUNICIPAL SAÚDE CAPINZAL",
+"portal": "RMNXY3nYPIp9IGpeJ585-w=="
+},
+{
+"municipio": "Capinzal",
+"ibge": 4203907,
+"nome": "PREFEITURA MUNICIPAL DE CAPINZAL",
+"portal": "LDK6T1HiKov4LgLrsF1erg=="
+},
+{
+"municipio": "Capinzal",
+"ibge": 4203907,
+"nome": "SIMAE - SERVIÇO INTERMUNICIPAL DE ÁGUA E ESGOTO DE CAPINZAL E OURO",
+"portal": "ORur5rVkW6-zf3pEMx4Oxg=="
+},
+{
+"municipio": "Capivari de Baixo",
+"ibge": 4203956,
+"nome": "CÂMARA MUNICIPAL DE CAPIVARI DE BAIXO",
+"portal": "5Tskgt_p2uVyXUIutfvmjw=="
+},
+{
+"municipio": "Capivari de Baixo",
+"ibge": 4203956,
+"nome": "MUNICÍPIO DE CAPIVARI DE BAIXO",
+"portal": "WoX7ri29kYSfRHb2NutHSA=="
+},
+{
+"municipio": "Celso Ramos",
+"ibge": 4204152,
+"nome": "CÂMARA MUNICIPAL DE CELSO RAMOS",
+"portal": "rNcv4rAgbo0IfElc-O0sxg=="
+},
+{
+"municipio": "Celso Ramos",
+"ibge": 4204152,
+"nome": "MUNICÍPIO DE CELSO RAMOS",
+"portal": "vkYLlS1dGLLm9jX7pR6L9g=="
+},
+{
+"municipio": "Chapecó",
+"ibge": 4204202,
+"nome": "BETHA CHAPECÓ DEMONSTRAÇÃO",
+"portal": "ZO1oO5ush-ifW4cz10zQTA=="
+},
+{
+"municipio": "Chapecó",
+"ibge": 4204202,
+"nome": "BETHA TESTES",
+"portal": "cBaiCM2YaThn8eP996m0uA=="
+},
+{
+"municipio": "Chapecó",
+"ibge": 4204202,
+"nome": "CONSÓRCIO INTERMUNICIPAL DE DESENVOLVIMENTO ECONÔMICO SOCIAL E MEIO AMBIENTE - CIDEMA - CHAPECÓ/SC",
+"portal": "UCTn1DPxb900hAT1KTpeaQ=="
+},
+{
+"municipio": "Chapecó",
+"ibge": 4204202,
+"nome": "CONSÓRCIO PÚBLICO INTERFEDERATIVO DE SAÚDE DO OESTE DE SC",
+"portal": "6jvllaGQyFOWH1SFmbs8uQ=="
+},
+{
+"municipio": "Chapecó",
+"ibge": 4204202,
+"nome": "Consórcio Intermunicipal de Gerenciamento Ambiental - IBERE",
+"portal": "9XPQCtw6qZVoDi1PyLD2ZA=="
+},
+{
+"municipio": "Cocal do Sul",
+"ibge": 4204251,
+"nome": "MUNICÍPIO DE COCAL DO SUL",
+"portal": "qtu0z4J_77QAd8cuvwU9yw=="
+},
+{
+"municipio": "Concórdia",
+"ibge": 4204301,
+"nome": "CONS. INTER. GESTAO AMB. PART. DO ALTO URUGUAI",
+"portal": "7kEmLypCvT7TU3X0xa2EfQ=="
+},
+{
+"municipio": "Concórdia",
+"ibge": 4204301,
+"nome": "CONS. INTERM. SAUDE DO ALTO URUGUAI CATARINENSE",
+"portal": "_yqXizlcxAqJb5FKxVqy1A=="
+},
+{
+"municipio": "Cordilheira Alta",
+"ibge": 4204350,
+"nome": "MUNICÍPIO DE CORDILHEIRA ALTA",
+"portal": "U_tsaS4lV_xRP5qIKLZR0w=="
+},
+{
+"municipio": "Coronel Freitas",
+"ibge": 4204400,
+"nome": "FUNDO MUNICIPAL DE SAUDE DE CORONEL FREITAS",
+"portal": "YEjMvChsZtKY4v8sWL8GMg=="
+},
+{
+"municipio": "Coronel Freitas",
+"ibge": 4204400,
+"nome": "MUNICIPIO DE CORONEL FREITAS",
+"portal": "VwmWfeopd0uKrqFrp9QyVA=="
+},
+{
+"municipio": "Coronel Martins",
+"ibge": 4204459,
+"nome": "CAMARA MUNICIPAL DE CORONEL MARTINS",
+"portal": "hAB4UdfbcGkFxBlfeynzfQ=="
+},
+{
+"municipio": "Coronel Martins",
+"ibge": 4204459,
+"nome": "Fundo Municipal Saúde Coronel Martins",
+"portal": "n1vWdSbwzFLZOqUIcYNi3g=="
+},
+{
+"municipio": "Coronel Martins",
+"ibge": 4204459,
+"nome": "Município de Coronel Martins",
+"portal": "JCoEK_kli4fTlj-b9uKYww=="
+},
+{
+"municipio": "Correia Pinto",
+"ibge": 4204558,
+"nome": "Município de Correia Pinto - SC",
+"portal": "G2j06oPtMWz3cEPUkL7REg=="
+},
+{
+"municipio": "Criciúma",
+"ibge": 4204608,
+"nome": "Betha -Apoio-Serviço TESTES",
+"portal": "5Xtpcc7mThuMqjnDzH17YA=="
+},
+{
+"municipio": "Criciúma",
+"ibge": 4204608,
+"nome": "Consórcio Intermunicipal Multifinalitario da Amrec - CIM - AMREC - Criciúma/SC",
+"portal": "eLLnlr6VKFr7cUBClKBpUg=="
+},
+{
+"municipio": "Criciúma",
+"ibge": 4204608,
+"nome": "Consórcio Público Interfederativo de Saúde da AMREC - CISAMREC",
+"portal": "2GjaUPxcEq4KM4nzSPfCdw=="
+},
+{
+"municipio": "Criciúma",
+"ibge": 4204608,
+"nome": "CÂMARA MUNICIPAL DE CRICIÚMA",
+"portal": "jg9kPQozoYHFBWPJJH8PTw=="
+},
+{
+"municipio": "Criciúma",
+"ibge": 4204608,
+"nome": "Demonstração",
+"portal": "wkxNuKMPIZ1WwCmP3ii6Og=="
+},
+{
+"municipio": "Criciúma",
+"ibge": 4204608,
+"nome": "Demonstração Desenvolvimento B",
+"portal": "fE3KrBAcTf8yKZQy6_pk0w=="
+},
+{
+"municipio": "Criciúma",
+"ibge": 4204608,
+"nome": "Instituto Municipal de Seguridade Social dos Servidores Públicos de Criciúma - CRICIÚMAPREV",
+"portal": "xtm-oFnZ0bvw0RqYWghI0A=="
+},
+{
+"municipio": "Criciúma",
+"ibge": 4204608,
+"nome": "Prefeitura Municipal de Criciúma",
+"portal": "n4W91vnHptoBkiHKAxioOA=="
+},
+{
+"municipio": "Criciúma",
+"ibge": 4204608,
+"nome": "Suporte - Marcos Rocha Philippi",
+"portal": "7x1jBcOU-i76gTUjViIgXg=="
+},
+{
+"municipio": "Criciúma",
+"ibge": 4204608,
+"nome": "TESTE",
+"portal": "iJj2PsbvXG0K6HKEpL9VjA=="
+},
+{
+"municipio": "Cunhataí",
+"ibge": 4204756,
+"nome": "CÂMARA MUNICIPAL DE CUNHATAÍ",
+"portal": "Q1om3bWTciBJl8_H59YsAA=="
+},
+{
+"municipio": "Cunhataí",
+"ibge": 4204756,
+"nome": "MUNICÍPIO DE CUNHATAÍ",
+"portal": "1BUF8nhjRlY0m_x8lVs5lw=="
+},
+{
+"municipio": "Curitibanos",
+"ibge": 4204806,
+"nome": "CONSORCIO INTERM. DO CONTESTADO - COINCO",
+"portal": "ov62GmAWFydJr5T5QFDjoA=="
+},
+{
+"municipio": "Curitibanos",
+"ibge": 4204806,
+"nome": "CÂMARA MUNICIPAL DE CURITIBANOS",
+"portal": "Z0I0VUk31B5uKe2P1hrt9A=="
+},
+{
+"municipio": "Curitibanos",
+"ibge": 4204806,
+"nome": "Instituto de Previdência Social Servidores Públicos do Município de Curitibanos - Curitibanos/SC",
+"portal": "qTqPejDbYN6hR7UJkmsN5A=="
+},
+{
+"municipio": "Curitibanos",
+"ibge": 4204806,
+"nome": "MUNICÍPIO DE CURITIBANOS",
+"portal": "w5fChGyh0h5doNAJXONuGQ=="
+},
+{
+"municipio": "Descanso",
+"ibge": 4204905,
+"nome": "CÂMARA MUNICIPAL VEREADORES DESCANSO",
+"portal": "INCgLDu4NOQaxM8iWh6quA=="
+},
+{
+"municipio": "Descanso",
+"ibge": 4204905,
+"nome": "MUNICÍPIO DE DESCANSO",
+"portal": "sKdmp0176tbrSdpkCoxo7Q=="
+},
+{
+"municipio": "Dionísio Cerqueira",
+"ibge": 4205001,
+"nome": "CÂMARA MUNICIPAL DIONÍSIO CERQUEIRA",
+"portal": "Lg6hYqbLCNFbUAeS-HCkdQ=="
+},
+{
+"municipio": "Dionísio Cerqueira",
+"ibge": 4205001,
+"nome": "Fundo Municipal Saúde Dionísio Cerqueira",
+"portal": "hIYRxXA129UW3pK6pFpldw=="
+},
+{
+"municipio": "Dionísio Cerqueira",
+"ibge": 4205001,
+"nome": "Hospital Municipal Dionísio Cerqueira",
+"portal": "4Iy278sTxUnjt1wS8uAqTw=="
+},
+{
+"municipio": "Dionísio Cerqueira",
+"ibge": 4205001,
+"nome": "Prefeitura Municipal Dionísio Cerqueira",
+"portal": "QF0kCS_NbsOSuItN1x_GUg=="
+},
+{
+"municipio": "Dona Emma",
+"ibge": 4205100,
+"nome": "Câmara Municipal de Dona Emma",
+"portal": "1AxcXym_j1zvSaaUmqBe7g=="
+},
+{
+"municipio": "Dona Emma",
+"ibge": 4205100,
+"nome": "MUNICIPIO DE DONA EMMA",
+"portal": "MKKGBJQ18nSWHKbPDaohEg=="
+},
+{
+"municipio": "Entre Rios",
+"ibge": 4205175,
+"nome": "Câmara Municipal Entre Rios",
+"portal": "I-ZX06YXEI3ACMqkD2F1uA=="
+},
+{
+"municipio": "Entre Rios",
+"ibge": 4205175,
+"nome": "Fundo Municipal Saúde Entre Rios",
+"portal": "4aYWBxQOdpOznvTF_UTILA=="
+},
+{
+"municipio": "Entre Rios",
+"ibge": 4205175,
+"nome": "Municipio de Entre Rios",
+"portal": "mXvH5gq6SBQZ7_SKfrgGAg=="
+},
+{
+"municipio": "Ermo",
+"ibge": 4205191,
+"nome": "CAMARA MUNICIPAL DE ERMO",
+"portal": "oLaRjAQD4p2evOb7w1fLhA=="
+},
+{
+"municipio": "Ermo",
+"ibge": 4205191,
+"nome": "PREFEITURA MUNICIPAL DO ERMO",
+"portal": "fz2WAHmQxfalQ1lqkWH5qA=="
+},
+{
+"municipio": "Erval Velho",
+"ibge": 4205209,
+"nome": "Câmara Municipal de Vereadores de Erval Velho",
+"portal": "GQbRRqvofSOVVy-FGZEPvA=="
+},
+{
+"municipio": "Erval Velho",
+"ibge": 4205209,
+"nome": "Fundo Municipal de Saúde de Erval Velho - AMBIENTE DE TESTES",
+"portal": "-6o3WmeklJWtvVJAq9KcCw=="
+},
+{
+"municipio": "Erval Velho",
+"ibge": 4205209,
+"nome": "PREFEITURA MUNICIPAL DE ERVAL VELHO",
+"portal": "605h9YuJiBc29l9AqJ2VYw=="
+},
+{
+"municipio": "Faxinal dos Guedes",
+"ibge": 4205308,
+"nome": "Câmara Municipal Faxinal dos Guedes",
+"portal": "2AQTn3cMgbIShuHAcUbYGQ=="
+},
+{
+"municipio": "Faxinal dos Guedes",
+"ibge": 4205308,
+"nome": "Fundo Municipal Assistência Social Faxinal dos Guedes",
+"portal": "m1B_StmRL7zFB-hkg5BXrA=="
+},
+{
+"municipio": "Faxinal dos Guedes",
+"ibge": 4205308,
+"nome": "Fundo Municipal Saúde Faxinal dos Guedes",
+"portal": "7y7LLOWD0sAATRhiRkSR3g=="
+},
+{
+"municipio": "Faxinal dos Guedes",
+"ibge": 4205308,
+"nome": "PREFEITURA MUNICIPAL DE FAXINAL DOS GUEDES",
+"portal": "vZYTT8-KsAHQ5R_Sewx-6w=="
+},
+{
+"municipio": "Flor do Sertão",
+"ibge": 4205357,
+"nome": "Camara Municipal Flor do Sertão",
+"portal": "Wneh5c5O154VAH0pihEBQA=="
+},
+{
+"municipio": "Flor do Sertão",
+"ibge": 4205357,
+"nome": "PREFEITURA MUNICIPAL DE FLOR DO SERTÃO",
+"portal": "q7uHF-W0BgAY5Lt_PhSePw=="
+},
+{
+"municipio": "Florianópolis",
+"ibge": 4205407,
+"nome": "CIM - GRANDE FLORIANÓPOLIS",
+"portal": "Q7z1HC6sUvIa9HQ8nDdNqA=="
+},
+{
+"municipio": "Florianópolis",
+"ibge": 4205407,
+"nome": "CIS - GRANFPOLIS",
+"portal": "PB7AlUMM9hJQgaAzaeuYSw=="
+},
+{
+"municipio": "Formosa do Sul",
+"ibge": 4205431,
+"nome": "Câmara de Vereadores de Formosa do Sul",
+"portal": "vF-tyQFTi8B-uzp4jm0Dxw=="
+},
+{
+"municipio": "Formosa do Sul",
+"ibge": 4205431,
+"nome": "Fundo Municipal de Saúde de Formosa do Sul",
+"portal": "hePUlQse-V6rSmDXUMZR-w=="
+},
+{
+"municipio": "Formosa do Sul",
+"ibge": 4205431,
+"nome": "MUNICÍPIO DE FORMOSA DO SUL",
+"portal": "iNhnWvZBmql5FR5TTMQvog=="
+},
+{
+"municipio": "Forquilhinha",
+"ibge": 4205456,
+"nome": "Câmara Municipal de Vereadores de Forquilhinha",
+"portal": "DS6oBQJm3Zflwuv133w0-A=="
+},
+{
+"municipio": "Forquilhinha",
+"ibge": 4205456,
+"nome": "Portal da Transparência - Município de Forquilhinha",
+"portal": "YFfgynIaJpiC538_iw4kRQ=="
+},
+{
+"municipio": "Forquilhinha",
+"ibge": 4205456,
+"nome": "Suporte Betha - Testes Arrecadação",
+"portal": "05olkj-wUkrmHsqSFjYGCA=="
+},
+{
+"municipio": "Frei Rogério",
+"ibge": 4205555,
+"nome": "CAMARA MUNICIPAL DE FREI ROGERIO",
+"portal": "UT5DWqhtOqq3vOG6yeSIMg=="
+},
+{
+"municipio": "Frei Rogério",
+"ibge": 4205555,
+"nome": "FUNDO MUN. DE ASSIST. SOC. DE FREI ROGERIO",
+"portal": "RRBKr_rmro0BsdwpOijZOA=="
+},
+{
+"municipio": "Frei Rogério",
+"ibge": 4205555,
+"nome": "FUNDO MUN. DE INFANC. ADOLESC. DE FREI ROGERIO",
+"portal": "x84CTms8E8a9zYp0G5VtSw=="
+},
+{
+"municipio": "Frei Rogério",
+"ibge": 4205555,
+"nome": "FUNDO MUN. DE SAUDE DE FREI ROGERIO",
+"portal": "WB5OraB7pA7NldFzUtO_Xw=="
+},
+{
+"municipio": "Frei Rogério",
+"ibge": 4205555,
+"nome": "FUNDO MUN. DES. AGROPEC. DE FREI ROGERIO",
+"portal": "WSpUTMPTZwjg1pjzPTC2bw=="
+},
+{
+"municipio": "Frei Rogério",
+"ibge": 4205555,
+"nome": "FUNDO MUNICIPAL DE HABITACAO DE FREI ROGERIO",
+"portal": "rZbSoRTOHpaR98Odn7jpDQ=="
+},
+{
+"municipio": "Frei Rogério",
+"ibge": 4205555,
+"nome": "PREFEITURA MUNICIPAL DE FREI ROGERIO",
+"portal": "Q640iDe-9UnL70rwopZjkg=="
+},
+{
+"municipio": "Galvão",
+"ibge": 4205605,
+"nome": "Câmara Municipal de Galvão-SC",
+"portal": "9VYlXaSTs0xyjQg8fibKYg=="
+},
+{
+"municipio": "Galvão",
+"ibge": 4205605,
+"nome": "Fundo Municipal Assist. Social Galvão - Ambiente de Testes",
+"portal": "KsO2D-a_jUa0mb0tqgwlYA=="
+},
+{
+"municipio": "Galvão",
+"ibge": 4205605,
+"nome": "Fundo Municipal Saúde Galvão - Ambiente de Testes",
+"portal": "sUoSYsbm0B_pl9-d9utlxQ=="
+},
+{
+"municipio": "Galvão",
+"ibge": 4205605,
+"nome": "Município de Galvão-SC",
+"portal": "vEllx6XlCgOTRK_8j3JbXw=="
+},
+{
+"municipio": "Governador Celso Ramos",
+"ibge": 4206009,
+"nome": "CÂMARA MUNICIPAL DE GOVERNADOR CELSO RAMOS",
+"portal": "oDARu3zsAsLqNJdv0VL2pQ=="
+},
+{
+"municipio": "Governador Celso Ramos",
+"ibge": 4206009,
+"nome": "PREFEITURA MUNICIPAL DE GOVERNADOR CELSO RAMOS",
+"portal": "Z9ls-7OoEXYaB56gOELw9A=="
+},
+{
+"municipio": "Governador Celso Ramos",
+"ibge": 4206009,
+"nome": "SAMAE GOVERNADOR CELSO RAMOS",
+"portal": "wlFKLJ_zzmJp9igcITJ0bw=="
+},
+{
+"municipio": "Grão Pará",
+"ibge": 4206108,
+"nome": "Câmara Municipal de Grão Pará",
+"portal": "Oe4KXKQudEA4AwLs8xtuCA=="
+},
+{
+"municipio": "Grão Pará",
+"ibge": 4206108,
+"nome": "Município de Grão-Pará",
+"portal": "AwGIYCdl_mtiKHs69nXAwg=="
+},
+{
+"municipio": "Herval d'Oeste",
+"ibge": 4206702,
+"nome": "Câmara Municipal de Herval D'oeste/SC",
+"portal": "Gc4fEXJOZOlD3N4RVORfVw=="
+},
+{
+"municipio": "Herval d'Oeste",
+"ibge": 4206702,
+"nome": "Prefeitura Municipal Herval d'Oeste",
+"portal": "K5XEx1j6SceLDjlBYVysAg=="
+},
+{
+"municipio": "Ibiam",
+"ibge": 4206751,
+"nome": "CÂMARA MUNICIPAL DE IBIAM",
+"portal": "Na0aOC8hnuHhd3DYYidiqA=="
+},
+{
+"municipio": "Ibiam",
+"ibge": 4206751,
+"nome": "PREFEITURA MUNICIPAL DE IBIAM",
+"portal": "W38E4oEtfF29QOMOVUDTlA=="
+},
+{
+"municipio": "Ibicaré",
+"ibge": 4206801,
+"nome": "Câmara de Vereadores de Ibicaré",
+"portal": "2nFFE-a7W5Jj4f9vhibZnA=="
+},
+{
+"municipio": "Ibicaré",
+"ibge": 4206801,
+"nome": "MUNICÍPIO DE IBICARÉ",
+"portal": "MhCxx4OZJZI1RDy6x1Hw9g=="
+},
+{
+"municipio": "Ilhota",
+"ibge": 4207106,
+"nome": "CÂMARA MUNICIPAL DE ILHOTA",
+"portal": "M4Tg4MuvTfCK8YA1DUDrYg=="
+},
+{
+"municipio": "Ilhota",
+"ibge": 4207106,
+"nome": "FUNDACAO MUNICIPAL CULTURAL ILHOTA",
+"portal": "Ri1EY3iwLKwjCDAFjIz2AQ=="
+},
+{
+"municipio": "Ilhota",
+"ibge": 4207106,
+"nome": "FUNDO MUNICIPAL DE EDUCACAO DE ILHOTA",
+"portal": "Mgizjtd4D5Eg0nwa5QStxQ=="
+},
+{
+"municipio": "Ilhota",
+"ibge": 4207106,
+"nome": "FUNDO MUNICIPAL DE SAUDE DE ILHOTA",
+"portal": "AwWEZyaEqR2GOmB08I6P3Q=="
+},
+{
+"municipio": "Ilhota",
+"ibge": 4207106,
+"nome": "Fundação Municipal Esporte Ilhota",
+"portal": "8qGajHgKT__ZDYEpqQS81A=="
+},
+{
+"municipio": "Ilhota",
+"ibge": 4207106,
+"nome": "Fundo Municipal Assist. Social Ilhota",
+"portal": "0ronu1cgV09j-8k854escg=="
+},
+{
+"municipio": "Ilhota",
+"ibge": 4207106,
+"nome": "Fundo Municipal Infância/Adolescência Ilhota",
+"portal": "WEV8E1Hu4Vqt9s6THazftQ=="
+},
+{
+"municipio": "Ilhota",
+"ibge": 4207106,
+"nome": "INSTITUTO DE PREVIDENCIA MUNICIPAL DE ILHOTA",
+"portal": "YZ5WvlZYuf4CyuYN-LhYRA=="
+},
+{
+"municipio": "Ilhota",
+"ibge": 4207106,
+"nome": "PREFEITURA MUNICIPAL DE ILHOTA",
+"portal": "tIeel-46Hm8BHyGHkzQZkw=="
+},
+{
+"municipio": "Ilhota",
+"ibge": 4207106,
+"nome": "SAMAE ILHOTA",
+"portal": "btbEq0FQ8NsUEKMx9Q1uTg=="
+},
+{
+"municipio": "Imaruí",
+"ibge": 4207205,
+"nome": "CÂMARA MUNICIPAL DE IMARUI - SC",
+"portal": "0zt5siUWHcfKyBv7G2o3Rw=="
+},
+{
+"municipio": "Imaruí",
+"ibge": 4207205,
+"nome": "Laboratorio de Dexter",
+"portal": "VAiHAZPNwKdW2vynutf4MQ=="
+},
+{
+"municipio": "Imaruí",
+"ibge": 4207205,
+"nome": "PREFEITURA MUNICIPAL DE IMARUÍ",
+"portal": "N8S1E3qCejsQj8e45elFGA=="
+},
+{
+"municipio": "Imbuia",
+"ibge": 4207403,
+"nome": "CÂMARA MUNICIPAL DE IMBUIA - SC",
+"portal": "DTag-Cvhuj8uPysrYCUIoA=="
+},
+{
+"municipio": "Imbuia",
+"ibge": 4207403,
+"nome": "MUNICÍPIO DE IMBUIA",
+"portal": "Oqa5frvU-cKyp8VYgGwGDg=="
+},
+{
+"municipio": "Iomerê",
+"ibge": 4207577,
+"nome": "CÂMARA MUNICIPAL DE IOMERÊ",
+"portal": "9su-BXXAIsvTa1DsCxNjJA=="
+},
+{
+"municipio": "Iomerê",
+"ibge": 4207577,
+"nome": "Município de Iomerê",
+"portal": "08LbdfDg37eNwqc9ldkQNw=="
+},
+{
+"municipio": "Ipira",
+"ibge": 4207601,
+"nome": "Câmara Municipal de Ipira",
+"portal": "-yG1xLVMK-N9pkNJy9bONQ=="
+},
+{
+"municipio": "Ipira",
+"ibge": 4207601,
+"nome": "FUNDO MUNICIPAL DE SAUDE DE IPIRA",
+"portal": "r_i-RDIMGDN2X94BJ4vgSg=="
+},
+{
+"municipio": "Ipira",
+"ibge": 4207601,
+"nome": "PREFEITURA MUNICIPAL DE IPIRA",
+"portal": "iQ3qHkBCVgsGlzF_6bXkTg=="
+},
+{
+"municipio": "Ipuaçu",
+"ibge": 4207684,
+"nome": "CONSÓRCIO CIDIRIOS",
+"portal": "zQsHsae3TxOs8wZhjC9Aaw=="
+},
+{
+"municipio": "Ipuaçu",
+"ibge": 4207684,
+"nome": "Câmara Municipal Ipuaçu",
+"portal": "CCIY0-RkRllNTdwvgbUSOA=="
+},
+{
+"municipio": "Ipuaçu",
+"ibge": 4207684,
+"nome": "Fundo Municipal Saúde Ipuaçu",
+"portal": "Doa_64jD2cwJeIsSjlQaBA=="
+},
+{
+"municipio": "Ipuaçu",
+"ibge": 4207684,
+"nome": "Municipio de Ipuaçu",
+"portal": "gRo8s7qqNOmmC0ufH4fzHw=="
+},
+{
+"municipio": "Ipumirim",
+"ibge": 4207700,
+"nome": "Câmara de Vereadores de Ipumirim",
+"portal": "-5JRxrGkbKjCfKspejdihg=="
+},
+{
+"municipio": "Ipumirim",
+"ibge": 4207700,
+"nome": "Fundo Municipal Saúde Ipumirim",
+"portal": "6ujrDPwOmUhbSqjiziZ56A=="
+},
+{
+"municipio": "Ipumirim",
+"ibge": 4207700,
+"nome": "Prefeitura Municipal Ipumirim",
+"portal": "cwct7mjcFjnIDttVfvs7Fg=="
+},
+{
+"municipio": "Iraceminha",
+"ibge": 4207759,
+"nome": "Câmara Municipal de Iraceminha/SC",
+"portal": "JMSTdX-2hoEqeWmBAIjVHQ=="
+},
+{
+"municipio": "Iraceminha",
+"ibge": 4207759,
+"nome": "Fundo Municipal Saúde Iraceminha",
+"portal": "VHq-qNbT1JzgTDuf6T8Guw=="
+},
+{
+"municipio": "Iraceminha",
+"ibge": 4207759,
+"nome": "Prefeitura Municipal Iraceminha",
+"portal": "z1yY95lYQCySL70ASuqhCw=="
+},
+{
+"municipio": "Irati",
+"ibge": 4207858,
+"nome": "Câmara Municipal de Irati",
+"portal": "LkfMsaMeuC_ZRCUSx4u8fQ=="
+},
+{
+"municipio": "Irati",
+"ibge": 4207858,
+"nome": "Fundo Municipal de Saúde de Irati",
+"portal": "bKXtl_JCBT1qdN5EterLkw=="
+},
+{
+"municipio": "Irati",
+"ibge": 4207858,
+"nome": "Município de Irati",
+"portal": "xCRIzreiV6ghZOX3IIq04A=="
+},
+{
+"municipio": "Itajaí",
+"ibge": 4208203,
+"nome": "Consórcio Intermunicipal de Turismo Costa Verde e Mar - Itajaí/SC",
+"portal": "2cOh_J13dFM_BHPoScV1Pw=="
+},
+{
+"municipio": "Itajaí",
+"ibge": 4208203,
+"nome": "Consórcio Público Interfederativo de Saúde da Região da Foz do Rio Itajaí - CIS-AMFRI",
+"portal": "_3FQTUa0W0eBkkm4ofSbIQ=="
+},
+{
+"municipio": "Itapema",
+"ibge": 4208302,
+"nome": "Câmara Municipal de Itapema",
+"portal": "DvWkHx0WliaNvULNWS36xg=="
+},
+{
+"municipio": "Itapema",
+"ibge": 4208302,
+"nome": "MUNICÍPIO DE ITAPEMA",
+"portal": "_NlbD-UWgqpaGa807e2C8Q=="
+},
+{
+"municipio": "Içara",
+"ibge": 4207007,
+"nome": "Câmara Municipal de Içara",
+"portal": "L1nv7okAxMGsEHMbHGaW9Q=="
+},
+{
+"municipio": "Içara",
+"ibge": 4207007,
+"nome": "Municipio de Içara",
+"portal": "h0C3qPTly07TR2VXjKm9fg=="
+},
+{
+"municipio": "Jaborá",
+"ibge": 4208609,
+"nome": "CÂMARA MUNICIPAL DE JABORÁ",
+"portal": "ceGHD2WXLF9MdhjQthKArg=="
+},
+{
+"municipio": "Jaborá",
+"ibge": 4208609,
+"nome": "PREFEITURA MUNICIPAL DE JABORÁ",
+"portal": "d31Qhp7GYIPxc-fnRcmuPQ=="
+},
+{
+"municipio": "Jaraguá do Sul",
+"ibge": 4208906,
+"nome": "CÂMARA MUNICIPAL DE JARAGUÁ DO SUL",
+"portal": "CWwBxEZdnsnq4gfCMvCJ0A=="
+},
+{
+"municipio": "Jaraguá do Sul",
+"ibge": 4208906,
+"nome": "ISSEM - JARAGUÁ DO SUL",
+"portal": "dY7huDLv2-T8ut1gNhrRNw=="
+},
+{
+"municipio": "Jaraguá do Sul",
+"ibge": 4208906,
+"nome": "MUNICÍPIO DE JARAGUÁ DO SUL",
+"portal": "eGpEZiz7rOS-yefKWGP5Gg=="
+},
+{
+"municipio": "Jaraguá do Sul",
+"ibge": 4208906,
+"nome": "SAMAE - JARAGUÁ DO SUL",
+"portal": "aef7mDbjakM7Cr7mJ7rSRg=="
+},
+{
+"municipio": "Joaçaba",
+"ibge": 4209003,
+"nome": "Fundo Municipal Assistência Social Joaçaba",
+"portal": "z2FXxbLdikr7YXSimIkacw=="
+},
+{
+"municipio": "Joaçaba",
+"ibge": 4209003,
+"nome": "Fundo Municipal Criança/Adolescente Joaçaba",
+"portal": "a3LESxDLG9-j2GFo_Z1bMQ=="
+},
+{
+"municipio": "Joaçaba",
+"ibge": 4209003,
+"nome": "Fundo Municipal Reeq. Bombeiro Joaçaba - ambiente de testes",
+"portal": "u2bnJEhV8U1UZJ3Av1WLog=="
+},
+{
+"municipio": "Joaçaba",
+"ibge": 4209003,
+"nome": "Fundo Municipal Saúde Joaçaba",
+"portal": "L_RMrfiA8xsLbzyzfJYDqw=="
+},
+{
+"municipio": "Joaçaba",
+"ibge": 4209003,
+"nome": "INST. DE PREV. DOS SERV.PUB. DO MUNIC. DE JOACABA",
+"portal": "G9mOct6I4Blt2IJPl47GBg=="
+},
+{
+"municipio": "Joaçaba",
+"ibge": 4209003,
+"nome": "Prefeitura Municipal de Joaçaba",
+"portal": "AzQDhiowZcmI7oY7AtGuJQ=="
+},
+{
+"municipio": "Joaçaba",
+"ibge": 4209003,
+"nome": "Serviço Intermunicipal de Água e Esgoto - Joaçaba, Herval d'Oeste e Luzerna",
+"portal": "-L0rx6dWw6LulPfZcXYJSg=="
+},
+{
+"municipio": "Jupiá",
+"ibge": 4209177,
+"nome": "MUNICÍPIO DE JUPIÁ",
+"portal": "AU7MCzr-ORNrOvKHh-AMkA=="
+},
+{
+"municipio": "Lages",
+"ibge": 4209300,
+"nome": "CÂMARA MUNICIPAL DE VEREADORES - LAGES/SC",
+"portal": "TpFJKPNoH4VDYmL5fnYyBQ=="
+},
+{
+"municipio": "Lages",
+"ibge": 4209300,
+"nome": "MUNICÍPIO DE LAGES",
+"portal": "JP1JIWRJjAUCFj1ig2sonQ=="
+},
+{
+"municipio": "Laguna",
+"ibge": 4209409,
+"nome": "CAMARA MUNICIPAL DE LAGUNA",
+"portal": "nECXod3jS6U1C1O4y9X86Q=="
+},
+{
+"municipio": "Laguna",
+"ibge": 4209409,
+"nome": "MUNICÍPIO DE LAGUNA",
+"portal": "BZHuaad2GmQn33sUhOfupA=="
+},
+{
+"municipio": "Lajeado Grande",
+"ibge": 4209458,
+"nome": "CÂMARA MUNICIPAL DE VEREADORES DE LAJEADO GRANDE",
+"portal": "oc1I2Fj0a93e40bYkRTMtA=="
+},
+{
+"municipio": "Lajeado Grande",
+"ibge": 4209458,
+"nome": "Município de Lajeado Grande",
+"portal": "w4EuwSjtZQSrHoy7MFkkXg=="
+},
+{
+"municipio": "Lauro Muller",
+"ibge": 4209607,
+"nome": "Município  de Lauro Müller",
+"portal": "UJfapwFZe_btE-Ps-7gcKw=="
+},
+{
+"municipio": "Leoberto Leal",
+"ibge": 4209805,
+"nome": "Câmara Municipal de Leoberto Leal",
+"portal": "nFMQt40f77i9pn5xdv3Fhg=="
+},
+{
+"municipio": "Leoberto Leal",
+"ibge": 4209805,
+"nome": "Município de Leoberto Leal",
+"portal": "WssgPbHj_-YT2LddJtW3Mw=="
+},
+{
+"municipio": "Lindóia do Sul",
+"ibge": 4209854,
+"nome": "CONSORCIO INTERM. CASA LAR PEQUENO PRINCIPE",
+"portal": "6jUQClcLTGVEqeZ2uwSGlw=="
+},
+{
+"municipio": "Lindóia do Sul",
+"ibge": 4209854,
+"nome": "Câmara de Vereadores de Lindóia do Sul",
+"portal": "qfUs3C1Z9LAAevpnS8B-PA=="
+},
+{
+"municipio": "Lindóia do Sul",
+"ibge": 4209854,
+"nome": "FUNDO MUNICIPAL ASSIST. MÉDICA LINDÓIA DO SUL - AMBIENTES DE TESTES",
+"portal": "zAy_53odlJWo5pOP5Fo-xA=="
+},
+{
+"municipio": "Lindóia do Sul",
+"ibge": 4209854,
+"nome": "FUNDO MUNICIPAL DE SAÚDE DE LINDÓIA DO SUL",
+"portal": "p9d2q7BPyrfGfGaxOod-ow=="
+},
+{
+"municipio": "Lindóia do Sul",
+"ibge": 4209854,
+"nome": "PREFEITURA MUNICIPAL DE LINDÓIA DO SUL",
+"portal": "jm3a9aR4GaiGUtdSSBvTVQ=="
+},
+{
+"municipio": "Luzerna",
+"ibge": 4210035,
+"nome": "MUNICIPIO DE LUZERNA",
+"portal": "56V3VgV16YOhFmJhiouLAQ=="
+},
+{
+"municipio": "Macieira",
+"ibge": 4210050,
+"nome": "CÂMARA DE MACIEIRA",
+"portal": "UvIJx51lNGHMcuJUEfSTMw=="
+},
+{
+"municipio": "Macieira",
+"ibge": 4210050,
+"nome": "MUNICÍPIO DE MACIEIRA",
+"portal": "Y4zQRTzEuM715TZakH644Q=="
+},
+{
+"municipio": "Major Gercino",
+"ibge": 4210209,
+"nome": "CÂMARA MUNICIPAL DE  VEREADORES DE MAJOR GERCINO",
+"portal": "whJXpzE_J6aFzxWp7z_3pg=="
+},
+{
+"municipio": "Major Gercino",
+"ibge": 4210209,
+"nome": "PREFEITURA MUNICIPAL DE MAJOR GERCINO",
+"portal": "hdFI4iL_MplUDY-8PsE5kA=="
+},
+{
+"municipio": "Major Vieira",
+"ibge": 4210308,
+"nome": "Câmara Municipal de Major Vieira - SC",
+"portal": "kPy-It0ejawy_VUgx8Y1TQ=="
+},
+{
+"municipio": "Major Vieira",
+"ibge": 4210308,
+"nome": "FUNDO MUN. ASSISTENCIA SOCIAL DE MAJOR VIEIRA",
+"portal": "g_P6syi-Cwr28-ApWiQsCA=="
+},
+{
+"municipio": "Major Vieira",
+"ibge": 4210308,
+"nome": "FUNDO MUN. DIR. CRIANCA E ADOLESC. MAJOR VIEIRA",
+"portal": "e_5a0dKvNSTAwE9wJCQdEw=="
+},
+{
+"municipio": "Major Vieira",
+"ibge": 4210308,
+"nome": "FUNDO MUN. SEGURIDADE SOCIAL MAJOR VIEIRA",
+"portal": "sw38zOyl6stys-80ZVI1yQ=="
+},
+{
+"municipio": "Major Vieira",
+"ibge": 4210308,
+"nome": "FUNDO MUNICIPAL DE SAUDE DE MAJOR VIEIRA",
+"portal": "btb0O3zpYIhAZvLSKOuhUQ=="
+},
+{
+"municipio": "Major Vieira",
+"ibge": 4210308,
+"nome": "HOSPITAL MUNICIPAL DE MAJOR VIEIRA",
+"portal": "HcM6yn1g0IxMdykyB1bICw=="
+},
+{
+"municipio": "Major Vieira",
+"ibge": 4210308,
+"nome": "Prefeitura Municipal de Major Vieira",
+"portal": "U8Ik-YDZraz1yfwJhiMKyw=="
+},
+{
+"municipio": "Maracajá",
+"ibge": 4210407,
+"nome": "Câmara Municipal de Maracajá",
+"portal": "d3EtyC1MlKO6ctA0vqhr4A=="
+},
+{
+"municipio": "Maracajá",
+"ibge": 4210407,
+"nome": "MUNICÍPIO DE MARACAJÁ",
+"portal": "u2u6LKMwHbA9G1EAo4nZCA=="
+},
+{
+"municipio": "Maravilha",
+"ibge": 4210506,
+"nome": "CONSÓRCIO INTEGRADO DE GESTÃO PÚBLICA DO ENTRE RIOS – CIGAMERIOS",
+"portal": "IF0hbI8d6YYjnVagdv9MAg=="
+},
+{
+"municipio": "Maravilha",
+"ibge": 4210506,
+"nome": "CONSÓRCIO PÚBLICO INTERFEDERATIVO DE SAÚDE DA AMERIOS – CISAMERIOS/SC",
+"portal": "lsZ6NlOh4jFrP_ZwMuZTPw=="
+},
+{
+"municipio": "Maravilha",
+"ibge": 4210506,
+"nome": "Câmara Municipal Maravilha",
+"portal": "GTI6EO4quqW-Ffl02lAIzw=="
+},
+{
+"municipio": "Maravilha",
+"ibge": 4210506,
+"nome": "FUNDO MUNICIPAL DE SAUDE DE MARAVILHA",
+"portal": "lxLtvmfidCLJKu7j-iYW9w=="
+},
+{
+"municipio": "Maravilha",
+"ibge": 4210506,
+"nome": "PREFEITURA MUNICIPAL DE MARAVILHA",
+"portal": "KNEp7dARTKqMR4bvkJqRDg=="
+},
+{
+"municipio": "Marema",
+"ibge": 4210555,
+"nome": "CÂMARA MUNICIPAL MAREMA",
+"portal": "C1yZs5cbAfMD4FJdAHKU-A=="
+},
+{
+"municipio": "Marema",
+"ibge": 4210555,
+"nome": "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL DE MAREMA - AMBIENTE DE TESTES",
+"portal": "yM1VV_G9rWP-7fG0-eG2IA=="
+},
+{
+"municipio": "Marema",
+"ibge": 4210555,
+"nome": "FUNDO MUNICIPAL SAÚDE MAREMA - AMBIENTE DE TESTES",
+"portal": "I0Zub2htoano3tmoHGyBZA=="
+},
+{
+"municipio": "Marema",
+"ibge": 4210555,
+"nome": "PREFEITURA MUNICIPAL DE MAREMA",
+"portal": "QYcXvlniSq9FHzZeNLmTNA=="
+},
+{
+"municipio": "Matos Costa",
+"ibge": 4210704,
+"nome": "CÂMARA MUNICIPAL DE MATOS  COSTA",
+"portal": "0HPXMIpE-iAL5Z6afP9XSA=="
+},
+{
+"municipio": "Matos Costa",
+"ibge": 4210704,
+"nome": "MUNICÍPIO DE MATOS COSTA",
+"portal": "IBoB8fmvaMB_5LTZez-sXA=="
+},
+{
+"municipio": "Meleiro",
+"ibge": 4210803,
+"nome": "CÂMARA MUNICIPAL DE MELEIRO",
+"portal": "oVSkwOaAu5sGUSJSkkdZpA=="
+},
+{
+"municipio": "Meleiro",
+"ibge": 4210803,
+"nome": "Prefeitura Municipal de Meleiro",
+"portal": "Q35cPlKHciZuQHd-BusTIQ=="
+},
+{
+"municipio": "Mondaí",
+"ibge": 4211009,
+"nome": "Câmara Municipal de Vereadores de Mondaí",
+"portal": "EymPIMyLfc56_Hm7VWI_vA=="
+},
+{
+"municipio": "Mondaí",
+"ibge": 4211009,
+"nome": "Fundo Municipal Saúde Mondaí",
+"portal": "3DUwRRx4vYalpGjbv23xdw=="
+},
+{
+"municipio": "Mondaí",
+"ibge": 4211009,
+"nome": "Fundo Municipal de Assistência Social de Mondaí",
+"portal": "FySg3FOOZbRicVUJCdcVtA=="
+},
+{
+"municipio": "Mondaí",
+"ibge": 4211009,
+"nome": "Fundo Municipal de Educação de Mondaí",
+"portal": "bTLx22jrccgDrZkbfiLupg=="
+},
+{
+"municipio": "Mondaí",
+"ibge": 4211009,
+"nome": "Prefeitura Municipal de Mondaí",
+"portal": "w38I7YCZI-gloZ3Ro_8bAw=="
+},
+{
+"municipio": "Monte Carlo",
+"ibge": 4211058,
+"nome": "Câmara de Vereadores de Monte Carlo",
+"portal": "aHAPhmFQ0FG934boDaXOCQ=="
+},
+{
+"municipio": "Monte Carlo",
+"ibge": 4211058,
+"nome": "Município de Monte Carlo - SC",
+"portal": "BTpqgEshWc2__pG0wtrQWw=="
+},
+{
+"municipio": "Monte Castelo",
+"ibge": 4211108,
+"nome": "CÂMARA MUNICIPAL DE MONTE CASTELO - SC",
+"portal": "PlRecB5kppbmXRPN7fZJIg=="
+},
+{
+"municipio": "Monte Castelo",
+"ibge": 4211108,
+"nome": "Município de Monte Castelo",
+"portal": "9fjKblCWJpSDYDwzurb7PQ=="
+},
+{
+"municipio": "Morro Grande",
+"ibge": 4211256,
+"nome": "CÂMARA MUNICIPAL DE MORRO GRANDE - SC",
+"portal": "ZPPqqu6sqweeLzFQWBNoSg=="
+},
+{
+"municipio": "Morro Grande",
+"ibge": 4211256,
+"nome": "PREFEITURA MUNICIPAL DE MORRO GRANDE",
+"portal": "L-SVuuTfaKkeQf2ZnAHIkQ=="
+},
+{
+"municipio": "Morro Grande",
+"ibge": 4211256,
+"nome": "SAMAE - Morro Grande - SC",
+"portal": "yO4pvuF0Bd_-FDTvAhXtmg=="
+},
+{
+"municipio": "Navegantes",
+"ibge": 4211306,
+"nome": "MUNICÍPIO DE NAVEGANTES",
+"portal": "EV8C2_LJNhrL5RUcKi3DQA=="
+},
+{
+"municipio": "Nova Trento",
+"ibge": 4211504,
+"nome": "Município de Nova Trento",
+"portal": "NnN3uyoxJWjE6zqc9LyOqg=="
+},
+{
+"municipio": "Nova Veneza",
+"ibge": 4211603,
+"nome": "CAMARA MUNICIPAL DE NOVA VENEZA",
+"portal": "ZYJyuE_ibTmje02Otbm04A=="
+},
+{
+"municipio": "Nova Veneza",
+"ibge": 4211603,
+"nome": "PORTAL TRANSPARÊNCIA - MUNICÍPIO DE NOVA VENEZA",
+"portal": "9W-1qcRgfIHLV6eWLQzpCQ=="
+},
+{
+"municipio": "Novo Horizonte",
+"ibge": 4211652,
+"nome": "Câmara Municipal Novo Horizonte",
+"portal": "nqcnWXs4Sd3sAKxTiN0eWA=="
+},
+{
+"municipio": "Novo Horizonte",
+"ibge": 4211652,
+"nome": "Fundo Municipal Infância/Adolescência Novo Horizonte",
+"portal": "xfW-7-j-vOCMJcVjWvXkIA=="
+},
+{
+"municipio": "Novo Horizonte",
+"ibge": 4211652,
+"nome": "Fundo Municipal Saúde Novo Horizonte",
+"portal": "l_HH1o6UyhYoUAZlBfmVqg=="
+},
+{
+"municipio": "Novo Horizonte",
+"ibge": 4211652,
+"nome": "Instituto de Previdência Social dos Servidores Públicos Municipais de Novo Horizonte",
+"portal": "l_XQ_bb6UoP33GSvglcCUQ=="
+},
+{
+"municipio": "Novo Horizonte",
+"ibge": 4211652,
+"nome": "Município de Novo Horizonte",
+"portal": "S1gwcGpiEdT42y2pK5CIQA=="
+},
+{
+"municipio": "Orleans",
+"ibge": 4211702,
+"nome": "Consórcio Intermunicipal de Saneamento Ambiental - Orleans/SC",
+"portal": "bfGFe3J5Czey6x9JWQnWWQ=="
+},
+{
+"municipio": "Orleans",
+"ibge": 4211702,
+"nome": "Câmara Municipal de Orleans - SC",
+"portal": "exXaA_ZQinX4w4DE_Ji_ag=="
+},
+{
+"municipio": "Orleans",
+"ibge": 4211702,
+"nome": "PREFEITURA DE ORLEANS",
+"portal": "mJRAZlfGu2RI9KNBWj49aw=="
+},
+{
+"municipio": "Orleans",
+"ibge": 4211702,
+"nome": "SAMAE Transparente",
+"portal": "3dQC4aWbU_ofcNUGP2VFcA=="
+},
+{
+"municipio": "Otacílio Costa",
+"ibge": 4211751,
+"nome": "Município de Otacílio Costa",
+"portal": "Ce1MqjRhYU6H-P7tYL02-Q=="
+},
+{
+"municipio": "Painel",
+"ibge": 4211892,
+"nome": "Câmara de Vereadores de Painel - Painel/SC",
+"portal": "rqFlgfQf5dzhlXcAqqczoQ=="
+},
+{
+"municipio": "Painel",
+"ibge": 4211892,
+"nome": "MUNICÍPIO DE PAINEL",
+"portal": "AOZpiAbdlbnp3g2BqebIpw=="
+},
+{
+"municipio": "Palhoça",
+"ibge": 4211900,
+"nome": "BETHA SISTEMAS LTDA. - FILIAL PALHOÇA/SC",
+"portal": "iNULCOpSeSjy7JQFYeR61g=="
+},
+{
+"municipio": "Palmeira",
+"ibge": 4212056,
+"nome": "CAMARA MUNICIPAL DE VEREADORES DE PALMEIRA/SC",
+"portal": "sGE62u0q0l8jDGQuyVMSmw=="
+},
+{
+"municipio": "Palmeira",
+"ibge": 4212056,
+"nome": "MUNICIPIO DE PALMEIRA-SC",
+"portal": "ioAqOud6SI0QOveVU6dpVg=="
+},
+{
+"municipio": "Palmitos",
+"ibge": 4212106,
+"nome": "CÂMARA MUNICIPAL DE PALMITOS",
+"portal": "fvwq-J2Nwa779KsWUt_vxw=="
+},
+{
+"municipio": "Palmitos",
+"ibge": 4212106,
+"nome": "MUNICÍPIO DE PALMITOS",
+"portal": "UB9hg-5IgY3uvetPMBajUw=="
+},
+{
+"municipio": "Passo de Torres",
+"ibge": 4212254,
+"nome": "CAMARA MUNICIPAL DE PASSO DE TORRES",
+"portal": "NN4XLtyXDAToJBYewRWlnw=="
+},
+{
+"municipio": "Passo de Torres",
+"ibge": 4212254,
+"nome": "MUNICÍPIO DE PASSO DE TORRES",
+"portal": "hLYhuQVLtpgzu58QgW1pug=="
+},
+{
+"municipio": "Passos Maia",
+"ibge": 4212270,
+"nome": "Câmara Municipal Passos Maia",
+"portal": "NjoA5P-3YhqhrKBGz_Bbkg=="
+},
+{
+"municipio": "Passos Maia",
+"ibge": 4212270,
+"nome": "FUNDO MUNICIPAL SAÚDE PASSOS MAIA",
+"portal": "lep2vwpcd68lSl1uCcjwIA=="
+},
+{
+"municipio": "Passos Maia",
+"ibge": 4212270,
+"nome": "Município de Passos Maia",
+"portal": "i2m8ed3vZpcPwYLXGpc0AQ=="
+},
+{
+"municipio": "Paulo Lopes",
+"ibge": 4212304,
+"nome": "Câmara Municipal de Paulo Lopes",
+"portal": "vSUiQlcv-CgJTgdN074vYA=="
+},
+{
+"municipio": "Paulo Lopes",
+"ibge": 4212304,
+"nome": "Município de Paulo Lopes",
+"portal": "QMUbRYdH5U6jyd00U97LDw=="
+},
+{
+"municipio": "Pedras Grandes",
+"ibge": 4212403,
+"nome": "CAMARA MUNICIPAL DE PEDRAS GRANDES",
+"portal": "y0CjvDvyCx4tPm3pviMNGg=="
+},
+{
+"municipio": "Pedras Grandes",
+"ibge": 4212403,
+"nome": "Município de  Pedras Grandes",
+"portal": "jhJmCosyQLFRXYqA70ODqA=="
+},
+{
+"municipio": "Pescaria Brava",
+"ibge": 4212650,
+"nome": "Câmara Municipal de Pescaria Brava",
+"portal": "BUEMkV3YC2Xvx8RoNF9B1A=="
+},
+{
+"municipio": "Pescaria Brava",
+"ibge": 4212650,
+"nome": "PREFEITURA MUNICIPAL DE PESCARIA BRAVA",
+"portal": "VdTtUxRt67pKdXg4cZ_WVg=="
+},
+{
+"municipio": "Petrolândia",
+"ibge": 4212700,
+"nome": "CÂMARA MUNICIPAL DE PETROLÂNDIA",
+"portal": "tbyePJG9YfdkivfRghrg8Q=="
+},
+{
+"municipio": "Petrolândia",
+"ibge": 4212700,
+"nome": "MUNICÍPIO DE PETROLÂNDIA",
+"portal": "1ZKp8NxbNREt-jMTMgqDOA=="
+},
+{
+"municipio": "Piratuba",
+"ibge": 4213104,
+"nome": "Consórcio Intermunicipal de Infra Estrutura Urbana e Rural de Piratuba - INTEGRAR - Piratuba/SC",
+"portal": "G9ukgEfaKdCbMBVROOH0tw=="
+},
+{
+"municipio": "Piratuba",
+"ibge": 4213104,
+"nome": "CÂMARA MUNICIPAL PIRATUBA",
+"portal": "GkVBjnoUkQDK7CDkyCZSAA=="
+},
+{
+"municipio": "Piratuba",
+"ibge": 4213104,
+"nome": "PREFEITURA MUNICIPAL DE PIRATUBA",
+"portal": "QuF-O3r4CpJLlfDNXRG8hA=="
+},
+{
+"municipio": "Ponte Alta",
+"ibge": 4213302,
+"nome": "Câmara Municipal de Ponte Alta",
+"portal": "ieVSn7Zq7vSrhzwEWGo2vA=="
+},
+{
+"municipio": "Ponte Alta",
+"ibge": 4213302,
+"nome": "MUNICÍPIO DE PONTE ALTA",
+"portal": "oSXFGH4_-BkW1P8K0pk9MQ=="
+},
+{
+"municipio": "Ponte Alta do Norte",
+"ibge": 4213351,
+"nome": "Câmara Municipal de Ponte Alta do Norte - SC",
+"portal": "oXFMINRL_3LQx4oqbesscA=="
+},
+{
+"municipio": "Ponte Alta do Norte",
+"ibge": 4213351,
+"nome": "MUNICÍPIO DE PONTE ALTA DO NORTE",
+"portal": "ji27Lh1NGmP8KzuyNpQXYQ=="
+},
+{
+"municipio": "Ponte Serrada",
+"ibge": 4213401,
+"nome": "CÂMARA MUNICIPAL DE VEREADORES DE PONTE SERRADA",
+"portal": "aqsnpWhFlm0m-15GJtq6sg=="
+},
+{
+"municipio": "Ponte Serrada",
+"ibge": 4213401,
+"nome": "MUNICÍPIO DE PONTE SERRADA",
+"portal": "j2-AuF8AHSlAe2sY2SR3vA=="
+},
+{
+"municipio": "Porto União",
+"ibge": 4213609,
+"nome": "CÂMARA DE VEREADORES DE PORTO UNIÃO",
+"portal": "ajAPHs65BPPSeNRFv96FoQ=="
+},
+{
+"municipio": "Porto União",
+"ibge": 4213609,
+"nome": "PREFEITURA MUNICIPAL DE PORTO UNIÃO",
+"portal": "xDBbA63Jo2kmKpxwx5iSsg=="
+},
+{
+"municipio": "Pouso Redondo",
+"ibge": 4213708,
+"nome": "CÂMARA MUNICIPAL DE POUSO REDONDO",
+"portal": "e-1XQum5RxJ0M17bLEGEQw=="
+},
+{
+"municipio": "Pouso Redondo",
+"ibge": 4213708,
+"nome": "MUNICÍPIO DE POUSO REDONDO",
+"portal": "T0K0GJLD4fOMr1kIqbCg4A=="
+},
+{
+"municipio": "Presidente Castello Branco",
+"ibge": 4213906,
+"nome": "C.M. Presidente Castello Branco/SC",
+"portal": "dH4Xp2ofjD9HTMIFZDC8ng=="
+},
+{
+"municipio": "Presidente Castello Branco",
+"ibge": 4213906,
+"nome": "PREFEITURA MUNICIPAL PRESIDENTE CASTELLO BRANCO",
+"portal": "hI8zcVDsbUovdk7azp2gxQ=="
+},
+{
+"municipio": "Quilombo",
+"ibge": 4214201,
+"nome": "Câmara Municipal de Quilombo",
+"portal": "3Bp-cuXKrFm0u0mrOOD0yQ=="
+},
+{
+"municipio": "Quilombo",
+"ibge": 4214201,
+"nome": "Fundo Municipal Saúde Quilombo",
+"portal": "_WG1mUGEnz99rf1i4h6kDA=="
+},
+{
+"municipio": "Quilombo",
+"ibge": 4214201,
+"nome": "Municipio de Quilombo",
+"portal": "FwYynXknZC5Hnn74XdA9KQ=="
+},
+{
+"municipio": "Rancho Queimado",
+"ibge": 4214300,
+"nome": "CAMARA MUNICIPAL DE RANCHO QUEIMADO",
+"portal": "YiL1QtOT_YbxKpvj2RPKqA=="
+},
+{
+"municipio": "Rancho Queimado",
+"ibge": 4214300,
+"nome": "INSTITUTO DE PREVIDÊNCIA DE RANCHO QUEIMADO",
+"portal": "YciNqebyKDhBqxcaRp7mjA=="
+},
+{
+"municipio": "Rancho Queimado",
+"ibge": 4214300,
+"nome": "MUNICIPIO DE RANCHO QUEIMADO",
+"portal": "kEjKkWqcu05Em2eTR8CdSg=="
+},
+{
+"municipio": "Rio Fortuna",
+"ibge": 4214904,
+"nome": "Câmara Municipal de Rio Fortuna",
+"portal": "LZhQIiVegkRIGObYanjVgQ=="
+},
+{
+"municipio": "Rio Fortuna",
+"ibge": 4214904,
+"nome": "Prefeitura Municipal de Rio Fortuna",
+"portal": "9qlZpBMMvNJrNE3uC8-EfQ=="
+},
+{
+"municipio": "Rio Rufino",
+"ibge": 4215059,
+"nome": "Câmara Municipal de Rio Rufino",
+"portal": "ZophOGkVZf5AGQDT8HhDfA=="
+},
+{
+"municipio": "Rio Rufino",
+"ibge": 4215059,
+"nome": "Município de Rio Rufino",
+"portal": "YiMddHQRBd-FDJ9Q8HNhDQ=="
+},
+{
+"municipio": "Rio do Sul",
+"ibge": 4214805,
+"nome": "Consórcio Público Interfederativo de Saúde e Multifinalitário do Alto Vale do Itajaí (CISAMAVI)",
+"portal": "RCwbSHbXeWxu-SbcTxnodQ=="
+},
+{
+"municipio": "Saltinho",
+"ibge": 4215356,
+"nome": "MUNICÍPIO DE SALTINHO",
+"portal": "d7moimh6ToUUzEweJ-lgyg=="
+},
+{
+"municipio": "Salto Veloso",
+"ibge": 4215406,
+"nome": "CÂMARA MUNICIPAL DE SALTO VELOSO",
+"portal": "ryg8y10upxbHIEyH87C33A=="
+},
+{
+"municipio": "Salto Veloso",
+"ibge": 4215406,
+"nome": "MUNICÍPIO DE SALTO VELOSO",
+"portal": "WJ7llzDMOip9u8a_bcHT9w=="
+},
+{
+"municipio": "Sangão",
+"ibge": 4215455,
+"nome": "Câmara Municipal de Sangão",
+"portal": "Fa5oL8pWyIv5MfMUmSmbaQ=="
+},
+{
+"municipio": "Sangão",
+"ibge": 4215455,
+"nome": "Portal da Transparência   -  Município de Sangão",
+"portal": "Y4BeVxasTdyiDrf1Xt2cgQ=="
+},
+{
+"municipio": "Sangão",
+"ibge": 4215455,
+"nome": "Serviço Autônomo Municipal de Água e Esgoto de Sangão - SAMAE",
+"portal": "YKWYivoBMBPZfFBvdU70Jg=="
+},
+{
+"municipio": "Santa Cecília",
+"ibge": 4215505,
+"nome": "Câmara Municipal Santa Cecília/SC",
+"portal": "mxFmGI_GAmfa0_zMVPV8Pg=="
+},
+{
+"municipio": "Santa Cecília",
+"ibge": 4215505,
+"nome": "PREFEITURA MUNICIPAL DE SANTA CECILIA",
+"portal": "KKmsxm5840F-MzOEGs10Gg=="
+},
+{
+"municipio": "Santa Terezinha",
+"ibge": 4215679,
+"nome": "CAMARA DE VEREADORES DE SANTA TEREZINHA",
+"portal": "lWSfaqM3pIthRoSReaH34A=="
+},
+{
+"municipio": "Santa Terezinha",
+"ibge": 4215679,
+"nome": "PREFEITURA MUNICIPAL SANTA TEREZINHA / SC",
+"portal": "wWZKP8pPzOiFNg0ZqHmB8g=="
+},
+{
+"municipio": "Santa Terezinha do Progresso",
+"ibge": 4215687,
+"nome": "Câmara Municipal de Santa Terezinha do Progresso",
+"portal": "n_ehMefvVxkHXRhw_Qhf1A=="
+},
+{
+"municipio": "Santa Terezinha do Progresso",
+"ibge": 4215687,
+"nome": "Fundo Municipal de Saúde de Santa Terezinha do Progresso",
+"portal": "fP52gZvza4WFnyof8VU8Dg=="
+},
+{
+"municipio": "Santa Terezinha do Progresso",
+"ibge": 4215687,
+"nome": "Município de Santa Terezinha do Progresso",
+"portal": "StYzVx75H1qV63hCp9LACg=="
+},
+{
+"municipio": "Santiago do Sul",
+"ibge": 4215695,
+"nome": "CAMARA MUNICIPAL DE SANTIAGO DO SUL",
+"portal": "bdl6r_CUkLnmxObex47TtQ=="
+},
+{
+"municipio": "Santiago do Sul",
+"ibge": 4215695,
+"nome": "FUNDO MUNICIPAL DE SAUDE DE SANTIAGO DO SUL",
+"portal": "y7oHbf7RW5nCbH7mbqj9Gg=="
+},
+{
+"municipio": "Santiago do Sul",
+"ibge": 4215695,
+"nome": "Prefeitura Municipal de Santiago do Sul",
+"portal": "YcDqLk-uu93dwZ5RxWRe0w=="
+},
+{
+"municipio": "Santo Amaro da Imperatriz",
+"ibge": 4215703,
+"nome": "CÂMARA MUNICIPAL DE SANTO AMARO DA IMPERATRIZ",
+"portal": "gDZ-qcq8iodBeCC1Vt724g=="
+},
+{
+"municipio": "Santo Amaro da Imperatriz",
+"ibge": 4215703,
+"nome": "MUNICÍPIO DE SANTO AMARO DA IMPERATRIZ",
+"portal": "OOFIxf1vl8bm7mtwLu6gJQ=="
+},
+{
+"municipio": "Schroeder",
+"ibge": 4217402,
+"nome": "CÂMARA MUNICIPAL DE SCHROEDER",
+"portal": "jsEOkFOBKQA6RKKTtEdHwQ=="
+},
+{
+"municipio": "Schroeder",
+"ibge": 4217402,
+"nome": "MUNICÍPIO DE SCHROEDER",
+"portal": "DI1drIpFwKhtrCDQVQkORQ=="
+},
+{
+"municipio": "Seara",
+"ibge": 4217501,
+"nome": "CONS. INTERM. SOCIO ASSISTENCIAL DE ALTA COMPLEXI",
+"portal": "kSg6pyJ8yUMnHauAH_00ug=="
+},
+{
+"municipio": "Seara",
+"ibge": 4217501,
+"nome": "CONSÓRCIO CIDAUC - Ambiente de Testes",
+"portal": "kVBvDl68N-yvWvH8T_C4yg=="
+},
+{
+"municipio": "Siderópolis",
+"ibge": 4217600,
+"nome": "Município de Siderópolis",
+"portal": "c4BnkBx8phYUcyBpfTlVxg=="
+},
+{
+"municipio": "Sombrio",
+"ibge": 4217709,
+"nome": "Município de Sombrio",
+"portal": "VNTwR6h60jFBEVioNIigpw=="
+},
+{
+"municipio": "São Bernardino",
+"ibge": 4215752,
+"nome": "Câmara Municipal São Bernardino - Ambiente de Testes",
+"portal": "iKETw3OcxIQunnl2uesbQQ=="
+},
+{
+"municipio": "São Bernardino",
+"ibge": 4215752,
+"nome": "Fundo Municipal Saúde São Bernardino",
+"portal": "EnANCg2-OiWetHaenbQ7HA=="
+},
+{
+"municipio": "São Bernardino",
+"ibge": 4215752,
+"nome": "Município de São Bernardino",
+"portal": "UsfCTCO2VLutf6yeHmwrog=="
+},
+{
+"municipio": "São Bonifácio",
+"ibge": 4215901,
+"nome": "MUNICÍPIO DE SÃO BONIFÁCIO",
+"portal": "6J7-FunJu5vMLtY45vYUjA=="
+},
+{
+"municipio": "São Cristovão do Sul",
+"ibge": 4216057,
+"nome": "CÂMARA MUNICIPAL DE SÃO CRISTÓVÃO DO SUL/SC",
+"portal": "B3hvvcx8A7Ap162OzLWhGA=="
+},
+{
+"municipio": "São Cristovão do Sul",
+"ibge": 4216057,
+"nome": "PREFEITURA MUNICIPAL DE SAO CRISTOVAO DO SUL",
+"portal": "2F_Gk0R_up2haic1KcZoWw=="
+},
+{
+"municipio": "São Domingos",
+"ibge": 4216107,
+"nome": "Câmara Municipal São Domingos",
+"portal": "g8LkTTb9DpN2cZ8b8lwhjg=="
+},
+{
+"municipio": "São Domingos",
+"ibge": 4216107,
+"nome": "Fundo Municipal Saúde São Domingos",
+"portal": "9krzNPDGRoeyttnnpyj57w=="
+},
+{
+"municipio": "São Domingos",
+"ibge": 4216107,
+"nome": "MUNICIPIO DE SAO DOMINGOS - PREFEITURA",
+"portal": "WvA6_fmceYUvcltn79IwBw=="
+},
+{
+"municipio": "São Joaquim",
+"ibge": 4216503,
+"nome": "CAMARA MUNICIPAL DE SÃO JOAQUIM",
+"portal": "8TgwtCy-iM3PurU86CP-Sw=="
+},
+{
+"municipio": "São Joaquim",
+"ibge": 4216503,
+"nome": "MUNICÍPIO DE SÃO JOAQUIM - SC",
+"portal": "ASTAfe9R6DnENcGTcQcJuQ=="
+},
+{
+"municipio": "São José do Cerrito",
+"ibge": 4216800,
+"nome": "Município de São José do Cerrito",
+"portal": "jIV0QwNX7LNzge_mvahjQg=="
+},
+{
+"municipio": "São João Batista",
+"ibge": 4216305,
+"nome": "Município São João Batista",
+"portal": "145yviZlok8IkOt49v9D7w=="
+},
+{
+"municipio": "São João do Oeste",
+"ibge": 4216255,
+"nome": "Câmara Municipal de Vereadores de São João do Oeste",
+"portal": "grC5_2IhxGeTKPZCYTLVKA=="
+},
+{
+"municipio": "São João do Oeste",
+"ibge": 4216255,
+"nome": "Fundo Municipal Assist. Social São João do Oeste",
+"portal": "9YKUGyELo0oVK4L9nnUhvQ=="
+},
+{
+"municipio": "São João do Oeste",
+"ibge": 4216255,
+"nome": "Fundo Municipal Saúde São João do Oeste",
+"portal": "_3-yHleMemJyJ76H1ucN9w=="
+},
+{
+"municipio": "São João do Oeste",
+"ibge": 4216255,
+"nome": "Fundo Municipal de Educação de São João do Oeste",
+"portal": "_tPddMmeI5AtM9WruNE2XA=="
+},
+{
+"municipio": "São João do Oeste",
+"ibge": 4216255,
+"nome": "Prefeitura Municipal São João do Oeste",
+"portal": "spXG2k90klzyr3MWUIkaWw=="
+},
+{
+"municipio": "São Lourenço do Oeste",
+"ibge": 4216909,
+"nome": "CIMAM  - Consórcio Intermunicipal Multifinalitário da AMNOROESTE",
+"portal": "OMuITkpgZn8sy4AGJf8ktg=="
+},
+{
+"municipio": "São Lourenço do Oeste",
+"ibge": 4216909,
+"nome": "Comite Desportivo Municipal São Lourenço do Oeste",
+"portal": "owHRwHVcEcEZ-4DAxJzd4w=="
+},
+{
+"municipio": "São Lourenço do Oeste",
+"ibge": 4216909,
+"nome": "Câmara Municipal São Lourenço do Oeste",
+"portal": "LxDgUNh91deFOzGZ4FftDQ=="
+},
+{
+"municipio": "São Lourenço do Oeste",
+"ibge": 4216909,
+"nome": "Fundo Municipal Saúde São Lourenço do Oeste",
+"portal": "UqSjUHLqM0rvOd-rW5DmoQ=="
+},
+{
+"municipio": "São Lourenço do Oeste",
+"ibge": 4216909,
+"nome": "Instituto Cultural São Lourenço do Oeste",
+"portal": "RBTXh3a6yba3PhRTfiwSBw=="
+},
+{
+"municipio": "São Lourenço do Oeste",
+"ibge": 4216909,
+"nome": "Município de São Lourenço do Oeste",
+"portal": "P9cBjvYJK3ob-kBqNccBIA=="
+},
+{
+"municipio": "São Ludgero",
+"ibge": 4217006,
+"nome": "CÂMARA MUNICIPAL DE SÃO LUDGERO",
+"portal": "e9Mrf0lhv2EWJ3SngLiYaQ=="
+},
+{
+"municipio": "São Ludgero",
+"ibge": 4217006,
+"nome": "PREFEITURA MUNICIPAL DE SÃO LUDGERO",
+"portal": "XriCTyNy-F67KyBmh829yA=="
+},
+{
+"municipio": "São Ludgero",
+"ibge": 4217006,
+"nome": "Samae - São Ludgero",
+"portal": "zri9dbO-4DmhgOGEiMAeNQ=="
+},
+{
+"municipio": "São Martinho",
+"ibge": 4217105,
+"nome": "Câmara de Vereadores de São Martinho Mais Transparente",
+"portal": "X31C4nVTq1Coc14PvSjzqw=="
+},
+{
+"municipio": "São Martinho",
+"ibge": 4217105,
+"nome": "SÃO MARTINHO AINDA MAIS TRANSPARENTE",
+"portal": "Hyz0sJSlZbxKvawE1HpNSw=="
+},
+{
+"municipio": "São Miguel da Boa Vista",
+"ibge": 4217154,
+"nome": "Câmara Municipal de Vereadores de São Miguel da Boa Vista",
+"portal": "eBKsGnFXznqn9__oa7HIZw=="
+},
+{
+"municipio": "São Miguel da Boa Vista",
+"ibge": 4217154,
+"nome": "Fundo de Saúde do Município de São Miguel da Boa Vista",
+"portal": "3Ruc50CuUexQCATJOf-uXQ=="
+},
+{
+"municipio": "São Miguel da Boa Vista",
+"ibge": 4217154,
+"nome": "PREFEITURA MUNICIPAL SÃO MIGUEL DA BOA VISTA",
+"portal": "6X7LqV2M0GGcDCMYHN6k_w=="
+},
+{
+"municipio": "São Miguel do Oeste",
+"ibge": 4217204,
+"nome": "CONSORCIO SEGUR. ALIMENT. DESEN. EXTREMO OESTE",
+"portal": "M6yLK-MtydXncDdYtBX0yw=="
+},
+{
+"municipio": "São Miguel do Oeste",
+"ibge": 4217204,
+"nome": "Consórcio Público Interfederativo de Saúde da AMEOSC - CIS/AMEOSC",
+"portal": "ORfr66NEpNfXfeCl7ulIVA=="
+},
+{
+"municipio": "São Miguel do Oeste",
+"ibge": 4217204,
+"nome": "Câmara de Vereadores de São Miguel do Oeste",
+"portal": "3ObEQXWXJoDG1kMhTTNYdg=="
+},
+{
+"municipio": "São Miguel do Oeste",
+"ibge": 4217204,
+"nome": "PREFEITURA MUNICIPAL DE SÃO MIGUEL DO OESTE",
+"portal": "trCijAmiztVp1xizBZk57g=="
+},
+{
+"municipio": "São Pedro de Alcântara",
+"ibge": 4217253,
+"nome": "CAMARA MUNICIPAL VEREADORES SAO PEDRO DE ALCANTARA",
+"portal": "Mm5zuupxxzGDOzcLPLc0hQ=="
+},
+{
+"municipio": "São Pedro de Alcântara",
+"ibge": 4217253,
+"nome": "FUNDO MUNIC DE SAUDE SAO PEDRO DE ALCANTARA",
+"portal": "bJc5OOWII0DJgjeJ_BPoWw=="
+},
+{
+"municipio": "São Pedro de Alcântara",
+"ibge": 4217253,
+"nome": "INSPA - INST. DE PREV. DE SAO PEDRO DE ALCANTARA",
+"portal": "3FW5oUoFKcLjf6sRGJWbdw=="
+},
+{
+"municipio": "São Pedro de Alcântara",
+"ibge": 4217253,
+"nome": "MUNICIPIO DE SAO PEDRO DE ALCANTARA",
+"portal": "xhGKEalK0FHLaoE8jlKxRA=="
+},
+{
+"municipio": "São Pedro de Alcântara",
+"ibge": 4217253,
+"nome": "SAMAE SAO PEDRO DE ALCANTARA",
+"portal": "AodNXAvEEgBUhYpbuebVpg=="
+},
+{
+"municipio": "Tangará",
+"ibge": 4217907,
+"nome": "CÂMARA MUNICIPAL TANGARÁ",
+"portal": "_pakqlBQP_ARNT2_gUiULw=="
+},
+{
+"municipio": "Tangará",
+"ibge": 4217907,
+"nome": "FUNDO MUNICIPAL DE ASSISTÊNCIA SOCIAL DE TANGARÁ",
+"portal": "TL8Dr22ODpbzY2kRCS7T8A=="
+},
+{
+"municipio": "Tangará",
+"ibge": 4217907,
+"nome": "FUNDO MUNICIPAL SAÚDE TANGARÁ",
+"portal": "vODD-32CsQ-ruVNxhN2pYw=="
+},
+{
+"municipio": "Tangará",
+"ibge": 4217907,
+"nome": "PREFEITURA MUNICIPAL DE TANGARÁ",
+"portal": "iYwwJe_6DMJZ-GPARnQ2Og=="
+},
+{
+"municipio": "Tigrinhos",
+"ibge": 4217956,
+"nome": "CAMARA MUNICIPAL DE TIGRINHOS",
+"portal": "kIo_b7JwOgN4mn69fwdn2g=="
+},
+{
+"municipio": "Tigrinhos",
+"ibge": 4217956,
+"nome": "Fundo Municipal Saúde Tigrinhos",
+"portal": "apvHsTD_VsxIfXUfqP0a3Q=="
+},
+{
+"municipio": "Tigrinhos",
+"ibge": 4217956,
+"nome": "Prefeitura Municipal Tigrinhos",
+"portal": "KYIA0bj5ByiiVVrBDavHsg=="
+},
+{
+"municipio": "Treze de Maio",
+"ibge": 4218400,
+"nome": "Câmara Municipal Treze de Maio",
+"portal": "x1henw-UtSN84PaiG25Rcw=="
+},
+{
+"municipio": "Treze de Maio",
+"ibge": 4218400,
+"nome": "TREZE DE MAIO TRANSPARENTE",
+"portal": "KFDAHiv20V3K6ckruZoeEw=="
+},
+{
+"municipio": "Trombudo Central",
+"ibge": 4218608,
+"nome": "CAMARA MUNICIPAL TROMBUDO CENTRAL",
+"portal": "FCtgYwd6_HyPu3CPf_49pw=="
+},
+{
+"municipio": "Trombudo Central",
+"ibge": 4218608,
+"nome": "FUNDO MUNICIPAL DE SAÚDE",
+"portal": "U2bBBlX-HVy032cQC0fCPg=="
+},
+{
+"municipio": "Trombudo Central",
+"ibge": 4218608,
+"nome": "PREFEITURA MUNICIPAL DE TROMBUDO CENTRAL",
+"portal": "jd6Yj1O83plp0CJ89DzGsw=="
+},
+{
+"municipio": "Tubarão",
+"ibge": 4218707,
+"nome": "CON. INTER. MULT. DOS MUNIC. AMUREL - CIM AMUREL",
+"portal": "uaQnjgt136pIO0WFjuuPxw=="
+},
+{
+"municipio": "Tubarão",
+"ibge": 4218707,
+"nome": "CÂMARA DE VEREADORES DE TUBARÃO",
+"portal": "fYoOh_0WjjSPe8zzjytaBw=="
+},
+{
+"municipio": "Tubarão",
+"ibge": 4218707,
+"nome": "MUNICÍPIO DE TUBARÃO - FUNDAÇÃO MUNICIPAL DE CULTURA",
+"portal": "PubuFpZxs9_LY4OHo1VRqA=="
+},
+{
+"municipio": "Tubarão",
+"ibge": 4218707,
+"nome": "Portal da Transparência - Prefeitura Municipal de Tubarão",
+"portal": "1LgSJKOS-4yIyqEJei_FhA=="
+},
+{
+"municipio": "Turvo",
+"ibge": 4218806,
+"nome": "CIASS - Consórcio Intermunicipal de Assistência Social e Saúde - Turvo/SC",
+"portal": "ClyNbaZjTDQNoI9Yn7cJAA=="
+},
+{
+"municipio": "Turvo",
+"ibge": 4218806,
+"nome": "CÂMARA MUNICIPAL DE TURVO",
+"portal": "uKdnt4OBCgIjRt52tYb-uQ=="
+},
+{
+"municipio": "Turvo",
+"ibge": 4218806,
+"nome": "MUNICÍPIO  DE TURVO",
+"portal": "tJhZtGlUQMqw5EPPg3-hyQ=="
+},
+{
+"municipio": "União do Oeste",
+"ibge": 4218855,
+"nome": "Câmara Municipal União do Oeste",
+"portal": "--fDqEFJt7OjjyEtrYLYnA=="
+},
+{
+"municipio": "União do Oeste",
+"ibge": 4218855,
+"nome": "Fundo Municipal Saúde União do Oeste",
+"portal": "RSToxpq-YxXrniBsxkmbeQ=="
+},
+{
+"municipio": "União do Oeste",
+"ibge": 4218855,
+"nome": "Prefeitura Municipal União do Oeste",
+"portal": "Rh7JmFiVRbuoZq3mo56uqw=="
+},
+{
+"municipio": "Urubici",
+"ibge": 4218905,
+"nome": "CÂMARA MUNICIPAL DE URUBICI",
+"portal": "oPeeSTGZzkm2j_YWTJIkcA=="
+},
+{
+"municipio": "Urubici",
+"ibge": 4218905,
+"nome": "MUNICÍPIO DE URUBICI",
+"portal": "fEgnF_fyV_aofUpNQIKV9Q=="
+},
+{
+"municipio": "Urussanga",
+"ibge": 4219002,
+"nome": "CIRSURES / CONSORCIO INTERM.RESIDUOS SOLIDOS URBANOS / URUSSANGA - SC",
+"portal": "tUfN0B9QjrPy_JebLgjAbw=="
+},
+{
+"municipio": "Urussanga",
+"ibge": 4219002,
+"nome": "Câmara Municipal de Urussanga",
+"portal": "IGWkVm7rp8x5LD50kHVm8w=="
+},
+{
+"municipio": "Urussanga",
+"ibge": 4219002,
+"nome": "Serviço Autônomo Municipal de Água e Esgoto -  SAMAE Urussanga",
+"portal": "w-vwPJjE_ykmv6p22djrvw=="
+},
+{
+"municipio": "Urussanga",
+"ibge": 4219002,
+"nome": "URUSSANGA TRANSPARENTE",
+"portal": "sbLYyLl4bImD4bM6JRvsjg=="
+},
+{
+"municipio": "Vargem",
+"ibge": 4219150,
+"nome": "CÂMARA MUNICIPAL DE VARGEM",
+"portal": "d-q_ac0_ALY1PHe8U0w7Qg=="
+},
+{
+"municipio": "Vargem",
+"ibge": 4219150,
+"nome": "PREFEITURA MUNICIPAL DE VARGEM",
+"portal": "qZCShZyXV9TIhSqLsZqpAQ=="
+},
+{
+"municipio": "Vargem Bonita",
+"ibge": 4219176,
+"nome": "Câmara Municipal de Vargem Bonita",
+"portal": "OUoI2j9w5LM0GSWMiWlotA=="
+},
+{
+"municipio": "Vargem Bonita",
+"ibge": 4219176,
+"nome": "MUNÍCIPIO DE VARGEM BONITA",
+"portal": "jIzyXiM8FCfXauDeS4bk-A=="
+},
+{
+"municipio": "Vargeão",
+"ibge": 4219101,
+"nome": "Câmara Municipal Vargeão",
+"portal": "_fIJLGcfG5i9uqg5e-E9Og=="
+},
+{
+"municipio": "Vargeão",
+"ibge": 4219101,
+"nome": "FUNDO MUNICIPAL DE ASSISTÊNCIA SOCIAL",
+"portal": "z8eMyv2kSHvOL6z-a97byg=="
+},
+{
+"municipio": "Vargeão",
+"ibge": 4219101,
+"nome": "FUNDO MUNICIPAL DE SAÚDE",
+"portal": "GB1VqMm97eQGXi7ZM2GCxw=="
+},
+{
+"municipio": "Vargeão",
+"ibge": 4219101,
+"nome": "PREFEITURA MUNICIPAL DE VARGEÃO",
+"portal": "z8B_Vfxid1wpYBMs5Lk9NQ=="
+},
+{
+"municipio": "Vidal Ramos",
+"ibge": 4219200,
+"nome": "CÂMARA MUNICIPAL DE VIDAL RAMOS",
+"portal": "YAlV3KRBgPIh8nJdCi8OuA=="
+},
+{
+"municipio": "Vidal Ramos",
+"ibge": 4219200,
+"nome": "MUNICÍPIO DE VIDAL RAMOS",
+"portal": "gPDBoHmTkeCD8etU0c5WaA=="
+},
+{
+"municipio": "Videira",
+"ibge": 4219309,
+"nome": "MUNICÍPIO DE CIDADE DAS NUVENS",
+"portal": "9tDPGSHmjM1bV-vHzm7jcw=="
+},
+{
+"municipio": "Xanxerê",
+"ibge": 4219507,
+"nome": "CÂMARA MUNICIPAL DE XANXERÊ",
+"portal": "I61jHfdK4nnOYmXV7BEc_w=="
+},
+{
+"municipio": "Xanxerê",
+"ibge": 4219507,
+"nome": "FUNDO MUNICIPAL ASSISTÊNCIA SOCIAL XANXERÊ",
+"portal": "Vx9CbxsVLlutLBTN9FMPvA=="
+},
+{
+"municipio": "Xanxerê",
+"ibge": 4219507,
+"nome": "FUNDO MUNICIPAL SAÚDE XANXERÊ",
+"portal": "nYnlhC2PYU88NszwLHA4lA=="
+},
+{
+"municipio": "Xanxerê",
+"ibge": 4219507,
+"nome": "PREFEITURA MUNICIPAL DE XANXERÊ",
+"portal": "TgRxnkXxQJPjzNNp8sLRzA=="
+},
+{
+"municipio": "Xavantina",
+"ibge": 4219606,
+"nome": "CÂMARA MUNICIPAL DE XAVANTINA",
+"portal": "_2X0guPrbjUmucdW75GsHQ=="
+},
+{
+"municipio": "Xavantina",
+"ibge": 4219606,
+"nome": "Município de Xavantina",
+"portal": "Qk6TqUOnCxmnUSTtVooYSw=="
+},
+{
+"municipio": "Xaxim",
+"ibge": 4219705,
+"nome": "Câmara Municipal Xaxim",
+"portal": "7sa2__bHTSkjRyvYY1o4rg=="
+},
+{
+"municipio": "Xaxim",
+"ibge": 4219705,
+"nome": "PREFEITURA MUNICIPAL DE XAXIM",
+"portal": "L1niZlmzy01EaubW0zh5WA=="
+},
+{
+"municipio": "Água Doce",
+"ibge": 4200408,
+"nome": "Comissão Municipal de Defesa Civil de Água Doce",
+"portal": "3yljkmvDVRyRTn_dMD-38A=="
+},
+{
+"municipio": "Água Doce",
+"ibge": 4200408,
+"nome": "Câmara Municipal de Vereadores de Água Doce",
+"portal": "svR2FY2dIKaSSdMqckKrKQ=="
+},
+{
+"municipio": "Água Doce",
+"ibge": 4200408,
+"nome": "FUNDO MUNICIPAL DA INFÂNCIA E ADOLESCÊNCIA DE ÁGUA DOCE",
+"portal": "HryufJhDXIiN6Al9sY9EjA=="
+},
+{
+"municipio": "Água Doce",
+"ibge": 4200408,
+"nome": "FUNDO MUNICIPAL DE ASSISTÊNCIA DE ÁGUA DOCE",
+"portal": "FkcTVn7cVZhHrPzvFjw75w=="
+},
+{
+"municipio": "Água Doce",
+"ibge": 4200408,
+"nome": "FUNDO MUNICIPAL DE ASSISTÊNCIA SOCIAL DE ÁGUA DOCE",
+"portal": "DL_K8xRPM0wjD5VVYP57Nw=="
+},
+{
+"municipio": "Água Doce",
+"ibge": 4200408,
+"nome": "FUNDO MUNICIPAL DE SAÚDE DE ÁGUA DOCE",
+"portal": "-nhCxoyiXfPh2Idt8L40UA=="
+},
+{
+"municipio": "Água Doce",
+"ibge": 4200408,
+"nome": "PORTAL DA TRANSPARÊNCIA - PREFEITURA MUNICIPAL DE ÁGUA DOCE",
+"portal": "OnQGjBomnfW13rvf-FSXpw=="
+},
+{
+"municipio": "Águas Mornas",
+"ibge": 4200606,
+"nome": "MUNICÍPIO  DE ÁGUAS MORNAS",
+"portal": "yBN8jDdH-p7YXHprLiiOug=="
+},
+{
+"municipio": "Águas de Chapecó",
+"ibge": 4200507,
+"nome": "CÂMARA MUNICIPAL DE ÁGUAS DE CHAPECÓ",
+"portal": "wFY5j9CZF8XRuPbT1hoKzw=="
+},
+{
+"municipio": "Águas de Chapecó",
+"ibge": 4200507,
+"nome": "FUNDO MUNICIPAL SAÚDE ÁGUAS DE CHAPECÓ",
+"portal": "Lm5pZ0yeRZYIkAqpMY7RAw=="
+},
+{
+"municipio": "Águas de Chapecó",
+"ibge": 4200507,
+"nome": "PREFEITURA MUNICIPAL ÁGUAS DE CHAPECÓ",
+"portal": "WKtxSeGNKgwqAGmqU-Y1iA=="
+}
+]
+}

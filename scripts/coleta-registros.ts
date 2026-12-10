@@ -30,7 +30,7 @@ const { values: a } = parseArgs({
 });
 const raiz = join(import.meta.dirname, "..");
 const cfg = JSON.parse(readFileSync(join(import.meta.dirname, "portais-betha.json"), "utf8")) as
-  { portais: { nome: string; ibge: number; portal: string; consultas: Partial<Record<Conjunto, number>> }[] };
+  { portais: { nome: string; ibge: number; portal: string; consultas: Partial<Record<Conjunto, number | number[]>> }[] };
 const conjuntos = a.conjuntos!.split(",") as Conjunto[];
 const anos = a.anos?.split(",");
 const hoje = new Date().toLocaleDateString("sv-SE");
@@ -47,9 +47,7 @@ for (const p of cfg.portais) {
   if (a.portal && p.portal !== a.portal) continue;
   const slug = p.portal.replace(/[^A-Za-z0-9]/g, "").slice(0, 8);
   const cli = new ClienteBetha(p.portal, 250, (s) => process.env.VERBOSO && console.error(s));
-  for (const conj of conjuntos) {
-    const consulta = p.consultas[conj];
-    if (!consulta) continue;
+  for (const conj of conjuntos) for (const consulta of ([] as number[]).concat(p.consultas[conj] ?? [])) {
     const fonte = `https://transparencia.betha.cloud/#/${p.portal}/consulta/${consulta}`;
     const keys = (await cli.campos(consulta)).map((c) => c.key);
     let campo: string | null; let recortes: string[];
@@ -71,9 +69,9 @@ for (const p of cfg.portais) {
       const ok = r.linhas.length === r.esperado;
       todas &&= ok;
       const recIso = conj === "folha" ? competenciaIso(rec) : rec;
-      const cid = `${p.ibge}-${conj}-${slug}-${recIso}-${hoje}`;
+      const cid = `${p.ibge}-${conj}-${slug}-${consulta}-${recIso}-${hoje}`;
       ids.push(cid);
-      const regs = r.linhas.map((l) => mapearRegistro(conj, l));
+      const regs = r.linhas.map((l) => mapearRegistro(conj, l)).map((g) => (g.entidade ? g : { ...g, entidade: p.nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase() }));
       total += regs.length;
       sql.push(`DELETE FROM registros WHERE carga_id = ${q(cid)};`, `DELETE FROM cargas WHERE id = ${q(cid)};`);
       sql.push(`INSERT INTO cargas (id, municipio_ibge, conjunto, recorte, origem, fonte_url, linhas, total_esperado, completa, publicada, concluida_em, observacoes) VALUES (${[
@@ -88,7 +86,7 @@ for (const p of cfg.portais) {
       const velhas = `SELECT id FROM cargas WHERE origem = ${q(`betha:${p.portal}:${consulta}`)} AND id NOT IN (${ids.map(q).join(", ")})`;
       sql.push(`DELETE FROM registros WHERE carga_id IN (${velhas});`, `DELETE FROM cargas WHERE id IN (${velhas});`);
     }
-    const arq = join(a.saida!, `${p.ibge}-${conj}-${slug}.sql`);
+    const arq = join(a.saida!, `${p.ibge}-${conj}-${slug}-${consulta}.sql`);
     writeFileSync(join(raiz, arq), sql.join("\n") + "\n");
     const linha = `${p.nome} · ${conj}: ${total} linhas em ${recortes.length} recortes${todas ? "" : " (ALGUM INCOMPLETO)"} → ${arq}`;
     resumo.push(linha); console.error(linha);
