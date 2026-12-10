@@ -1,0 +1,1 @@
+UPDATE registros SET entidade = upper(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(entidade,'Ç','C'),'Í','I'),'Ú','U'),'Â','A'),'É','E'),'Ó','O'),'Ã','A'),'Á','A'),'Ê','E'),'Ô','O'),'Õ','O'),'À','A')) WHERE entidade GLOB '*[ÇÍÚÂÉÓÃÁÊÔÕÀ]*';

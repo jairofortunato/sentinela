@@ -49,7 +49,8 @@ function extra(r: Record<string, unknown>, usados: string[], so?: string[]): str
 }
 
 export function mapearRegistro(conjunto: Conjunto, r: Record<string, unknown>): Registro {
-  const base = { fonte_id: String(r["_id"] ?? ""), entidade: txt(r["nomeEntidade"]) };
+  const ent = txt(r["nomeEntidade"]);
+  const base = { fonte_id: String(r["_id"] ?? ""), entidade: ent ? ent.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase() : null };
   switch (conjunto) {
     case "folha": {
       const comp = txt(r["competencia"]);

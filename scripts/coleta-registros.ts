@@ -49,7 +49,9 @@ for (const p of cfg.portais) {
   const cli = new ClienteBetha(p.portal, 250, (s) => process.env.VERBOSO && console.error(s));
   for (const conj of conjuntos) for (const consulta of ([] as number[]).concat(p.consultas[conj] ?? [])) {
     const fonte = `https://transparencia.betha.cloud/#/${p.portal}/consulta/${consulta}`;
-    const keys = (await cli.campos(consulta)).map((c) => c.key);
+    let keys: string[];
+    try { keys = (await cli.campos(consulta)).map((c) => c.key); }
+    catch (e) { const l = `${p.nome} · ${conj}: consulta ${consulta} indisponível (${(e as Error).message.slice(0, 100)})`; resumo.push(l); console.error(l); continue; }
     let campo: string | null; let recortes: string[];
     if (conj === "folha") {
       campo = "competencia";
@@ -57,6 +59,7 @@ for (const p of cfg.portais) {
     } else {
       campo = CAMPOS_ANO.find((k) => keys.includes(k)) ?? null;
       recortes = campo ? ((await cli.valores(consulta, campo)) ?? []).filter((v) => !anos || anos.includes(v)) : ["todos"];
+      if (!recortes.length && !anos) recortes = ["todos"]; // lista de anos vazia no portal: baixa tudo de uma vez
     }
     const sql: string[] = [`-- ${p.nome} · ${conj} · consulta ${consulta} · gerado em ${new Date().toISOString()}`];
     const ids: string[] = [];
