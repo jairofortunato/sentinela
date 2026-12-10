@@ -1,0 +1,117 @@
+import { useState } from "react";
+
+/** Página pública: como qualquer pessoa pega os dados da própria cidade e põe no Sentinela. Sem chave nenhuma. */
+
+const PORTAIS: [string, string, string, string][] = [
+  // cidade, ibge, sistema, portal / observação
+  ["Criciúma", "4204608", "Betha", "n4W91vnHptoBkiHKAxioOA== · consulta 34845"],
+  ["Nova Veneza", "4211603", "Betha", "9W-1qcRgfIHLV6eWLQzpCQ== · consulta 45687"],
+  ["Içara", "4207007", "Betha", "h0C3qPTly07TR2VXjKm9fg=="],
+  ["Forquilhinha", "4205456", "Betha", "YFfgynIaJpiC538_iw4kRQ=="],
+  ["Urussanga", "4219002", "Betha", "sbLYyLl4bImD4bM6JRvsjg=="],
+  ["Siderópolis", "4217600", "Betha", "c4BnkBx8phYUcyBpfTlVxg== (não publica valor pago)"],
+  ["Balneário Rincão", "4220000", "Betha", "RKnJOJYwtLqFoxpLQvqz1w=="],
+  ["Cocal do Sul", "4204251", "Betha", "qtu0z4J_77QAd8cuvwU9yw=="],
+  ["Lauro Müller", "4209607", "Betha", "UJfapwFZe_btE-Ps-7gcKw=="],
+  ["Orleans", "4211702", "Betha", "mJRAZlfGu2RI9KNBWj49aw=="],
+  ["Morro da Fumaça", "4211207", "IPM", "barra robôs: exportação manual ou LAI"],
+  ["Treviso", "4218350", "IPM", "barra robôs: SICONFI ou LAI"],
+  ["Florianópolis", "4205407", "e-Pública", "entidades 2002 (Prefeitura) e 1018 (Câmara)"],
+];
+
+function Cmd({ c }: { c: string }) {
+  const [ok, setOk] = useState(false);
+  return (
+    <div className="cmd">
+      <pre>{c}</pre>
+      <button className="link" onClick={() => navigator.clipboard.writeText(c).then(() => { setOk(true); setTimeout(() => setOk(false), 1200); })}>{ok ? "copiado" : "copiar"}</button>
+    </div>
+  );
+}
+
+export function Dados() {
+  return (
+    <div className="dados">
+      <p className="mono">código aberto · sem chave</p>
+      <h1>Pegue os dados da sua cidade</h1>
+      <p className="lead">Tudo aqui sai dos portais de transparência, com o mesmo acesso de qualquer visitante. Você roda no seu computador, com a IA que quiser.</p>
+
+      <section>
+        <h2><span>01</span> Rode o Sentinela</h2>
+        <p>Precisa de Node 24+ e pnpm.</p>
+        <Cmd c={`git clone <endereço do repositório> sentinela\ncd sentinela && pnpm install && pnpm --dir web build\nnode servidor/src/main.ts`} />
+        <p>Abre em <code>http://127.0.0.1:8787</code>. Para a IA: <code>SENTINELA_IA_PROVEDOR=claude-code</code> usa o seu Claude Code;
+          ou conecte qualquer agente pelo MCP (página <a href="#/agente">Agente</a>).</p>
+      </section>
+
+      <section>
+        <h2><span>02</span> Descubra o sistema do portal</h2>
+        <p>Abra o portal de transparência da prefeitura e olhe o endereço:</p>
+        <table><tbody>
+          <tr><td><code>transparencia.betha.cloud/#/<b>hash</b>/…</code></td><td>Betha</td><td>passo 03</td></tr>
+          <tr><td><code>&lt;cidade&gt;.atende.net/transparencia</code></td><td>IPM</td><td>passo 04</td></tr>
+          <tr><td><code>transparencia.e-publica.net/…/&lt;cidade&gt;</code></td><td>e-Pública</td><td>passo 05</td></tr>
+          <tr><td>outro</td><td>—</td><td>passo 06</td></tr>
+        </tbody></table>
+      </section>
+
+      <section>
+        <h2><span>03</span> Betha</h2>
+        <p>Ache o número da consulta de empenhos (quase sempre “Execução Detalhada de Despesas”):</p>
+        <Cmd c={`node scripts/descobrir-betha.ts --portal "9W-1qcRgfIHLV6eWLQzpCQ=="`} />
+        <p>Baixe os anos que quiser. Cada ano só entra se o número de linhas bater com o total que o portal informa:</p>
+        <Cmd c={`node scripts/coleta-betha.ts --portal "9W-1qcRgfIHLV6eWLQzpCQ==" --ibge 4211603 --consulta 45687 --anos 2025,2026\nnode servidor/src/main.ts --semear data/seed_4211603_betha.sql`} />
+        <p className="nota">Exemplo real: Nova Veneza, 8.602 empenhos em 18 segundos. O código IBGE da cidade está em <a href="https://www.ibge.gov.br/explica/codigos-dos-municipios.php" target="_blank" rel="noreferrer noopener">ibge.gov.br</a>.</p>
+      </section>
+
+      <section>
+        <h2><span>04</span> IPM (atende.net)</h2>
+        <p>O portal bloqueia programas com captcha. <strong>Não contorne.</strong> Em cada tela (pagamentos, diárias, folha), escolha o período e clique em
+          “Dados Abertos”. Junte os CSV com:</p>
+        <Cmd c={`python3 -I scripts/ipm_csv_para_db.py <pasta-dos-csv> <cidade>.db`} />
+        <p className="nota">Poucos arquivos por dia: exportação em massa dispara o bloqueio. O que não tem botão (empenhos, comissionados) vai por pedido LAI.</p>
+      </section>
+
+      <section>
+        <h2><span>05</span> e-Pública</h2>
+        <Cmd c={`node scripts/coleta-epublica.ts --ano 2026 --entidades 2002,1018 --saida data/seed_florianopolis.sql`} />
+        <p className="nota">Fora do navegador a API só entrega o ano corrente. Anos anteriores: passo 06.</p>
+      </section>
+
+      <section>
+        <h2><span>06</span> Qualquer cidade do Brasil</h2>
+        <ul>
+          <li><b>SICONFI</b> (Tesouro): despesa e receita por função, todo ano, todas as cidades. <code>apidatalake.tesouro.gov.br/ords/siconfi/tt/</code></li>
+          <li><b>PNCP</b>: contratos e licitações pelo CNPJ da prefeitura. <code>pncp.gov.br/api/consulta</code></li>
+          <li><b>Pedido LAI</b>: o que não está publicado, a prefeitura tem 20 dias para entregar.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span>07</span> Ponha sua cidade no site</h2>
+        <ol>
+          <li>Cadastre município e órgãos em <code>migrations/</code> (copie <code>0011_amrec.sql</code>).</li>
+          <li>Acrescente a cidade em <code>packages/api/src/municipios.ts</code> e em <code>web/src/cidades.ts</code> (cores e bandeira).</li>
+          <li>Rode a coleta, confira os totais com o portal e mande um pull request <b>só com o código</b>. Os bancos não vão para o git.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2><span>—</span> Regras</h2>
+        <ul>
+          <li>Só dados públicos, com pausa entre chamadas. Bloqueio, captcha ou <code>robots.txt</code> proibindo: pare.</li>
+          <li>Mascare CPF de pessoa física antes de publicar. Nada de endereço ou dado pessoal.</li>
+          <li>Achado é “a explicar”, nunca acusação. Confira a fonte antes de publicar.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span>—</span> Portais já mapeados</h2>
+        <table>
+          <thead><tr><th>Cidade</th><th>IBGE</th><th>Sistema</th><th>Portal</th></tr></thead>
+          <tbody>{PORTAIS.map(([c, i, s, p]) => <tr key={i}><td>{c}</td><td><code>{i}</code></td><td>{s}</td><td><code>{p}</code></td></tr>)}</tbody>
+        </table>
+      </section>
+    </div>
+  );
+}

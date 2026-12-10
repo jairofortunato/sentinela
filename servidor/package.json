@@ -1,0 +1,22 @@
+{
+  "name": "@sentinela/servidor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sentinela fora da Cloudflare: Node + SQLite + qualquer modelo de IA",
+  "scripts": {
+    "start": "node src/main.ts",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@sentinela/api": "workspace:*",
+    "@sentinela/core": "workspace:*",
+    "@sentinela/ia": "workspace:*",
+    "hono": "^4.13.23"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "~5.9.3"
+  }
+}

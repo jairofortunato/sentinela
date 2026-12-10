@@ -1,0 +1,24 @@
+{
+  // Sentinela — Worker principal (API + agentes + site estático).
+  // Conta FIXA: Tigre Onça. Rodar o wrangler sempre por ../scripts/wr (usa sentinela/.env).
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "sentinela",
+  "account_id": "c8156d74c34a20f4150649ea9a9d1630",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-02",
+  "compatibility_flags": ["nodejs_compat"],
+  "upload_source_maps": true,
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "../web/dist", "binding": "ASSETS", "not_found_handling": "single-page-application" },
+  "ai": { "binding": "AI" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "sentinela", "database_id": "local-dev-pendente", "migrations_dir": "../migrations" }
+  ],
+  "durable_objects": { "bindings": [{ "name": "AgenteCidadao", "class_name": "AgenteCidadao" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AgenteCidadao"] }],
+  "observability": { "enabled": true },
+  // Verificação diária de saúde dos conectores (09:00 UTC = 06:00 em Brasília). Só vale após deploy.
+  "triggers": { "crons": ["0 9 * * *"] },
+  "vars": { "AI_GATEWAY_ATIVO": "0", "IA_ATIVA": "0" }
+}

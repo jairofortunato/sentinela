@@ -1,0 +1,17 @@
+{
+  "name": "sentinela",
+  "private": true,
+  "type": "module",
+  "description": "Sentinela — Fiscalização e Cobrança Automatizada",
+  "scripts": {
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "dev": "scripts/wr dev",
+    "db:migrate:local": "scripts/wr d1 migrations apply sentinela --local",
+    "db:seed:local": "scripts/wr d1 execute sentinela --local --file ../data/seed_criciuma.sql"
+  },
+  "devDependencies": {
+    "wrangler": "4.170.0"
+  },
+  "packageManager": "pnpm@9.14.3"
+}

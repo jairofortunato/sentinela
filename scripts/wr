@@ -1,0 +1,13 @@
+#!/bin/sh
+# Roda o wrangler SEMPRE com a chave do projeto (sentinela/.env), nunca com o login global do wrangler,
+# que pode ser de outra conta. Quem usar outra conta: troque ESPERADO e o account_id de worker/wrangler.jsonc.
+set -eu
+RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
+ESPERADO="c8156d74c34a20f4150649ea9a9d1630"   # conta do Sentinela oficial
+[ -f "$RAIZ/.env" ] || { echo "sentinela/.env não encontrado" >&2; exit 1; }
+set -a; . "$RAIZ/.env"; set +a
+[ "${CLOUDFLARE_ACCOUNT_ID:-}" = "$ESPERADO" ] || { echo "CLOUDFLARE_ACCOUNT_ID não é a conta esperada; abortando" >&2; exit 1; }
+[ -n "${CLOUDFLARE_API_TOKEN:-}" ] || { echo "CLOUDFLARE_API_TOKEN vazio; abortando" >&2; exit 1; }
+case "${1:-}" in login|logout) echo "proibido: '$1' mexeria no login global do wrangler" >&2; exit 1;; esac
+cd "$RAIZ/worker"
+exec "$RAIZ/node_modules/.bin/wrangler" "$@"

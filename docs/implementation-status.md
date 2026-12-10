@@ -1,0 +1,110 @@
+# Estado da implementação
+
+Atualizado: 2026-12-03. Legenda: ✅ feito e testado · 🟡 parcial · ⏳ pendente · ⛔ bloqueado (depende do Jairo).
+**Plano: Workers Free** (decisão do Jairo: "vamos sem a conta paga por enquanto"). Tudo abaixo roda local com `scripts/wr dev`.
+
+## MVP — os 4 fluxos
+| Fluxo | Estado | Como verificar |
+|---|---|---|
+| 1. Criciúma: pergunta → evidências → rascunho LAI | ✅ | `POST /api/investigar` (município 4204608) ou a tela Investigar |
+| 2. Florianópolis: idem | ✅ (só 2026; ver limitações) | município 4205407 — shows 2026 = R$ 5.173.287,57 em 27 empenhos |
+| 3. Aprovar → protocolo do cidadão → resposta → análise item a item → recurso → Acervo revisado | ✅ | tela Meus pedidos; teste `respostas.test.ts` |
+| 4. Saúde do conector → deriva → reparo proposto e validado → aprovação/rollback | ✅ | tela Admin → "Verificar fontes agora"; teste `saude.test.ts` |
+
+## Cobrança + agnóstico (2026-12-03, ADR-0007)
+| Item | Estado | Como verificar |
+|---|---|---|
+| 5. Cobrança: contato oficial conferido na página → rascunho com fatos → aprovação SÓ humana → tarefa idempotente para o executor → resultado | ✅ | tela Cobranças; `docs/cobranca.md`; testes `cobranca.test.ts` e `packages/api/test/autorizacao.test.ts` |
+| Token pessoal de agente (`stk_`, escopos ler/preparar/executar, nunca aprovar) | ✅ | tela Conectar agente |
+| Servidor MCP (`mcp/`, 13 ferramentas) | ✅ | testado por stdio contra o dev local |
+| Self-host Node + SQLite (`servidor/`) com a MESMA API | ✅ | `node servidor/src/main.ts` (testado com seed da Câmara de Florianópolis: 810 empenhos) |
+| IA agnóstica (`packages/ia`): Anthropic SDK (opus 5.5, fallback no servidor) e compatível com OpenAI/Ollama | ✅ código e testes com provedor falso · ⏳ teste com chave real |
+| Agente do Worker (Pi) usando o catálogo único de ferramentas | ⏳ (ver docs/agnostico.md) |
+| Teste real com Claude in Chrome | 🟡 o e-mail `recepcao.gabinete@criciuma.sc.gov.br` foi achado no site oficial e verificado; o rascunho `cob_42cb011949b03d6f91609099` está no D1 local **aguardando o Jairo assinar e aprovar**; o envio pelo Gmail ainda não foi testado |
+| Cobrança multicanal (e-mail, formulário, WhatsApp, mensagem direta a perfil oficial, telefone manual) + texto curto | ✅ migration 0009; testes `canais.test.ts` · no D1 local, a cobrança `cob_42cb…` tem 5 canais reais de Criciúma verificados |
+| Pedido LAI protocolado pelo agente (o cidadão faz login, dados, captcha e o "sim"; o protocolo só vale depois da confirmação dele) | ✅ código e testes · ⏳ teste real no formulário de Criciúma (reCAPTCHA) com o Jairo |
+| Licença open source | ⛔ decisão do Jairo |
+
+Correção: a fonte citada em evidências e cobranças agora lista só as cargas que entram na consulta (antes saía a primeira carga do município, por exemplo 2024 numa pergunta sobre 2025).
+
+Testes: core **38** + api **3** + ia **5** passando (`pnpm -r --if-present test`). Antes: `pnpm --filter @sentinela/core test` → **28 passando** (inclui regressão contra o legado, IDOR, máquina LAI,
+PublicationGateway, deriva simulada, limite de consultas D1 do plano Free). Typecheck limpo em core, worker e web.
+
+## Interface e IA local (2026-12-10)
+- ✅ Nova interface: página inicial com a AMREC em ASCII animado + lista de cidades; página por cidade (`#/cidade/<slug>`) com cores e bandeira
+  (Wikimedia Commons, `docs/bandeiras.md`), mapa IBGE em ASCII (`scripts/gera_mapas.py` → `web/src/mapas.json`), fonte monoespaçada.
+- ✅ IA = Claude Code local (`SENTINELA_IA_PROVEDOR=claude-code`), testado: perguntas de Criciúma respondidas pelo MCP em ~25–30 s.
+- ⏳ Dados das outras cidades da AMREC (só Criciúma e Florianópolis carregadas); tela de resultado da consulta direta ainda no estilo antigo.
+
+## Dados carregados (D1 local)
+| Fonte | Linhas | Validação |
+|---|---|---|
+| Criciúma, Betha 34845, 2024/2025/2026 | 15.026 / 16.714 / 18.231 | ids únicos = `totalHits` da API; equivalência com o legado: 0 registros perdidos, 2024 pago idêntico ao centavo |
+| Florianópolis Prefeitura, e-Pública 2002, 2026 | 33.616 | linhas e pago/empenhado/liquidado idênticos aos totais do portal |
+| Florianópolis Câmara, e-Pública 1018, 2026 | 810 | idem |
+
+A importação do legado (`legado-criciuma-empenhos-2026-11-03`) foi **despublicada e removida da prata** ao entrar a coleta nova.
+`data/teste.db` continua com o legado para os testes de regressão.
+
+Atualizar os dados:
+```
+node scripts/coleta-betha.ts --anos 2024,2025,2026            # → data/seed_criciuma_betha.sql (~5 min)
+node scripts/coleta-epublica.ts --ano 2026                     # → data/seed_florianopolis.sql (~30 min, Prefeitura é lenta)
+scripts/wr d1 execute sentinela --local --file ../data/seed_criciuma_betha.sql
+scripts/wr d1 execute sentinela --local --file ../data/seed_florianopolis.sql
+```
+Cargas que não fecham a contagem são gravadas mas **não publicadas**; a anterior continua valendo.
+
+## Fundação
+- ✅ Conta Cloudflare isolada (`scripts/wr`, ADR-0001) · ✅ migrations 0001–0009 · ✅ ModelRouter · ✅ orçamento + kill switch
+- ✅ Agente Pi (`AgenteCidadao`) com Workers AI; falha/limite diário do modelo → mensagem amigável, consulta direta segue funcionando
+- ✅ Free: teto diário de IA US$ 0,10 (≈ 10 mil neurons grátis); fluxos < 45 consultas D1/requisição (teste); cron diário de saúde
+  dos conectores (`0 9 * * *`, só vale após deploy); cargas substituídas são apagadas da prata (limite de 500 MB)
+- ✅ Sessão anônima com cookie HMAC; tudo privado filtra por dono; admin por token próprio
+- ⏳ Login real (link por e-mail) · ⏳ staging/produção
+- ⛔ Deploy: precisa ampliar a chave (D1 Edit) e criar o D1 remoto — **aguarda aprovação do Jairo**
+- ⛔ R2 (bronze hoje fica em `data/bronze/`), AI Gateway, Browser Run além de 10 min/dia, Containers
+
+## Pendências
+- 🟡 Agente conversacional não chama `criar_investigacao` sozinho de forma confiável (a consulta direta cobre o fluxo)
+- ⏳ Florianópolis antes de 2026: e-Pública só entrega o exercício corrente → SICONFI (agregado por função) ou download pelo site
+- ⏳ Câmara de Criciúma e CriciúmaPrev (Betha, mesmos conectores), contratos/licitações (PNCP)
+- ⏳ Resposta LAI em PDF/anexo (hoje: colar texto) · ⏳ protocolo automático via Browser Run (⛔ Free)
+- ⏳ Importar os pedidos LAI do legado (aguarda revisão humana; **prazos de 04/12/2026 no legado — protocolo 29455 e pedidos 6–13**)
+- ⏳ Radar de anomalias, Estúdio, Comunicação, revisão de segurança/LGPD completa
+
+## Limitações conhecidas
+- Betha: a listagem não traz elemento, função, contrato, licitação nem CNPJ (só como filtro). 23 registros (0,05%) sem entidade:
+  a API não deixa filtrá-los por entidade; entram pela passada de complemento.
+- Análise de resposta LAI é por regras (negativa/entrega/dado concreto): é proposta, o cidadão confirma item a item.
+- PublicationGateway é conservador (CPF, e-mail, telefone, dados bancários, RG); nomes de pessoas físicas não são removidos
+  automaticamente → a revisão humana do Acervo é obrigatória.
+- Categorias fora de "shows" usam só palavras (sem classificador); a interface avisa.
+
+## 2026-12-10 (tarde): ações depois da resposta da IA
+
+- **Login sem senha** (`migrations/0010_login.sql`, `packages/core/src/login.ts`): nome + e-mail + código de 6 dígitos (10 min, 5 tentativas).
+  No servidor local o código aparece na tela; fora do local só no terminal (falta ligar um serviço de e-mail). Guarda nome e e-mail (a LAI exige
+  identificar quem pede). CPF nunca. Ao entrar, o que a pessoa fez anônima passa para a conta.
+- **"Pedir informação (LAI)"**: `POST /api/acoes/lai` → a IA chama `criar_pedido_lai` (core `pedido_livre.ts`) e abre `#/pedidos/:id`. Aprovar exige login.
+- **"Preencher no meu Chrome"** (tela do pedido aprovado): `POST /api/pedidos/:id/preencher` → `claude -p --chrome` com token de escopo
+  `executar`, pega a tarefa de protocolo e preenche nome, e-mail, assunto e texto no formulário oficial. Não digita CPF, não resolve captcha e
+  NÃO clica em Enviar; marca "intervenção". Alternativa: "Copiar texto e abrir formulário".
+- **"Cobrar representantes"** (prefeito, vereadores, ouvidoria, controle interno): `POST /api/acoes/cobranca` → a IA registra a investigação
+  (`sem_pedido_lai`), acha os canais oficiais (lê o site oficial; o servidor só marca "verificado" se o valor aparece na página) e cria o rascunho
+  da cobrança. O envio continua exigindo aprovação na tela.
+- A IA local (Claude Code) agora tem WebFetch/WebSearch para achar contatos oficiais.
+- Pendência: o classificador pega "Show Car" em buscas por "show" (falso positivo).
+
+## 2026-12-10 (noite): dados de outras cidades
+
+- `migrations/0011_amrec.sql`: 11 cidades da AMREC + Prefeitura/Câmara de cada (portais Betha conferidos em 04/12; IPM sem portal_url).
+  `MUNICIPIOS_ATIVOS` inclui todas; `/api/municipios` marca `dados` pelo que está carregado (antes era fixo).
+- `scripts/descobrir-betha.ts --portal <hash>`: lista as consultas e aponta a de empenhos ("Execução Detalhada de Despesas").
+  `scripts/coleta-betha.ts` aceita `--portal --ibge --consulta` (campos idênticos aos de Criciúma: 33/33 conferidos em Nova Veneza).
+- Nova Veneza 2025–2026 carregada no banco local (4.421 + 4.181 empenhos, contagem = total da API).
+- `scripts/ipm_csv_para_db.py` copiado do legado (genérico, sem dado pessoal).
+- Página pública `#/dados` ("Pegue os dados da sua cidade"), link no menu e no rodapé.
+- Cloudflare (conta Tigre Onça): a chave do .env dá "Authentication error" em D1 e o R2 está desativado (10042). Nada publicado.
+- Decisão de segurança: **nenhuma chave da Cloudflare vai para o repositório**, nem de leitura. Leitura pública = API do próprio site
+  (GET/POST de consulta, sem login) e arquivos de banco para baixar (R2 público, quando ativado).

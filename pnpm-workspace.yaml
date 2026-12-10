@@ -1,0 +1,6 @@
+packages:
+  - packages/*
+  - worker
+  - web
+  - servidor
+  - mcp

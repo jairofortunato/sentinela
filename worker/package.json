@@ -1,0 +1,25 @@
+{
+  "name": "@sentinela/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "../scripts/wr dev",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@sentinela/core": "workspace:*",
+    "agents": "0.34.1",
+    "@earendil-works/pi-durable": "~1.6.1",
+    "@earendil-works/pi-ai": "~1.6.1",
+    "@earendil-works/pi-schema": "~1.6.1",
+    "@earendil-works/chord": "~1.6.1",
+    "hono": "^4.13.23",
+    "@sentinela/api": "workspace:*"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "typescript": "~5.9.3"
+  }
+}
