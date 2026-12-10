@@ -128,3 +128,5 @@ Cargas que não fecham a contagem são gravadas mas **não publicadas**; a anter
   credor_nome, credor_doc e historico em todos os conectores; `mascararCpf` cobre CPF com dígito a mais; 710 linhas corrigidas no D1 e
   nos seeds; índice FTS reconstruído. Downloads gerados depois da correção.
 - Plano Workers continua Free (Upgrade não feito).
+
+- 2026-12-10: IA ligada no site (IA_ATIVA=1, Workers AI na cota grátis). Teto de US$ 2/dia (configuracoes.orcamento_ia_usd_diario) e kill_switch_agentes; ao esgotar a cota, avisa e a busca direta segue. Teste: Içara/shows 2025 em 10 s, US$ 0,0012.

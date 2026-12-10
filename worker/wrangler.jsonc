@@ -20,5 +20,5 @@
   "observability": { "enabled": true },
   // Verificação diária de saúde dos conectores (09:00 UTC = 06:00 em Brasília). Só vale após deploy.
   "triggers": { "crons": ["0 9 * * *"] },
-  "vars": { "AI_GATEWAY_ATIVO": "0", "IA_ATIVA": "0" }
+  "vars": { "AI_GATEWAY_ATIVO": "0", "IA_ATIVA": "1" }
 }
