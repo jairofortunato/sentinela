@@ -108,3 +108,12 @@ Cargas que não fecham a contagem são gravadas mas **não publicadas**; a anter
 - Cloudflare (conta Tigre Onça): a chave do .env dá "Authentication error" em D1 e o R2 está desativado (10042). Nada publicado.
 - Decisão de segurança: **nenhuma chave da Cloudflare vai para o repositório**, nem de leitura. Leitura pública = API do próprio site
   (GET/POST de consulta, sem login) e arquivos de banco para baixar (R2 público, quando ativado).
+
+## 2026-12-10: no ar
+
+- Site: https://sentinela.tigresonca.workers.dev (Workers Free). D1 `sentinela` (24b09783…) com Criciúma 2024–26, Florianópolis 2026 e Nova Veneza 2025–26.
+- Na web: busca nos dados funciona; IA (IA_ATIVA=0, falta crédito de Workers AI), login (falta serviço de e-mail) e preenchimento no Chrome
+  aparecem como "em breve" e mandam para "Use no seu computador" (#/dados). `/api/recursos` diz o que cada servidor oferece.
+- Chave `sentinela-tigreonca`: + D1 Edit, + Workers AI Read. Falta R2 (precisa ativar o R2) — depois: Workers R2 Storage Edit.
+- Segredos SESSION_SECRET e ADMIN_TOKEN via `wrangler secret`; o ADMIN_TOKEN fica só no `.env` local (ADMIN_TOKEN_WEB).
+- Repositório público: https://github.com/jairofortunato/sentinela (AGPL-3.0). Material do mantenedor em `privado/` (fora do git).

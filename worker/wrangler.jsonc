@@ -8,12 +8,12 @@
   "compatibility_date": "2026-12-02",
   "compatibility_flags": ["nodejs_compat"],
   "upload_source_maps": true,
-  "workers_dev": false,
+  "workers_dev": true,
   "preview_urls": false,
   "assets": { "directory": "../web/dist", "binding": "ASSETS", "not_found_handling": "single-page-application" },
   "ai": { "binding": "AI" },
   "d1_databases": [
-    { "binding": "DB", "database_name": "sentinela", "database_id": "local-dev-pendente", "migrations_dir": "../migrations" }
+    { "binding": "DB", "database_name": "sentinela", "database_id": "24b09783-96f7-48d0-a2e3-486fb2393e1f", "migrations_dir": "../migrations" }
   ],
   "durable_objects": { "bindings": [{ "name": "AgenteCidadao", "class_name": "AgenteCidadao" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AgenteCidadao"] }],
