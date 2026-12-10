@@ -1,3 +1,4 @@
+import { mascararCpf } from "../seguranca.ts";
 /** Geração de SQL para cargas no D1 (arquivos aplicados com `wrangler d1 execute --file`). */
 export const sqlValor = (v: unknown): string =>
   v == null ? "NULL" : typeof v === "number" ? (Number.isFinite(v) ? String(v) : "NULL") : `'${String(v).replace(/'/g, "''")}'`;
@@ -10,11 +11,14 @@ export interface LinhaEmpenho {
   valor_empenhado: number; valor_liquidado: number; valor_pago: number; saldo_a_pagar: number;
 }
 
+/** CPF nunca sai do coletor: históricos citam CPF de pessoas (decisão judicial, acolhimento, diárias). */
+const semCpf = (t: string | null | undefined) => (t == null ? t ?? null : mascararCpf(t));
+
 export function sqlEmpenho(sid: string, ibge: number, l: LinhaEmpenho, fonteUrl: string | null): string {
   return "INSERT INTO empenhos (id, sinc_id, municipio_ibge, entidade, ano, numero, data_empenho, credor_nome, credor_doc, historico," +
     " elemento, funcao, subfuncao, programa, recurso, numero_licitacao, numero_contrato, valor_empenhado, valor_liquidado, valor_pago," +
     " saldo_a_pagar, fonte_id, fonte_url) VALUES (" + [
-      `${sid}:${l.fonte_id}`, sid, ibge, l.entidade, l.ano, l.numero, l.data_empenho, l.credor_nome, l.credor_doc, l.historico,
+      `${sid}:${l.fonte_id}`, sid, ibge, l.entidade, l.ano, l.numero, l.data_empenho, semCpf(l.credor_nome), semCpf(l.credor_doc), semCpf(l.historico),
       l.elemento, l.funcao ?? null, l.subfuncao ?? null, l.programa ?? null, l.recurso ?? null, l.numero_licitacao, l.numero_contrato,
       l.valor_empenhado, l.valor_liquidado, l.valor_pago, l.saldo_a_pagar, l.fonte_id, fonteUrl,
     ].map(sqlValor).join(", ") + ");";

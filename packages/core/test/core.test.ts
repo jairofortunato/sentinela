@@ -160,3 +160,12 @@ test("regressão legado: shows de Criciúma 2025 = R$ 1.148.500,00 (shows_amrec)
   assert.equal(r.totais.pago, 114850000);
   assert.ok(r.registros.every((x) => !/\d{11}/.test(x.credor_nome ?? "")), "CPF não pode aparecer no nome do credor");
 });
+
+test("coletor: CPF no histórico e no nome do credor sai mascarado", async () => {
+  const { sqlEmpenho } = await import("../src/conectores/sql.ts");
+  const sql = sqlEmpenho("s", 4204608, { fonte_id: "1", entidade: "P", ano: 2025, numero: "1", data_empenho: null, credor_nome: "FULANA 12345678909",
+    credor_doc: null, historico: "Pagamento por decisão judicial para FULANA, CPF: 123.456.789-09.", elemento: null, numero_licitacao: null,
+    numero_contrato: null, valor_empenhado: 1, valor_liquidado: 1, valor_pago: 1, saldo_a_pagar: 0 } as any, null);
+  assert.ok(!/123\.456\.789-09|12345678909/.test(sql));
+  assert.match(sql, /\*\*\*\.456\.789-\*\*/);
+});

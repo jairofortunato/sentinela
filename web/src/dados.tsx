@@ -6,17 +6,25 @@ const PORTAIS: [string, string, string, string][] = [
   // cidade, ibge, sistema, portal / observação
   ["Criciúma", "4204608", "Betha", "n4W91vnHptoBkiHKAxioOA== · consulta 34845"],
   ["Nova Veneza", "4211603", "Betha", "9W-1qcRgfIHLV6eWLQzpCQ== · consulta 45687"],
-  ["Içara", "4207007", "Betha", "h0C3qPTly07TR2VXjKm9fg=="],
-  ["Forquilhinha", "4205456", "Betha", "YFfgynIaJpiC538_iw4kRQ=="],
-  ["Urussanga", "4219002", "Betha", "sbLYyLl4bImD4bM6JRvsjg=="],
-  ["Siderópolis", "4217600", "Betha", "c4BnkBx8phYUcyBpfTlVxg== (não publica valor pago)"],
-  ["Balneário Rincão", "4220000", "Betha", "RKnJOJYwtLqFoxpLQvqz1w=="],
-  ["Cocal do Sul", "4204251", "Betha", "qtu0z4J_77QAd8cuvwU9yw=="],
-  ["Lauro Müller", "4209607", "Betha", "UJfapwFZe_btE-Ps-7gcKw=="],
-  ["Orleans", "4211702", "Betha", "mJRAZlfGu2RI9KNBWj49aw=="],
+  // consultas de empenhos conferidas em 2026-12-10
+  ["Içara", "4207007", "Betha", "h0C3qPTly07TR2VXjKm9fg== · consulta 105377"],
+  ["Forquilhinha", "4205456", "Betha", "YFfgynIaJpiC538_iw4kRQ== · consulta 63682"],
+  ["Urussanga", "4219002", "Betha", "sbLYyLl4bImD4bM6JRvsjg== (formato antigo: sem “Execução Detalhada”)"],
+  ["Siderópolis", "4217600", "Betha", "c4BnkBx8phYUcyBpfTlVxg== · consulta 20052"],
+  ["Balneário Rincão", "4220000", "Betha", "RKnJOJYwtLqFoxpLQvqz1w== · consulta 40506"],
+  ["Cocal do Sul", "4204251", "Betha", "qtu0z4J_77QAd8cuvwU9yw== · consulta 98262"],
+  ["Lauro Müller", "4209607", "Betha", "UJfapwFZe_btE-Ps-7gcKw== · consulta 4815"],
+  ["Orleans", "4211702", "Betha", "mJRAZlfGu2RI9KNBWj49aw== · consulta 57140"],
   ["Morro da Fumaça", "4211207", "IPM", "barra robôs: exportação manual ou LAI"],
   ["Treviso", "4218350", "IPM", "barra robôs: SICONFI ou LAI"],
   ["Florianópolis", "4205407", "e-Pública", "entidades 2002 (Prefeitura) e 1018 (Câmara)"],
+];
+
+const R2 = "https://pub-bcea159b36044454819fdcb306cf59dc.r2.dev/v1";
+const PRONTOS: [string, string][] = [
+  ["criciuma", "Criciúma 2024–26"], ["florianopolis", "Florianópolis 2026"], ["icara", "Içara 2025–26"], ["forquilhinha", "Forquilhinha 2025–26"],
+  ["cocal-do-sul", "Cocal do Sul 2025–26"], ["orleans", "Orleans 2025–26"], ["lauro-muller", "Lauro Müller 2025–26"], ["balneario-rincao", "Balneário Rincão 2025–26"],
+  ["sideropolis", "Siderópolis 2025–26"], ["nova-veneza", "Nova Veneza 2025–26"],
 ];
 
 function Cmd({ c }: { c: string }) {
@@ -42,6 +50,14 @@ export function Dados() {
         <Cmd c={`git clone https://github.com/jairofortunato/sentinela.git\ncd sentinela && pnpm install && pnpm --dir web build\nnode servidor/src/main.ts`} />
         <p>Abre em <code>http://127.0.0.1:8787</code>. Para a IA: <code>SENTINELA_IA_PROVEDOR=claude-code</code> usa o seu Claude Code;
           ou conecte qualquer agente pelo MCP (página <a href="#/agente">Agente</a>).</p>
+      </section>
+
+      <section>
+        <h2><span>↓</span> Ou baixe os dados prontos</h2>
+        <p>Empenhos já coletados e conferidos com o total de cada portal, com CPF mascarado. Sem chave, sem cadastro.</p>
+        <ul className="baixar">{PRONTOS.map(([a, n]) => <li key={a}><a href={`${R2}/${a}.sql.gz`}>{n}</a></li>)}</ul>
+        <Cmd c={`curl -sO ${R2}/criciuma.sql.gz && gunzip criciuma.sql.gz\nnode servidor/src/main.ts --semear criciuma.sql`} />
+        <p className="nota">Lista com tamanho e SHA-256 de cada arquivo: <a href={`${R2}/index.json`}>index.json</a>.</p>
       </section>
 
       <section>
@@ -100,7 +116,7 @@ export function Dados() {
         <h2><span>—</span> Regras</h2>
         <ul>
           <li>Só dados públicos, com pausa entre chamadas. Bloqueio, captcha ou <code>robots.txt</code> proibindo: pare.</li>
-          <li>Mascare CPF de pessoa física antes de publicar. Nada de endereço ou dado pessoal.</li>
+          <li>CPF aparece também no texto do histórico (decisão judicial, acolhimento), não só no campo de documento. O coletor mascara os dois; confira antes de publicar. Nada de endereço ou dado pessoal.</li>
           <li>Achado é “a explicar”, nunca acusação. Confira a fonte antes de publicar.</li>
         </ul>
       </section>

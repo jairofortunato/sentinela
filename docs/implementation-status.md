@@ -117,3 +117,14 @@ Cargas que não fecham a contagem são gravadas mas **não publicadas**; a anter
 - Chave `sentinela-tigreonca`: + D1 Edit, + Workers AI Read. Falta R2 (precisa ativar o R2) — depois: Workers R2 Storage Edit.
 - Segredos SESSION_SECRET e ADMIN_TOKEN via `wrangler secret`; o ADMIN_TOKEN fica só no `.env` local (ADMIN_TOKEN_WEB).
 - Repositório público: https://github.com/jairofortunato/sentinela (AGPL-3.0). Material do mantenedor em `privado/` (fora do git).
+
+## 2026-12-10 (noite): R2, 10 cidades e correção de CPF
+
+- R2 ativado; chave + Workers R2 Storage Edit. Bucket público `sentinela-dados` (r2.dev): `v1/<cidade>.sql.gz` + `v1/index.json` (SHA-256).
+- D1 do site com 10 cidades (Criciúma, Florianópolis, Içara, Forquilhinha, Cocal do Sul, Orleans, Lauro Müller, Balneário Rincão,
+  Siderópolis, Nova Veneza), 221 MB. Urussanga fica de fora: o portal não tem "Execução Detalhada de Despesas" (só "Pagamentos de empenhos").
+- **Incidente corrigido:** históricos de empenho traziam CPF completo de pessoas (decisão judicial, acolhimento institucional). O conector
+  só mascarava `credor_doc`. Ficou exposto no site de ~14h40 a ~19h de 10/12/2026 (busca por palavra). Agora `sqlEmpenho` mascara
+  credor_nome, credor_doc e historico em todos os conectores; `mascararCpf` cobre CPF com dígito a mais; 710 linhas corrigidas no D1 e
+  nos seeds; índice FTS reconstruído. Downloads gerados depois da correção.
+- Plano Workers continua Free (Upgrade não feito).

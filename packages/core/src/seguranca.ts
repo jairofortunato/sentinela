@@ -11,7 +11,10 @@ export function comoDadoNaoConfiavel(origem: string, conteudo: string, max = 20_
 
 /** Mascara CPF completo (###.###.###-##) que eventualmente venha da fonte. */
 export function mascararCpf(texto: string): string {
-  return texto.replace(/(?<!\d)(\d{3})\.?(\d{3})\.?(\d{3})-?(\d{2})(?!\d)/g, "***.$2.$3-**");
+  // pontuado (aceita erro de digitação com 3 dígitos finais) ou só números
+  return texto
+    .replace(/(?<!\d)(\d{3})\.(\d{3})\.(\d{3})-?\d{2,3}(?!\d)/g, "***.$2.$3-**")
+    .replace(/(?<!\d)(\d{3})(\d{3})(\d{3})-?(\d{2})(?!\d)/g, "***.$2.$3-**");
 }
 
 /** Identificador aleatório não previsível. */
