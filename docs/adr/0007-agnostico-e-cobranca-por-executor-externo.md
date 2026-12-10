@@ -20,4 +20,4 @@ do e-mail do cidadão. Na web isso acontece pelas ferramentas de navegador (Clau
 - Não há SMTP, OAuth do Gmail nem segredo de e-mail no servidor. A responsabilidade e a autoria da mensagem ficam com o cidadão.
 - Um agente comprometido pode no máximo criar rascunhos e executar o que o cidadão já aprovou.
 - O agente do Worker (Pi) ainda não usa o catálogo único (pendência registrada em docs/agnostico.md).
-- A licença de código aberto ainda **não foi escolhida** (decisão do Jairo).
+- Licença: **AGPL-3.0** (escolhida em 2026-12-10).

@@ -3,11 +3,12 @@
 Plataforma aberta de fiscalização do poder público: dados oficiais com fonte, pedidos de acesso à informação (LAI) e cobrança cidadã.
 Funciona na Cloudflare (versão web) **ou** em qualquer máquina com Node e SQLite, com **qualquer** modelo de IA (Claude, modelos
 compatíveis com OpenAI, Ollama local) ou sem IA. O seu próprio agente (Claude Code, Claude in Chrome, Cursor...) se conecta por MCP.
-MVP: Criciúma (4204608) e Florianópolis (4205407), SC.
+Cidades: Criciúma, Florianópolis e a AMREC (sul de SC); qualquer cidade com portal Betha entra com dois comandos.
 
-Estado: desenvolvimento local. Ver `docs/implementation-status.md`. Regras para IAs programadoras: `AGENTS.md`.
+Estado: funciona completo no seu computador. No site, IA, login e preenchimento no navegador ficam prontos em breve. Ver `docs/implementation-status.md`. Regras para IAs programadoras: `AGENTS.md`.
 
 ```
+git clone https://github.com/jairofortunato/sentinela.git && cd sentinela
 pnpm install && (cd web && npx vite build)
 
 # A) sem Cloudflare (docs/agnostico.md)
@@ -22,4 +23,6 @@ scripts/wr dev --port 8787     # http://localhost:8787
 claude mcp add sentinela --env SENTINELA_URL=http://localhost:8787 --env SENTINELA_TOKEN=stk_… -- node mcp/src/main.ts
 ```
 
-Cobrança: `docs/cobranca.md`. Licença: **a definir**.
+Cobrança: `docs/cobranca.md`. Como pegar os dados da sua cidade: página **Use no seu computador** do site (`#/dados`).
+
+Licença: **AGPL-3.0** (arquivo `LICENSE`). Quem rodar uma versão modificada como site precisa publicar o código.

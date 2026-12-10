@@ -23,7 +23,7 @@ Atualizado: 2026-12-03. Legenda: ✅ feito e testado · 🟡 parcial · ⏳ pend
 | Teste real com Claude in Chrome | 🟡 o e-mail `recepcao.gabinete@criciuma.sc.gov.br` foi achado no site oficial e verificado; o rascunho `cob_42cb011949b03d6f91609099` está no D1 local **aguardando o Jairo assinar e aprovar**; o envio pelo Gmail ainda não foi testado |
 | Cobrança multicanal (e-mail, formulário, WhatsApp, mensagem direta a perfil oficial, telefone manual) + texto curto | ✅ migration 0009; testes `canais.test.ts` · no D1 local, a cobrança `cob_42cb…` tem 5 canais reais de Criciúma verificados |
 | Pedido LAI protocolado pelo agente (o cidadão faz login, dados, captcha e o "sim"; o protocolo só vale depois da confirmação dele) | ✅ código e testes · ⏳ teste real no formulário de Criciúma (reCAPTCHA) com o Jairo |
-| Licença open source | ⛔ decisão do Jairo |
+| Licença open source | ✅ AGPL-3.0 (2026-12-10) |
 
 Correção: a fonte citada em evidências e cobranças agora lista só as cargas que entram na consulta (antes saía a primeira carga do município, por exemplo 2024 numa pergunta sobre 2025).
 

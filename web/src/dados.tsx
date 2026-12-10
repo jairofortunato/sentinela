@@ -39,7 +39,7 @@ export function Dados() {
       <section>
         <h2><span>01</span> Rode o Sentinela</h2>
         <p>Precisa de Node 24+ e pnpm.</p>
-        <Cmd c={`git clone <endereço do repositório> sentinela\ncd sentinela && pnpm install && pnpm --dir web build\nnode servidor/src/main.ts`} />
+        <Cmd c={`git clone https://github.com/jairofortunato/sentinela.git\ncd sentinela && pnpm install && pnpm --dir web build\nnode servidor/src/main.ts`} />
         <p>Abre em <code>http://127.0.0.1:8787</code>. Para a IA: <code>SENTINELA_IA_PROVEDOR=claude-code</code> usa o seu Claude Code;
           ou conecte qualquer agente pelo MCP (página <a href="#/agente">Agente</a>).</p>
       </section>
