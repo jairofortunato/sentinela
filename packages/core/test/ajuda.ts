@@ -21,6 +21,8 @@ export function bancoTeste(): { db: DatabaseSync; banco: Banco } {
   const db = new DatabaseSync(":memory:");
   const dir = join(RAIZ, "migrations");
   for (const f of readdirSync(dir).filter((x) => x.endsWith(".sql")).sort()) db.exec(readFileSync(join(dir, f), "utf8"));
+  const dirReg = join(RAIZ, "migrations_registros");
+  for (const f of readdirSync(dirReg).filter((x) => x.endsWith(".sql")).sort()) db.exec(readFileSync(join(dirReg, f), "utf8"));
   return { db, banco: bancoDe(db) };
 }
 

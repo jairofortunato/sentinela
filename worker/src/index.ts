@@ -11,6 +11,7 @@ const app = criarApp((e) => {
   const env = e as Env;
   return {
     banco: banco(env),
+    registros: bancoD1(env.REG as unknown as D1Like),
     sessionSecret: env.SESSION_SECRET,
     adminToken: env.ADMIN_TOKEN,
     modo: "web",

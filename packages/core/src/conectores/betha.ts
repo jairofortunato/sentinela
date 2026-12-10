@@ -150,13 +150,22 @@ export class ClienteBetha {
     const keys = new Set(cs.map((c) => c.key));
     const campoAno = ["ano", "anoExercicio"].find((k) => keys.has(k));
     if (!campoAno) throw new Error(`consulta ${consulta} não tem campo de ano (ano/anoExercicio)`);
-    const sort = campoAno;
-    const fina = cs.find((c) => c.type === "String" && !particao.includes(c.key))?.key;
+    return this.registros(consulta, { [campoAno]: [String(ano)] }, particao, campoAno);
+  }
+
+  /**
+   * Todos os registros que casam com um filtro base (ex.: { competencia: ["03/2025"] }), sem perder nem repetir linhas.
+   * `ordem` precisa ser um campo existente; `particao` lista campos usados para dividir pedaços grandes.
+   */
+  async registros(consulta: number, base: Filtros, particao: string[], ordem?: string): Promise<{ linhas: Record<string, unknown>[]; esperado: number; avisos: string[] }> {
+    const cs = await this.campos(consulta);
+    const keys = new Set(cs.map((c) => c.key));
+    const sort = ordem ?? Object.keys(base)[0] ?? cs[0]!.key;
+    const fina = cs.find((c) => c.type === "String" && !particao.includes(c.key) && !(c.key in base) && !/cpf|cnpj/i.test(c.key))?.key;
     const resto0 = particao.filter((k) => keys.has(k));
     const vistos = new Set<string>();
     const linhas: Record<string, unknown>[] = [];
     const avisos: string[] = [];
-    const base: Filtros = { [campoAno]: [String(ano)] };
     const esperado = await this.contar(consulta, base, sort);
 
     const adiciona = (hits: any[], filtros: Filtros) => {
@@ -171,7 +180,7 @@ export class ClienteBetha {
     // Dividir por valores perde linhas com o campo vazio ou grafia que o filtro não casa. O complemento
     // pagina o bloco inteiro por várias ordenações e une por id até a contagem fechar.
     const complemento = async (filtros: Filtros, n: number, antes: number) => {
-      const ordens = [...new Set([fina, "numeroEmpenho", "dataEmpenho", "valorEmpenho", "credor.nomeCredor", sort].filter((k): k is string => !!k && keys.has(k)))];
+      const ordens = [...new Set([fina, "numeroEmpenho", "dataEmpenho", "valorEmpenho", "credor.nomeCredor", "nomeServidor", "objeto", "numero", sort].filter((k): k is string => !!k && keys.has(k)))];
       for (const ord of ordens) {
         if (linhas.length - antes >= n) return;
         for (let off = 0; off < n; off += BETHA_PAGINA) adiciona((await this.busca(consulta, filtros, off, BETHA_PAGINA, ord)).hits ?? [], {});

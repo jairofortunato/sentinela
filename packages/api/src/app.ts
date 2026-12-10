@@ -16,7 +16,7 @@ import {
   prepararCobranca, obterCobranca, listarCobrancas, editarCobranca, aprovarCobranca, cancelarCobranca, pegarTarefa, registrarResultado, linkManual, definirCanais,
   pegarTarefaProtocolo, informarExecucaoProtocolo, protocoloNaoRegistrado, TIPOS_CONTATO, ROTULO_TIPO,
   criarTokenAgente, listarTokens, revogarToken, resolverTokenAgente,
-  pedirCodigo, confirmarCodigo, perfil, criarPedidoLaiLivre, LoginInvalido, sobreOsDados, agruparEmpenhos, pontosAExplicar,
+  pedirCodigo, confirmarCodigo, perfil, criarPedidoLaiLivre, LoginInvalido, sobreOsDados, agruparEmpenhos, pontosAExplicar, buscarRegistros, agruparRegistros, pontosFolha, resumoRegistros, CONJUNTOS,
   type Avaliacao, type Banco, type BuscarPagina, type Cargo, type Escopo, type Motivo,
 } from "@sentinela/core";
 import { interpretarPergunta, MUNICIPIOS_ATIVOS } from "./municipios.ts";
@@ -27,6 +27,8 @@ export interface RespostaAgente { texto: string; status: string; custo_usd: numb
 
 export interface Deps {
   banco: Banco;
+  /** Banco de folha, contratos, licitações, diárias e obras (no site é outro D1; local é o mesmo arquivo). */
+  registros?: Banco;
   sessionSecret: string | undefined;
   adminToken: string | undefined;
   /** Conversa com o agente embutido (opcional: a API funciona sem IA). */
@@ -94,6 +96,7 @@ export function criarApp(obterDeps: (env: unknown) => Deps) {
   const app = new Hono<{ Variables: Vars & { deps: Deps } }>();
   const d = (c: C) => c.get("deps");
   const bd = (c: C) => c.get("deps").banco;
+  const reg = (c: C) => c.get("deps").registros ?? c.get("deps").banco;
 
   app.use("*", async (c, next) => {
     c.set("deps", obterDeps(c.env));
@@ -147,7 +150,22 @@ export function criarApp(obterDeps: (env: unknown) => Deps) {
     const b = await corpo<{ municipio_ibge: number; palavras?: string[]; credor?: string; anos?: number[]; entidade?: string }>(c);
     return c.json(await buscarGastos(bd(c), { ...b, municipio_ibge: ibgeValido(b.municipio_ibge) }));
   });
-  app.get("/api/analise/sobre", async (c) => c.json(await sobreOsDados(bd(c), ibgeValido(c.req.query("municipio")))));
+  app.get("/api/analise/sobre", async (c) => c.json(await sobreOsDados(bd(c), ibgeValido(c.req.query("municipio")), reg(c))));
+  app.get("/api/registros/resumo", async (c) => c.json(await resumoRegistros(reg(c), ibgeValido(c.req.query("municipio")))));
+  const conjuntoOk = (x: unknown) => {
+    if (!CONJUNTOS.includes(x as never)) throw new RespostaErro(400, `conjunto deve ser um de: ${CONJUNTOS.join(", ")}`);
+    return x as (typeof CONJUNTOS)[number];
+  };
+  app.post("/api/registros/buscar", async (c) => {
+    const b = await corpo<Record<string, any>>(c);
+    return c.json(await buscarRegistros(reg(c), { ...b, municipio_ibge: ibgeValido(b.municipio_ibge), conjunto: conjuntoOk(b.conjunto) }));
+  });
+  app.post("/api/registros/agrupar", async (c) => {
+    const b = await corpo<Record<string, any>>(c);
+    return c.json(await agruparRegistros(reg(c), { ...b, por: b.por, municipio_ibge: ibgeValido(b.municipio_ibge), conjunto: conjuntoOk(b.conjunto) }));
+  });
+  app.get("/api/registros/pontos-folha", async (c) =>
+    c.json(await pontosFolha(reg(c), ibgeValido(c.req.query("municipio")), c.req.query("competencia") ?? undefined)));
   app.post("/api/analise/agrupar", async (c) => {
     const b = await corpo<{ municipio_ibge: number; por: "credor" | "entidade" | "ano" | "mes"; palavras?: string[]; credor?: string; anos?: number[]; entidade?: string; ordem?: "pago" | "empenhos"; limite?: number }>(c);
     if (!["credor", "entidade", "ano", "mes"].includes(b.por)) throw new RespostaErro(400, "por deve ser credor, entidade, ano ou mes.");

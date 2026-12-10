@@ -1,5 +1,6 @@
 export interface Env {
   DB: D1Database;
+  REG: D1Database;
   AI: Ai;
   ASSETS: Fetcher;
   AgenteCidadao: DurableObjectNamespace<import("./agente-cidadao.ts").AgenteCidadao>;

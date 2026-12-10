@@ -1,0 +1,27 @@
+{
+  "_leia": "Portais Betha e números das consultas por conjunto (conferidos em 2026-12-10). Use scripts/descobrir-betha.ts --todas para achar os de outra cidade.",
+  "portais": [
+    { "nome": "Prefeitura de Criciúma", "ibge": 4204608, "portal": "n4W91vnHptoBkiHKAxioOA==",
+      "consultas": { "folha": 34850, "contratos": 87437, "licitacoes": 34862, "dispensas": 34864, "inexigibilidades": 34863, "diarias": 211947 } },
+    { "nome": "Prefeitura de Nova Veneza", "ibge": 4211603, "portal": "9W-1qcRgfIHLV6eWLQzpCQ==",
+      "consultas": { "folha": 57127, "contratos": 45727, "licitacoes": 45704, "dispensas": 45706, "inexigibilidades": 45705, "diarias": 211856, "obras": 45709 } },
+    { "nome": "Prefeitura de Içara", "ibge": 4207007, "portal": "h0C3qPTly07TR2VXjKm9fg==",
+      "consultas": { "folha": 105419, "contratos": 184299, "licitacoes": 105398, "dispensas": 105372, "inexigibilidades": 105384, "diarias": 211724, "obras": 105390 } },
+    { "nome": "Prefeitura de Forquilhinha", "ibge": 4205456, "portal": "YFfgynIaJpiC538_iw4kRQ==",
+      "consultas": { "folha": 78968, "contratos": 76652, "licitacoes": 67457, "diarias": 210739, "obras": 190279 } },
+    { "nome": "Câmara de Forquilhinha", "ibge": 4205456, "portal": "DS6oBQJm3Zflwuv133w0-A==",
+      "consultas": { "folha": 65532, "contratos": 65567, "licitacoes": 65544, "dispensas": 65546, "inexigibilidades": 65545, "diarias": 211527 } },
+    { "nome": "Prefeitura de Siderópolis", "ibge": 4217600, "portal": "c4BnkBx8phYUcyBpfTlVxg==",
+      "consultas": { "folha": 20062, "contratos": 20100, "licitacoes": 20950, "dispensas": 20079, "inexigibilidades": 20078, "diarias": 211793, "obras": 20082 } },
+    { "nome": "Prefeitura de Balneário Rincão", "ibge": 4220000, "portal": "RKnJOJYwtLqFoxpLQvqz1w==",
+      "consultas": { "folha": 40511, "contratos": 40546, "licitacoes": 40523, "dispensas": 40525, "inexigibilidades": 40524, "diarias": 212037, "obras": 40528 } },
+    { "nome": "Prefeitura de Cocal do Sul", "ibge": 4204251, "portal": "qtu0z4J_77QAd8cuvwU9yw==",
+      "consultas": { "folha": 98264, "contratos": 98278, "licitacoes": 98236, "dispensas": 98246, "inexigibilidades": 98244, "diarias": 211425, "obras": 98242 } },
+    { "nome": "Prefeitura de Lauro Müller", "ibge": 4209607, "portal": "UJfapwFZe_btE-Ps-7gcKw==",
+      "consultas": { "folha": 4824, "contratos": 4814, "licitacoes": 4801, "dispensas": 4826, "inexigibilidades": 4813, "diarias": 211734, "obras": 4810 } },
+    { "nome": "Prefeitura de Orleans", "ibge": 4211702, "portal": "mJRAZlfGu2RI9KNBWj49aw==",
+      "consultas": { "folha": 109472, "contratos": 57180, "licitacoes": 57157, "dispensas": 57159, "inexigibilidades": 57158, "diarias": 211105, "obras": 57162 } },
+    { "nome": "Prefeitura de Urussanga", "ibge": 4219002, "portal": "sbLYyLl4bImD4bM6JRvsjg==",
+      "consultas": { "contratos": 2296, "licitacoes": 2196, "obras": 2072 } }
+  ]
+}

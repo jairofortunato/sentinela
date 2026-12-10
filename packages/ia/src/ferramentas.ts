@@ -7,7 +7,7 @@
  */
 import {
   buscarGastos, comoDadoNaoConfiavel, formatarReais, investigarGastos, rankingFornecedores, listarInvestigacoes, listarPedidos,
-  listarContatos, ondeProcurar, criarPedidoLaiLivre, sobreOsDados, agruparEmpenhos, pontosAExplicar, COMO_PESQUISAR, proporContato, prepararCobranca, listarCobrancas, obterCobranca, CARGOS, MOTIVOS, ROTULO_CARGO,
+  listarContatos, ondeProcurar, criarPedidoLaiLivre, sobreOsDados, agruparEmpenhos, pontosAExplicar, COMO_PESQUISAR, buscarRegistros, agruparRegistros, pontosFolha, CONJUNTOS, proporContato, prepararCobranca, listarCobrancas, obterCobranca, CARGOS, MOTIVOS, ROTULO_CARGO,
   buscarPaginaPadrao, TIPOS_CONTATO, type Banco, type BuscarPagina, type Cargo, type Motivo,
 } from "@sentinela/core";
 import { interpretarPergunta, MUNICIPIOS_ATIVOS } from "@sentinela/api";
@@ -15,6 +15,8 @@ import type { DefinicaoFerramenta } from "./provedor.ts";
 
 export interface ContextoFerramenta {
   banco: Banco;
+  /** Banco de registros (folha, contratos...). Padrão: o mesmo banco. */
+  registros?: Banco;
   usuarioId: string;
   /** Quem está agindo, para a trilha de auditoria (ex.: "agente:sentinela-embutido"). */
   ator: string;
@@ -96,7 +98,7 @@ export const FERRAMENTAS: Ferramenta[] = [
     nome: "sobre_os_dados",
     descricao: "O que existe na base do município: anos (nº de empenhos e total pago), maiores entidades, última coleta e o que NÃO está carregado. Chame antes da 1ª busca.",
     parametros: { type: "object", properties: { municipio_ibge: IBGE }, required: ["municipio_ibge"] },
-    async executar(ctx, a) { return json(await sobreOsDados(ctx.banco, municipioOk(a.municipio_ibge))); },
+    async executar(ctx, a) { return json(await sobreOsDados(ctx.banco, municipioOk(a.municipio_ibge), ctx.registros ?? ctx.banco)); },
   },
   {
     nome: "agrupar_empenhos",
@@ -116,6 +118,38 @@ export const FERRAMENTAS: Ferramenta[] = [
     descricao: "Padrões que merecem pedido de explicação num ano: concentração em fornecedores, possível fracionamento perto do limite de dispensa, pagamentos altos com descrição vaga, gasto concentrado em dezembro, maiores pagamentos. Não é prova de irregularidade.",
     parametros: { type: "object", properties: { municipio_ibge: IBGE, ano: { type: "integer" } }, required: ["municipio_ibge", "ano"] },
     async executar(ctx, a) { return comoDadoNaoConfiavel("portal-transparencia", json(await pontosAExplicar(ctx.banco, municipioOk(a.municipio_ibge), Number(a.ano)))); },
+  },
+  {
+    nome: "buscar_registros",
+    descricao: "Busca em folha, contratos, licitacoes, dispensas, inexigibilidades, diarias ou obras (um conjunto por chamada). Filtros: palavras (pessoa, cargo e descrição), pessoa, cargo, entidade, anos, de/ate (AAAA-MM). Devolve total, soma e os maiores registros, com fonte.",
+    parametros: { type: "object", properties: {
+      municipio_ibge: IBGE, conjunto: { type: "string", enum: [...CONJUNTOS] }, palavras: { type: "array", items: { type: "string" } },
+      pessoa: { type: "string" }, cargo: { type: "string" }, entidade: { type: "string" }, anos: { type: "array", items: { type: "integer" } },
+      de: { type: "string" }, ate: { type: "string" }, ordem: { type: "string", enum: ["valor", "data"] }, limite: { type: "integer" },
+    }, required: ["municipio_ibge", "conjunto"] },
+    async executar(ctx, a) {
+      return comoDadoNaoConfiavel("portal-transparencia", json(await buscarRegistros(ctx.registros ?? ctx.banco, { ...a, conjunto: a.conjunto, municipio_ibge: municipioOk(a.municipio_ibge),
+        palavras: lista(a.palavras), anos: anos(a.anos) })));
+    },
+  },
+  {
+    nome: "agrupar_registros",
+    descricao: "Soma e conta registros de um conjunto (folha, contratos, licitacoes, dispensas, inexigibilidades, diarias, obras) agrupando por pessoa, cargo, entidade, ano, data (competência na folha), situacao ou descricao. Para rankings: quem mais recebeu diárias, cargos que mais custam, contratos por fornecedor.",
+    parametros: { type: "object", properties: {
+      municipio_ibge: IBGE, conjunto: { type: "string", enum: [...CONJUNTOS] }, por: { type: "string", enum: ["pessoa", "cargo", "entidade", "ano", "data", "situacao", "descricao"] },
+      palavras: { type: "array", items: { type: "string" } }, pessoa: { type: "string" }, cargo: { type: "string" }, entidade: { type: "string" },
+      anos: { type: "array", items: { type: "integer" } }, de: { type: "string" }, ate: { type: "string" }, ordem: { type: "string", enum: ["valor", "registros"] }, limite: { type: "integer" },
+    }, required: ["municipio_ibge", "conjunto", "por"] },
+    async executar(ctx, a) {
+      return comoDadoNaoConfiavel("portal-transparencia", json(await agruparRegistros(ctx.registros ?? ctx.banco, { ...a, conjunto: a.conjunto, por: a.por, municipio_ibge: municipioOk(a.municipio_ibge),
+        palavras: lista(a.palavras), anos: anos(a.anos) })));
+    },
+  },
+  {
+    nome: "pontos_folha",
+    descricao: "Folha de uma competência (AAAA-MM; padrão: a mais recente completa): nº de servidores, bruto total, maiores remunerações, quem recebeu mais que o prefeito, cargos que mais custam. Pontos a explicar, não irregularidade.",
+    parametros: { type: "object", properties: { municipio_ibge: IBGE, competencia: { type: "string" } }, required: ["municipio_ibge"] },
+    async executar(ctx, a) { return comoDadoNaoConfiavel("portal-transparencia", json(await pontosFolha(ctx.registros ?? ctx.banco, municipioOk(a.municipio_ibge), a.competencia))); },
   },
   {
     nome: "criar_pedido_lai",

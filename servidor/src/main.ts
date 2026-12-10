@@ -23,7 +23,7 @@ const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const env = process.env;
 const caminhoDb = resolve(RAIZ, env.SENTINELA_DB ?? "data/sentinela.db");
 const db = abrirBanco(caminhoDb);
-const novas = migrar(db, join(RAIZ, "migrations"));
+const novas = [...migrar(db, join(RAIZ, "migrations")), ...migrar(db, join(RAIZ, "migrations_registros"))];
 if (novas.length) console.log(`migrations aplicadas: ${novas.join(", ")}`);
 const banco = bancoSqlite(db);
 

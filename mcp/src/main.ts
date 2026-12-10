@@ -91,6 +91,26 @@ server.registerTool("pontos_a_explicar", {
   inputSchema: { municipio_ibge: IBGE, ano: z.number().int() },
 }, (a) => tentar(async () => ok(await api("GET", `/api/analise/pontos?municipio=${a.municipio_ibge}&ano=${a.ano}`))));
 
+server.registerTool("buscar_registros", {
+  description: "Busca em folha, contratos, licitacoes, dispensas, inexigibilidades, diarias ou obras (um conjunto por chamada). Filtros: palavras (pessoa, cargo e descrição), pessoa, cargo, entidade, anos, de/ate (AAAA-MM). Devolve total, soma e os maiores registros, com fonte.",
+  inputSchema: { municipio_ibge: IBGE, conjunto: z.enum(["folha", "contratos", "licitacoes", "dispensas", "inexigibilidades", "diarias", "obras"]),
+    palavras: z.array(z.string()).optional(), pessoa: z.string().optional(), cargo: z.string().optional(), entidade: z.string().optional(),
+    anos: z.array(z.number().int()).optional(), de: z.string().optional(), ate: z.string().optional(), ordem: z.enum(["valor", "data"]).optional(), limite: z.number().int().max(50).optional() },
+}, (a) => tentar(async () => ok(await api("POST", "/api/registros/buscar", a))));
+
+server.registerTool("agrupar_registros", {
+  description: "Soma e conta registros de um conjunto (folha, contratos, licitacoes, dispensas, inexigibilidades, diarias, obras) agrupando por pessoa, cargo, entidade, ano, data (competência na folha), situacao ou descricao. Para rankings: quem mais recebeu diárias, cargos que mais custam, contratos por fornecedor.",
+  inputSchema: { municipio_ibge: IBGE, conjunto: z.enum(["folha", "contratos", "licitacoes", "dispensas", "inexigibilidades", "diarias", "obras"]),
+    por: z.enum(["pessoa", "cargo", "entidade", "ano", "data", "situacao", "descricao"]), palavras: z.array(z.string()).optional(), pessoa: z.string().optional(),
+    cargo: z.string().optional(), entidade: z.string().optional(), anos: z.array(z.number().int()).optional(), de: z.string().optional(), ate: z.string().optional(),
+    ordem: z.enum(["valor", "registros"]).optional(), limite: z.number().int().max(60).optional() },
+}, (a) => tentar(async () => ok(await api("POST", "/api/registros/agrupar", a))));
+
+server.registerTool("pontos_folha", {
+  description: "Folha de uma competência (AAAA-MM; padrão: a mais recente completa): nº de servidores, bruto total, maiores remunerações, quem recebeu mais que o prefeito, cargos que mais custam. Pontos a explicar, não irregularidade.",
+  inputSchema: { municipio_ibge: IBGE, competencia: z.string().optional() },
+}, (a) => tentar(async () => ok(await api("GET", `/api/registros/pontos-folha?municipio=${a.municipio_ibge}${a.competencia ? `&competencia=${encodeURIComponent(a.competencia)}` : ""}`))));
+
 server.registerTool("investigar", {
   description: "Cria uma investigação (evidências + lacunas) e um RASCUNHO de pedido LAI. Não envia nada.",
   inputSchema: { municipio_ibge: IBGE, pergunta: z.string(), palavras: z.array(z.string()).optional(), credor: z.string().optional(), anos: z.array(z.number().int()).optional(),

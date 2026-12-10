@@ -7,7 +7,7 @@ import { Lifecycle } from "agents/lifecycle";
 import { createAI } from "agents/models/pi-ai";
 import {
   bancoD1, buscarGastos, comoDadoNaoConfiavel, custoMicroUsd, estadoOrcamento, formatarReais, investigarGastos,
-  novoId, rankingFornecedores, registrarUso, resolverModelo, sobreOsDados, agruparEmpenhos, pontosAExplicar, COMO_PESQUISAR,
+  novoId, rankingFornecedores, registrarUso, resolverModelo, sobreOsDados, agruparEmpenhos, pontosAExplicar, COMO_PESQUISAR, buscarRegistros, agruparRegistros, pontosFolha, CONJUNTOS,
   type Banco, type D1Like,
 } from "@sentinela/core";
 import type { Env } from "./env.ts";
@@ -77,6 +77,10 @@ export class AgenteCidadao extends DurableObject<Env> {
 
   private banco(): Banco {
     return bancoD1(this.env.DB as unknown as D1Like);
+  }
+
+  private reg(): Banco {
+    return bancoD1(this.env.REG as unknown as D1Like);
   }
 
   private exigirDono(): string {
@@ -178,10 +182,11 @@ export class AgenteCidadao extends DurableObject<Env> {
       description: "O que existe na base do município: anos (nº de empenhos e total pago), maiores entidades, última coleta e o que NÃO está carregado. Chame antes da 1ª busca.",
       parameters: Sobre, replay: "safe",
       execute: async (a) => {
-        const d = await sobreOsDados(this.banco(), municipioOk(a.municipio_ibge));
+        const d = await sobreOsDados(this.banco(), municipioOk(a.municipio_ibge), this.reg());
         const t = [`Anos: ${d.anos.map((x) => `${x.ano} (${x.empenhos} empenhos, pago ${formatarReais(x.pago)})`).join("; ") || "nenhum"}.`,
           `Maiores entidades: ${d.entidades.slice(0, 8).map((x) => `${x.entidade} ${formatarReais(x.pago)}`).join("; ")}.`,
-          `Última coleta: ${d.ultima_coleta ? `${d.ultima_coleta.origem} em ${d.ultima_coleta.concluido_em}` : "—"}.`, `Tem: ${d.tem}`, `Não tem: ${d.nao_tem}`];
+          `Última coleta: ${d.ultima_coleta ? `${d.ultima_coleta.origem} em ${d.ultima_coleta.concluido_em}` : "—"}.`, `Tem: ${d.tem}`,
+          `Outros conjuntos (use buscar_registros/agrupar_registros): ${d.outros_conjuntos.map((o) => `${o.conjunto} ${o.linhas} registros (${o.de} a ${o.ate})`).join("; ") || "nenhum carregado"}.`, `Não tem: ${d.nao_tem}`];
         return { output: [{ type: "text", text: t.join("\n") }] };
       },
     };
@@ -216,7 +221,51 @@ export class AgenteCidadao extends DurableObject<Env> {
         return { output: [{ type: "text", text: comoDadoNaoConfiavel("portal-transparencia", t.join("\n")) }] };
       },
     };
-    return [sobre, buscar, agrupar, ranking, pontos, investigar];
+    const conj = (x: string) => { if (!CONJUNTOS.includes(x as never)) throw new Error(`conjunto deve ser um de: ${CONJUNTOS.join(", ")}`); return x as (typeof CONJUNTOS)[number]; };
+    const reais = (c: unknown) => (typeof c === "number" ? formatarReais(c) : "—");
+    const BuscarReg = obj({
+      municipio_ibge: int(), conjunto: str({ description: CONJUNTOS.join(", ") }), palavras: opt(arr(str())), pessoa: opt(str()), cargo: opt(str()),
+      entidade: opt(str()), anos: opt(arr(int())), de: opt(str({ description: "AAAA-MM" })), ate: opt(str({ description: "AAAA-MM" })),
+      ordem: opt(str({ description: "valor (padrão) ou data" })), limite: opt(int()),
+    });
+    const buscarReg: ToolRegistration<typeof BuscarReg> = {
+      name: "buscar_registros", description: "Busca em folha, contratos, licitacoes, dispensas, inexigibilidades, diarias ou obras (um conjunto por chamada). Filtros: palavras (pessoa, cargo e descrição), pessoa, cargo, entidade, anos, de/ate (AAAA-MM). Devolve total, soma e os maiores registros, com fonte.", parameters: BuscarReg, replay: "safe",
+      execute: async (a) => {
+        const r = await buscarRegistros(this.reg(), { ...a, municipio_ibge: municipioOk(a.municipio_ibge), conjunto: conj(a.conjunto), ordem: a.ordem === "data" ? "data" : "valor", limite: a.limite ?? 12 });
+        const t = [`${r.conjunto}: ${r.total.registros} registros, soma ${reais(r.total.valor)}${r.conjunto === "folha" ? ` bruto (líquido ${reais(r.total.valor2)})` : ""}.`, `Legenda: ${r.legenda}`,
+          ...r.linhas.map((l: any) => `- ${[l.data, l.entidade, l.pessoa, l.cargo, l.situacao, l.numero, (l.descricao ?? "").slice(0, 160), reais(l.valor), l.valor2 != null ? `(${reais(l.valor2)})` : ""].filter(Boolean).join(" | ")}`),
+          `Fontes: ${r.fontes.map((f) => f.fonte_url).join(" ; ") || "nenhuma carga publicada"}`];
+        return { output: [{ type: "text", text: comoDadoNaoConfiavel("portal-transparencia", t.join("\n")) }] };
+      },
+    };
+    const AgruparReg = obj({
+      municipio_ibge: int(), conjunto: str({ description: CONJUNTOS.join(", ") }), por: str({ description: "pessoa, cargo, entidade, ano, data, situacao ou descricao" }),
+      palavras: opt(arr(str())), pessoa: opt(str()), cargo: opt(str()), entidade: opt(str()), anos: opt(arr(int())), de: opt(str()), ate: opt(str()),
+      ordem: opt(str({ description: "valor (padrão) ou registros" })), limite: opt(int()),
+    });
+    const agruparReg: ToolRegistration<typeof AgruparReg> = {
+      name: "agrupar_registros", description: "Soma e conta registros de um conjunto (folha, contratos, licitacoes, dispensas, inexigibilidades, diarias, obras) agrupando por pessoa, cargo, entidade, ano, data (competência na folha), situacao ou descricao. Para rankings: quem mais recebeu diárias, cargos que mais custam, contratos por fornecedor.", parameters: AgruparReg, replay: "safe",
+      execute: async (a) => {
+        const r = await agruparRegistros(this.reg(), { ...a, por: a.por as "pessoa", municipio_ibge: municipioOk(a.municipio_ibge), conjunto: conj(a.conjunto),
+          ordem: a.ordem === "registros" ? "registros" : "valor" });
+        const t = [`${r.conjunto} por ${r.por}. Legenda: ${r.legenda}`, ...r.linhas.map((l, i) => `${i + 1}. ${l.grupo ?? "(vazio)"} — soma ${reais(l.valor)}, ${l.registros} registros, ${l.pessoas} pessoas`)];
+        return { output: [{ type: "text", text: comoDadoNaoConfiavel("portal-transparencia", t.join("\n")) }] };
+      },
+    };
+    const PontosFolha = obj({ municipio_ibge: int(), competencia: opt(str({ description: "AAAA-MM" })) });
+    const pontosF: ToolRegistration<typeof PontosFolha> = {
+      name: "pontos_folha", description: "Folha de uma competência (AAAA-MM; padrão: a mais recente completa): nº de servidores, bruto total, maiores remunerações, quem recebeu mais que o prefeito, cargos que mais custam. Pontos a explicar, não irregularidade.", parameters: PontosFolha, replay: "safe",
+      execute: async (a) => {
+        const r: any = await pontosFolha(this.reg(), municipioOk(a.municipio_ibge), a.competencia);
+        if (!r.competencia) return { output: [{ type: "text", text: r.aviso }] };
+        const t = [`Folha ${r.competencia}: ${r.servidores} pagamentos, bruto ${reais(r.bruto_total)}. Prefeito: ${reais(r.salario_prefeito)}.`,
+          "Maiores remunerações brutas:", ...r.maiores.map((m: any) => `- ${m.pessoa} | ${m.cargo} | ${reais(m.valor)} (líquido ${reais(m.valor2)})`),
+          `Acima do prefeito: ${r.acima_do_prefeito.length}`, ...r.acima_do_prefeito.slice(0, 15).map((m: any) => `- ${m.pessoa} | ${m.cargo} | ${reais(m.valor)}`),
+          "Cargos que mais custam:", ...r.cargos.map((c: any) => `- ${c.cargo}: ${c.pessoas} pessoas, ${reais(c.bruto)}`), r.aviso];
+        return { output: [{ type: "text", text: comoDadoNaoConfiavel("portal-transparencia", t.join("\n")) }] };
+      },
+    };
+    return [sobre, buscar, agrupar, ranking, pontos, buscarReg, agruparReg, pontosF, investigar];
   }
 
   /** RPC chamado pelo Worker depois de autenticar o usuário. */

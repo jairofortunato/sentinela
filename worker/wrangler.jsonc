@@ -13,7 +13,9 @@
   "assets": { "directory": "../web/dist", "binding": "ASSETS", "not_found_handling": "single-page-application" },
   "ai": { "binding": "AI" },
   "d1_databases": [
-    { "binding": "DB", "database_name": "sentinela", "database_id": "24b09783-96f7-48d0-a2e3-486fb2393e1f", "migrations_dir": "../migrations" }
+    { "binding": "DB", "database_name": "sentinela", "database_id": "24b09783-96f7-48d0-a2e3-486fb2393e1f", "migrations_dir": "../migrations" },
+    // Folha, contratos, licitações, diárias, obras: banco separado (limite de 500 MB por banco).
+    { "binding": "REG", "database_name": "sentinela-registros", "database_id": "361ee8c0-4ab5-439e-834c-bd05c1bcd47c", "migrations_dir": "../migrations_registros" }
   ],
   "durable_objects": { "bindings": [{ "name": "AgenteCidadao", "class_name": "AgenteCidadao" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AgenteCidadao"] }],

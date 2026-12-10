@@ -6,6 +6,7 @@
 import type { Banco } from "./banco.ts";
 import { formatarReais } from "./dinheiro.ts";
 import { montarWhere, validarFiltro, type FiltroGastos } from "./gastos.ts";
+import { resumoRegistros } from "./registros.ts";
 
 /** Credores que são órgãos públicos, previdência, tributos, bancos e concessionárias: ficam fora dos alertas. */
 export const CREDOR_PUBLICO =
@@ -16,17 +17,21 @@ export const LIMITE_DISPENSA: Record<number, number> = { 2024: 5_990_602, 2025: 
 
 const PUB = "e.sinc_id IN (SELECT id FROM sincronizacoes WHERE publicada = 1 AND conjunto = 'empenhos' AND municipio_ibge = ?)";
 
-export async function sobreOsDados(banco: Banco, municipio: number) {
+export async function sobreOsDados(banco: Banco, municipio: number, registros?: Banco) {
   const anos = await banco.todos<{ ano: number; empenhos: number; pago: number }>(
     `SELECT ano, COUNT(*) empenhos, SUM(valor_pago) pago FROM empenhos e WHERE municipio_ibge = ? AND ${PUB} GROUP BY ano ORDER BY ano`, [municipio, municipio]);
   const entidades = await banco.todos<{ entidade: string; pago: number }>(
     `SELECT entidade, SUM(valor_pago) pago FROM empenhos e WHERE municipio_ibge = ? AND ${PUB} GROUP BY entidade ORDER BY pago DESC LIMIT 15`, [municipio, municipio]);
   const [s] = await banco.todos<{ origem: string; concluido_em: string }>(
     "SELECT origem, concluido_em FROM sincronizacoes WHERE publicada = 1 AND municipio_ibge = ? ORDER BY concluido_em DESC LIMIT 1", [municipio]);
+  const outros = registros ? await resumoRegistros(registros, municipio).catch(() => []) : [];
+  const tem = new Set(outros.map((o) => o.conjunto));
+  const faltam = ["folha", "contratos", "licitacoes", "dispensas", "inexigibilidades", "diarias", "obras"].filter((c) => !tem.has(c));
   return {
     anos, entidades, ultima_coleta: s ?? null,
-    tem: "Empenhos (despesas): número, data, entidade (prefeitura, fundos, fundações), credor, histórico (descrição livre do gasto), valores empenhado, liquidado e pago.",
-    nao_tem: "Contratos e licitações completos, folha de pagamento, receitas, notas fiscais, obras e convênios ainda não estão carregados. " +
+    tem: "Empenhos (despesas): número, data, entidade (prefeitura, fundos, fundações, câmara quando no mesmo portal), credor, histórico, valores empenhado, liquidado e pago.",
+    outros_conjuntos: outros,
+    nao_tem: `${faltam.length ? `Ainda não carregados para esta cidade: ${faltam.join(", ")}. ` : ""}Receitas, notas fiscais e convênios ainda não estão na base. ` +
       "Elemento/função da despesa vêm vazios em portais Betha. O que não está aqui pode ser pedido por LAI.",
   };
 }
@@ -101,8 +106,13 @@ export async function pontosAExplicar(banco: Banco, municipio: number, ano: numb
 /** Como a IA deve pensar antes de buscar (mesmo texto para o site, o servidor local e o MCP). */
 export const COMO_PESQUISAR = `COMO PESQUISAR (pense antes de chamar ferramentas)
 1. Entenda o que a pessoa quer saber e reescreva para si em 1 frase. Se for a 1ª pergunta sobre a cidade, chame sobre_os_dados para saber anos, entidades e o que NÃO existe na base.
-2. A base só tem EMPENHOS (despesas). Para cada pergunta, planeje que buscas respondem: palavras do histórico (use sinônimos e variações: "show, banda, apresentação artística, cachê"), fornecedor, entidade, ano, mês.
-3. Perguntas vagas ou de juízo ("tem corrupção?", "está tudo certo?", "onde gastam mal?"): NÃO procure a palavra literal. Explique que dados de despesa não provam corrupção e use pontos_a_explicar (ano mais recente e o anterior), agrupar_empenhos por credor e por entidade. Mostre os padrões que merecem pergunta, sempre como "a explicar".
+2. Escolha a fonte certa (pode combinar várias):
+   - EMPENHOS (o que foi gasto e pago): buscar_gastos, agrupar_empenhos, ranking_fornecedores, pontos_a_explicar.
+   - FOLHA (servidores, cargos, salários, vereadores, comissionados): buscar_registros/agrupar_registros com conjunto "folha", e pontos_folha.
+   - CONTRATOS, LICITACOES, DISPENSAS, INEXIGIBILIDADES (compras sem licitação), DIARIAS (viagens), OBRAS: buscar_registros/agrupar_registros com esse conjunto.
+   Use palavras com sinônimos e variações ("show, banda, apresentação artística, cachê"), pessoa/fornecedor, cargo, entidade (ex.: CAMARA), ano ou mês.
+   Cruze fontes: um fornecedor dos empenhos tem contrato? Foi por dispensa? Um servidor também aparece como fornecedor?
+3. Perguntas vagas ou de juízo ("tem corrupção?", "está tudo certo?", "onde gastam mal?"): NÃO procure a palavra literal. Explique que dados públicos não provam corrupção e junte: pontos_a_explicar (ano mais recente e o anterior), pontos_folha, dispensas e inexigibilidades de maior valor, maiores diárias. Mostre os padrões que merecem pergunta, sempre como "a explicar".
 4. Totais e rankings: agrupar_empenhos (por credor, entidade, ano ou mês). Valores de um tema: buscar_gastos com várias palavras. Confira se os exemplos devolvidos são mesmo do tema e diga se algum não é.
 5. Se uma busca vier vazia, tente outras palavras antes de concluir. Se o dado não existe na base, diga isso e sugira o pedido de acesso à informação.
 6. Resposta: comece pela conclusão em 1–2 frases; depois uma tabela curta; depois "o que falta saber". Cite ano e fonte. Nada de acusação.`;
