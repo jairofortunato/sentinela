@@ -74,7 +74,7 @@ export function validarFiltro(f: FiltroGastos): FiltroGastos {
   };
 }
 
-function montarWhere(f: FiltroGastos): { where: string; params: unknown[]; avisos: string[] } {
+export function montarWhere(f: FiltroGastos): { where: string; params: unknown[]; avisos: string[] } {
   const cond = [
     "e.municipio_ibge = ?",
     "e.sinc_id IN (SELECT id FROM sincronizacoes WHERE publicada = 1 AND conjunto = 'empenhos' AND municipio_ibge = ?)",

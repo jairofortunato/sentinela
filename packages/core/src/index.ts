@@ -19,3 +19,4 @@ export * from "./cobranca.ts";
 export * from "./tokens.ts";
 export * from "./login.ts";
 export * from "./pedido_livre.ts";
+export * from "./analise.ts";

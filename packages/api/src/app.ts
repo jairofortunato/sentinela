@@ -16,7 +16,7 @@ import {
   prepararCobranca, obterCobranca, listarCobrancas, editarCobranca, aprovarCobranca, cancelarCobranca, pegarTarefa, registrarResultado, linkManual, definirCanais,
   pegarTarefaProtocolo, informarExecucaoProtocolo, protocoloNaoRegistrado, TIPOS_CONTATO, ROTULO_TIPO,
   criarTokenAgente, listarTokens, revogarToken, resolverTokenAgente,
-  pedirCodigo, confirmarCodigo, perfil, criarPedidoLaiLivre, LoginInvalido,
+  pedirCodigo, confirmarCodigo, perfil, criarPedidoLaiLivre, LoginInvalido, sobreOsDados, agruparEmpenhos, pontosAExplicar,
   type Avaliacao, type Banco, type BuscarPagina, type Cargo, type Escopo, type Motivo,
 } from "@sentinela/core";
 import { interpretarPergunta, MUNICIPIOS_ATIVOS } from "./municipios.ts";
@@ -62,6 +62,17 @@ const dataValida = (v: unknown) => {
 async function corpo<T>(c: C, max = 16_000): Promise<T> {
   if (Number(c.req.header("content-length") ?? 0) > max) throw new RespostaErro(413, "Requisição grande demais.");
   try { return (await c.req.json()) as T; } catch { throw new RespostaErro(400, "JSON inválido."); }
+}
+
+/**
+ * Junta à pergunta o que o modelo não deve adivinhar: a data de hoje e os anos que existem na base do município citado.
+ * Sem isso, modelos menores chutam anos antigos e concluem que "não há dados".
+ */
+async function comContexto(banco: Banco, mensagem: string): Promise<string> {
+  const hoje = new Date().toISOString().slice(0, 10);
+  const ibge = Number(mensagem.match(/\[Munic[ií]pio:[^\]]*\((\d{7})\)\]/)?.[1]);
+  const anos = MUNICIPIOS_ATIVOS.some((m) => m.ibge === ibge) ? await anosDisponiveis(banco, ibge) : [];
+  return `[Hoje: ${hoje}${anos.length ? `. Anos com empenhos na base: ${anos.join(", ")}. Se a pergunta não diz o ano, use os mais recentes` : ""}]\n${mensagem}`;
 }
 
 /** Só o cidadão, pela interface (cookie). Agentes recebem 403 com explicação. */
@@ -136,6 +147,17 @@ export function criarApp(obterDeps: (env: unknown) => Deps) {
     const b = await corpo<{ municipio_ibge: number; palavras?: string[]; credor?: string; anos?: number[]; entidade?: string }>(c);
     return c.json(await buscarGastos(bd(c), { ...b, municipio_ibge: ibgeValido(b.municipio_ibge) }));
   });
+  app.get("/api/analise/sobre", async (c) => c.json(await sobreOsDados(bd(c), ibgeValido(c.req.query("municipio")))));
+  app.post("/api/analise/agrupar", async (c) => {
+    const b = await corpo<{ municipio_ibge: number; por: "credor" | "entidade" | "ano" | "mes"; palavras?: string[]; credor?: string; anos?: number[]; entidade?: string; ordem?: "pago" | "empenhos"; limite?: number }>(c);
+    if (!["credor", "entidade", "ano", "mes"].includes(b.por)) throw new RespostaErro(400, "por deve ser credor, entidade, ano ou mes.");
+    return c.json(await agruparEmpenhos(bd(c), { ...b, municipio_ibge: ibgeValido(b.municipio_ibge) }));
+  });
+  app.get("/api/analise/pontos", async (c) => {
+    const ano = Number(c.req.query("ano"));
+    if (!Number.isInteger(ano) || ano < 2000 || ano > 2100) throw new RespostaErro(400, "Informe o ano.");
+    return c.json(await pontosAExplicar(bd(c), ibgeValido(c.req.query("municipio")), ano));
+  });
   app.get("/api/fornecedores", async (c) => c.json(await rankingFornecedores(bd(c), {
     municipio_ibge: ibgeValido(c.req.query("municipio")), ano: Number(c.req.query("ano") ?? new Date().getFullYear() - 1), limite: 20,
   })));
@@ -165,7 +187,7 @@ export function criarApp(obterDeps: (env: unknown) => Deps) {
     if (!ag) throw new RespostaErro(503, "Nenhum modelo de IA configurado neste servidor. A consulta direta funciona sem IA.");
     const b = await corpo<{ mensagem: string }>(c);
     if (!b.mensagem) throw new RespostaErro(400, "Mensagem vazia.");
-    return c.json(await ag(c.get("usuario"), b.mensagem));
+    return c.json(await ag(c.get("usuario"), await comContexto(bd(c), String(b.mensagem).slice(0, 4000))));
   });
 
 

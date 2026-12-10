@@ -7,7 +7,7 @@
  */
 import {
   buscarGastos, comoDadoNaoConfiavel, formatarReais, investigarGastos, rankingFornecedores, listarInvestigacoes, listarPedidos,
-  listarContatos, ondeProcurar, criarPedidoLaiLivre, proporContato, prepararCobranca, listarCobrancas, obterCobranca, CARGOS, MOTIVOS, ROTULO_CARGO,
+  listarContatos, ondeProcurar, criarPedidoLaiLivre, sobreOsDados, agruparEmpenhos, pontosAExplicar, COMO_PESQUISAR, proporContato, prepararCobranca, listarCobrancas, obterCobranca, CARGOS, MOTIVOS, ROTULO_CARGO,
   buscarPaginaPadrao, TIPOS_CONTATO, type Banco, type BuscarPagina, type Cargo, type Motivo,
 } from "@sentinela/core";
 import { interpretarPergunta, MUNICIPIOS_ATIVOS } from "@sentinela/api";
@@ -91,6 +91,31 @@ export const FERRAMENTAS: Ferramenta[] = [
       return `Investigação ${r.investigacao_id} salva. ${r.resumo} Lacunas: ${r.lacunas.map((l) => l.descricao).join(" ")} ` +
         (r.pedido_id ? `Rascunho de pedido LAI ${r.pedido_id} criado (não enviado; o cidadão revisa em "Meus pedidos"). ` : "") + r.proxima_etapa;
     },
+  },
+  {
+    nome: "sobre_os_dados",
+    descricao: "O que existe na base do município: anos (nº de empenhos e total pago), maiores entidades, última coleta e o que NÃO está carregado. Chame antes da 1ª busca.",
+    parametros: { type: "object", properties: { municipio_ibge: IBGE }, required: ["municipio_ibge"] },
+    async executar(ctx, a) { return json(await sobreOsDados(ctx.banco, municipioOk(a.municipio_ibge))); },
+  },
+  {
+    nome: "agrupar_empenhos",
+    descricao: "Soma o valor PAGO agrupando por credor, entidade, ano ou mês, com filtros opcionais (palavras do histórico, credor, entidade, anos). Para rankings e comparações.",
+    parametros: { type: "object", properties: {
+      municipio_ibge: IBGE, por: { type: "string", enum: ["credor", "entidade", "ano", "mes"] },
+      palavras: { type: "array", items: { type: "string" } }, credor: { type: "string" }, entidade: { type: "string" },
+      anos: { type: "array", items: { type: "integer" } }, ordem: { type: "string", enum: ["pago", "empenhos"] }, limite: { type: "integer" },
+    }, required: ["municipio_ibge", "por"] },
+    async executar(ctx, a) {
+      return comoDadoNaoConfiavel("portal-transparencia", json(await agruparEmpenhos(ctx.banco, { municipio_ibge: municipioOk(a.municipio_ibge), por: a.por,
+        palavras: lista(a.palavras), credor: a.credor, entidade: a.entidade, anos: anos(a.anos), ordem: a.ordem, limite: a.limite })));
+    },
+  },
+  {
+    nome: "pontos_a_explicar",
+    descricao: "Padrões que merecem pedido de explicação num ano: concentração em fornecedores, possível fracionamento perto do limite de dispensa, pagamentos altos com descrição vaga, gasto concentrado em dezembro, maiores pagamentos. Não é prova de irregularidade.",
+    parametros: { type: "object", properties: { municipio_ibge: IBGE, ano: { type: "integer" } }, required: ["municipio_ibge", "ano"] },
+    async executar(ctx, a) { return comoDadoNaoConfiavel("portal-transparencia", json(await pontosAExplicar(ctx.banco, municipioOk(a.municipio_ibge), Number(a.ano)))); },
   },
   {
     nome: "criar_pedido_lai",
@@ -186,4 +211,6 @@ Regras:
 - Para investigar um gasto, chame criar_investigacao (gera rascunho de pedido LAI; você não envia).
 - Para COBRAR uma autoridade: buscar_contatos → se faltar contato verificado, diga as páginas oficiais onde procurar (ou use propor_contato
   com a URL oficial exata) → preparar_cobranca com TODOS os canais verificados (e-mail, formulário, WhatsApp, perfil oficial) → avise que o cidadão precisa revisar, assinar e aprovar na tela
-  Cobranças. Você nunca aprova nem envia: o envio é feito pelo cidadão ou pelo agente pessoal dele, com confirmação final dele.`;
+  Cobranças. Você nunca aprova nem envia: o envio é feito pelo cidadão ou pelo agente pessoal dele, com confirmação final dele.
+
+${COMO_PESQUISAR}`;

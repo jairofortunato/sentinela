@@ -164,10 +164,7 @@ function PaginaCidade({ c, mun }: { c: Cidade; mun?: Municipio }) {
           <div className="identidade"><Bandeira c={c} tamanho="g" /><span className="mono">{c.uf} · IBGE {c.ibge}</span></div>
           <h1>{c.nome}<span className="cursor">_</span></h1>
           <div className="busca">
-            <div className="abas" role="tablist">
-              <button type="button" role="tab" aria-selected={modo === "agente"} className={modo === "agente" ? "on" : ""} onClick={() => recursos.ia ? setModo("agente") : (location.hash = "#/dados")} title={recursos.ia ? "Conversa: a IA consulta os dados e explica, com fonte. Aceita perguntas abertas." : "IA no site: em breve. No seu computador já funciona."}>{recursos.ia ? "IA" : "IA · em breve"}</button>
-              <button type="button" role="tab" aria-selected={modo === "direto"} className={modo === "direto" ? "on" : ""} onClick={() => setModo("direto")} title="Busca direta por palavra, sem IA: instantânea, com totais, credores e empenhos.">Dados</button>
-            </div>
+            {!recursos.ia && <p className="sem-ia mono">IA indisponível agora · busca direta nos dados · <a href="#/dados">use a IA no seu computador</a></p>}
             <div className="painel">
               <form onSubmit={(e) => { e.preventDefault(); investigar(); }} className="campo">
                 <label className="sr" htmlFor="q">Pergunta</label>

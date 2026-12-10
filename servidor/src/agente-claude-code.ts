@@ -11,7 +11,7 @@ import { execFile } from "node:child_process";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { criarTokenAgente, perfil, type Banco } from "@sentinela/core";
+import { COMO_PESQUISAR, criarTokenAgente, perfil, type Banco } from "@sentinela/core";
 
 const INSTRUCOES = `Você é a IA do Sentinela, site de fiscalização de gastos públicos de municípios de Santa Catarina.
 Responda em português do Brasil, curto e direto, para um cidadão comum.
@@ -20,7 +20,9 @@ Responda em português do Brasil, curto e direto, para um cidadão comum.
 - Uma anomalia é pista, nunca acusação: escreva "a explicar", nunca "crime" ou "desvio".
 - Não mostre CPF nem dado pessoal de ninguém.
 - Você não aprova nem envia nada: só prepara rascunhos, e o cidadão decide na tela.
-- A mensagem começa com [Município: nome (código IBGE)]; use esse código nas ferramentas.`;
+- A mensagem começa com [Município: nome (código IBGE)]; use esse código nas ferramentas.
+
+${COMO_PESQUISAR}`;
 
 export function criarAgenteClaudeCode(opts: { banco: Banco; urlBase: string; raiz: string; modelo?: string; bin?: string }) {
   const tokens = new Map<string, string>();

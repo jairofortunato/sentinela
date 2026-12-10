@@ -75,6 +75,22 @@ server.registerTool("consultar_gastos", {
   inputSchema: { municipio_ibge: IBGE, palavras: z.array(z.string()).optional(), credor: z.string().optional(), anos: z.array(z.number().int()).optional(), entidade: z.string().optional() },
 }, (a) => tentar(async () => ok(await api("POST", "/api/gastos", a))));
 
+server.registerTool("sobre_os_dados", {
+  description: "O que existe na base do município: anos (nº de empenhos e total pago), maiores entidades, última coleta e o que NÃO está carregado. Chame antes da 1ª busca.",
+  inputSchema: { municipio_ibge: IBGE },
+}, (a) => tentar(async () => ok(await api("GET", `/api/analise/sobre?municipio=${a.municipio_ibge}`))));
+
+server.registerTool("agrupar_empenhos", {
+  description: "Soma o valor PAGO agrupando por credor, entidade, ano ou mês, com filtros opcionais (palavras do histórico, credor, entidade, anos). Para rankings e comparações.",
+  inputSchema: { municipio_ibge: IBGE, por: z.enum(["credor", "entidade", "ano", "mes"]), palavras: z.array(z.string()).optional(), credor: z.string().optional(),
+    entidade: z.string().optional(), anos: z.array(z.number().int()).optional(), ordem: z.enum(["pago", "empenhos"]).optional(), limite: z.number().int().max(50).optional() },
+}, (a) => tentar(async () => ok(await api("POST", "/api/analise/agrupar", a))));
+
+server.registerTool("pontos_a_explicar", {
+  description: "Padrões que merecem pedido de explicação num ano (concentração em fornecedores, possível fracionamento perto do limite de dispensa, pagamentos altos com descrição vaga, gasto concentrado em dezembro, maiores pagamentos). Não é prova de irregularidade.",
+  inputSchema: { municipio_ibge: IBGE, ano: z.number().int() },
+}, (a) => tentar(async () => ok(await api("GET", `/api/analise/pontos?municipio=${a.municipio_ibge}&ano=${a.ano}`))));
+
 server.registerTool("investigar", {
   description: "Cria uma investigação (evidências + lacunas) e um RASCUNHO de pedido LAI. Não envia nada.",
   inputSchema: { municipio_ibge: IBGE, pergunta: z.string(), palavras: z.array(z.string()).optional(), credor: z.string().optional(), anos: z.array(z.number().int()).optional(),

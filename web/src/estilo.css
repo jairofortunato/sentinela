@@ -211,3 +211,6 @@ a.botao.sec { background: #fff; color: #111; border: 1px solid var(--borda); }
 .jeito-facil { background: #f6f7f5; border: 1px solid var(--borda) !important; padding: 22px !important; margin-top: 28px; }
 .prompt button { background: var(--c1, #111); color: #fff; border: 0; border-radius: var(--raio); padding: 14px 22px; font: inherit; font-size: 15px; cursor: pointer; margin: 6px 0 10px; }
 .prompt pre { max-height: 340px; overflow: auto; font-size: 12px; line-height: 1.55; }
+
+.sem-ia { font-size: 11px; opacity: .8; margin: 0 0 6px; }
+.sem-ia a { color: inherit; }
