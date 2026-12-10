@@ -129,8 +129,7 @@ function PaginaCidade({ c, mun }: { c: Cidade; mun?: Municipio }) {
   useEffect(() => { if (!recursos.ia) setModo("direto"); }, [recursos.ia]);
   const [respostaAgente, setRespostaAgente] = useState<string | null>(null);
   const anos = mun?.anos?.length ? [...mun.anos].sort((a, b) => b - a) : [new Date().getFullYear()];
-  const [ano, setAno] = useState<number>(anos[0] ?? new Date().getFullYear());
-  useEffect(() => { if (!anos.includes(ano)) setAno(anos[0] ?? ano); }, [mun]); // eslint-disable-line
+  const ano = anos[0] ?? new Date().getFullYear(); // sugestões usam o ano mais recente; o ano de cada busca vem da pergunta
   const resultadoRef = useRef<HTMLDivElement>(null);
 
   async function investigar(p = pergunta) {
@@ -166,12 +165,8 @@ function PaginaCidade({ c, mun }: { c: Cidade; mun?: Municipio }) {
           <h1>{c.nome}<span className="cursor">_</span></h1>
           <div className="busca">
             <div className="abas" role="tablist">
-              <button type="button" role="tab" aria-selected={modo === "agente"} className={modo === "agente" ? "on" : ""} onClick={() => recursos.ia ? setModo("agente") : (location.hash = "#/dados")} title={recursos.ia ? "" : "IA no site: em breve. No seu computador já funciona."}>{recursos.ia ? "IA" : "IA · em breve"}</button>
-              <button type="button" role="tab" aria-selected={modo === "direto"} className={modo === "direto" ? "on" : ""} onClick={() => setModo("direto")}>Dados</button>
-              <span className="espaco" />
-              {anos.length > 1 && anos.map((a) => (
-                <button key={a} type="button" className={`ano ${a === ano ? "on" : ""}`} onClick={() => setAno(a)}>{a}</button>
-              ))}
+              <button type="button" role="tab" aria-selected={modo === "agente"} className={modo === "agente" ? "on" : ""} onClick={() => recursos.ia ? setModo("agente") : (location.hash = "#/dados")} title={recursos.ia ? "Conversa: a IA consulta os dados e explica, com fonte. Aceita perguntas abertas." : "IA no site: em breve. No seu computador já funciona."}>{recursos.ia ? "IA" : "IA · em breve"}</button>
+              <button type="button" role="tab" aria-selected={modo === "direto"} className={modo === "direto" ? "on" : ""} onClick={() => setModo("direto")} title="Busca direta por palavra, sem IA: instantânea, com totais, credores e empenhos.">Dados</button>
             </div>
             <div className="painel">
               <form onSubmit={(e) => { e.preventDefault(); investigar(); }} className="campo">
