@@ -207,3 +207,7 @@ a.botao { display: inline-block; padding: 10px 16px; border-radius: var(--raio);
 a.botao.sec { background: #fff; color: #111; border: 1px solid var(--borda); }
 
 .baixar { columns: 2; padding-left: 18px; font-size: 14px; }
+
+.jeito-facil { background: #f6f7f5; border: 1px solid var(--borda) !important; padding: 22px !important; margin-top: 28px; }
+.prompt button { background: var(--c1, #111); color: #fff; border: 0; border-radius: var(--raio); padding: 14px 22px; font: inherit; font-size: 15px; cursor: pointer; margin: 6px 0 10px; }
+.prompt pre { max-height: 340px; overflow: auto; font-size: 12px; line-height: 1.55; }

@@ -27,6 +27,18 @@ const PRONTOS: [string, string][] = [
   ["sideropolis", "Siderópolis 2025–26"], ["nova-veneza", "Nova Veneza 2025–26"],
 ];
 
+const SUPER_PROMPT = 'Quero rodar o Sentinela no meu computador, com os dados da minha cidade. O Sentinela é um programa de código aberto de fiscalização de gastos públicos: https://github.com/jairofortunato/sentinela\n\nFaça tudo por mim, passo a passo, explicando em português simples o que está fazendo. Antes de começar, me pergunte o nome da minha cidade e o estado.\n\n1. PREPARAR O COMPUTADOR\n- Confira se tenho git, Node.js 24 ou mais novo e pnpm. Se faltar algo, me diga o que vai instalar e peça minha autorização antes.\n- Clone o repositório numa pasta chamada sentinela, rode "pnpm install" e "pnpm --dir web build".\n- Leia AGENTS.md, docs/fontes-municipais.md e docs/agnostico.md antes de mexer em qualquer coisa.\n\n2. DADOS DA MINHA CIDADE\n- Primeiro veja se ela já tem dados prontos em https://pub-bcea159b36044454819fdcb306cf59dc.r2.dev/v1/index.json. Se tiver: baixe o arquivo, confira o SHA-256, descompacte (gunzip) e carregue com "node servidor/src/main.ts --semear <arquivo.sql>".\n- Se não tiver: descubra o código IBGE da cidade e o portal de transparência da prefeitura (site oficial). Pelo endereço do portal, identifique o sistema:\n  • Betha (transparencia.betha.cloud/#/<hash>): rode "node scripts/descobrir-betha.ts --portal <hash>", escolha a consulta "Execução Detalhada de Despesas" e rode "node scripts/coleta-betha.ts --portal <hash> --ibge <código> --consulta <nº> --anos <ano passado>,<ano atual>". Só siga se cada ano disser OK (linhas = total do portal). Depois carregue com --semear.\n  • IPM (atende.net): o portal bloqueia programas. NÃO tente contornar. Me ensine a baixar os CSV pelo botão "Dados Abertos" e junte com "python3 -I scripts/ipm_csv_para_db.py".\n  • e-Pública: use scripts/coleta-epublica.ts (só o ano corrente).\n  • Outro sistema: me explique o que existe e use SICONFI (Tesouro) e PNCP para o que der; o resto vira pedido de acesso à informação.\n- Se a cidade ainda não estiver cadastrada, acrescente em migrations/ (copie o modelo de 0011_amrec.sql), em packages/api/src/municipios.ts e em web/src/cidades.ts (com as cores da bandeira), e rode o build de novo.\n\n3. LIGAR\n- Se você for o Claude Code: inicie com "SENTINELA_IA_PROVEDOR=claude-code node servidor/src/main.ts". Outra IA: veja docs/agnostico.md (Ollama, compatível com OpenAI ou sem IA).\n- Abra http://127.0.0.1:8787, entre na página da minha cidade e faça uma pergunta de teste ("Quanto a prefeitura gastou com shows este ano?"). Me mostre o resultado.\n\nREGRAS (não negociáveis)\n- Só dados públicos, com pausa entre chamadas. Captcha, bloqueio ou robots.txt proibindo: pare e me avise.\n- CPF sempre mascarado. Nunca publique dado pessoal, endereço ou extrato de ninguém.\n- Gasto = valor PAGO. Achado é "a explicar", nunca acusação. Nada de número inventado: tudo vem das ferramentas, com fonte.\n- Nunca envie pedido de acesso à informação, mensagem ou cobrança sem eu revisar e aprovar. CPF, captcha e o clique em Enviar são meus.\n- Não faça commit de bancos de dados, da pasta data/ nem de arquivos .env.\n\nNo fim, me diga em 5 linhas: o que foi instalado, quantos empenhos de quais anos foram carregados, como ligar de novo amanhã e o que ficou faltando.';
+
+function CopiarPrompt() {
+  const [ok, setOk] = useState(false);
+  return (
+    <div className="prompt">
+      <button onClick={() => navigator.clipboard.writeText(SUPER_PROMPT).then(() => { setOk(true); setTimeout(() => setOk(false), 2000); })}>{ok ? "Copiado ✓" : "Copiar o prompt"}</button>
+      <details><summary className="nota">Ver o prompt</summary><pre>{SUPER_PROMPT}</pre></details>
+    </div>
+  );
+}
+
 function Cmd({ c }: { c: string }) {
   const [ok, setOk] = useState(false);
   return (
@@ -43,6 +55,15 @@ export function Dados() {
       <p className="mono">código aberto · sem chave</p>
       <h1>Pegue os dados da sua cidade</h1>
       <p className="lead">Tudo aqui sai dos portais de transparência, com o mesmo acesso de qualquer visitante. Você roda no seu computador, com a IA que quiser.</p>
+
+      <section className="jeito-facil">
+        <h2><span>★</span> Jeito mais fácil: peça para a sua IA fazer tudo</h2>
+        <p><strong>Cole numa IA que programa, instalada no seu computador</strong>: Claude Code (Claude) ou Codex (ChatGPT), por exemplo.
+          O chat do site (claude.ai, chatgpt.com) não serve, porque não consegue instalar nem rodar programas na sua máquina.</p>
+        <CopiarPrompt />
+        <p className="nota">Ela instala, baixa os dados da sua cidade e liga o Sentinela. Antes de instalar algo ou enviar qualquer pedido, ela pergunta a você.
+          Prefere fazer à mão? Siga os passos abaixo.</p>
+      </section>
 
       <section>
         <h2><span>01</span> Rode o Sentinela</h2>
