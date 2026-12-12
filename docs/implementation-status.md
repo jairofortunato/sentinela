@@ -130,3 +130,17 @@ Cargas que não fecham a contagem são gravadas mas **não publicadas**; a anter
 - Plano Workers continua Free (Upgrade não feito).
 
 - 2026-12-10: IA ligada no site (IA_ATIVA=1, Workers AI na cota grátis). Teto de US$ 2/dia (configuracoes.orcamento_ia_usd_diario) e kill_switch_agentes; ao esgotar a cota, avisa e a busca direta segue. Teste: Içara/shows 2025 em 10 s, US$ 0,0012.
+
+## 2026-12-11 — Conferência do D1 e coleta piloto de Tubarão
+
+- O D1 remoto `sentinela` respondeu com a chave do projeto e tem 241.341 empenhos em 21 cargas publicadas de 10 municípios, ocupando cerca de 222 MB. A API pública confirmou a cobertura. Urussanga, Morro da Fumaça e Treviso seguem sem empenhos no site.
+- O D1 remoto `sentinela-registros` existe e aguarda `0001_registros.sql`. O endpoint `/api/registros/resumo` retornou HTTP 500 e há arquivos de coleta em `data/registros/` que ainda precisam ser carregados.
+- O piloto da Prefeitura de Tubarão (IBGE 4218707, consulta Betha 367574) gravou `data/seed_tubarao_betha.sql`, com 11.417 empenhos de 2025 e 14.291 de 2026. As duas contagens fecharam com a fonte. A carga foi testada em SQLite com as migrações do projeto, um cadastro temporário da cidade, chaves estrangeiras e busca textual.
+- Para incluir Tubarão no site, cadastrar o município no D1 e nos catálogos da API e da interface, dimensionar a carga e a atualização do índice para a cota do D1 e publicar. A coleta piloto ficou local.
+
+## 2026-12-12 — Primeiro lote Betha do Sul de SC no Cloudflare
+
+- Cadastradas as prefeituras de Braço do Norte, Capivari de Baixo, Maracajá e Tubarão na migração `0012_municipios_sul.sql` e no catálogo do Sentinela. Os portais e as contagens por ano estão em `docs/fontes-municipais.md`.
+- O D1 remoto recebeu 75.856 empenhos de 2025 e 2026. A carga foi feita por município, com inserção no índice de busca somente das novas linhas. As oito cargas foram publicadas após conferir no D1 as contagens, os registros únicos, os totais pagos e o índice.
+- O D1 de empenhos passou a 317.197 registros publicados de 14 municípios, em cerca de 308 MB. O banco `sentinela-registros` recebeu a migração inicial e está pronto para futuras importações.
+- O Worker foi publicado com o catálogo ampliado. A API pública confirmou os dois anos e o total de cada cidade. A busca por palavra retornou empenhos para as quatro prefeituras.
