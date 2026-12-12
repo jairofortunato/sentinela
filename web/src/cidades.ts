@@ -9,7 +9,7 @@ export type Cidade = {
   slug: string;
   nome: string;
   uf: string;
-  regiao: "AMREC" | "Capital";
+  regiao: "AMREC" | "Sul de SC" | "Capital";
   cores: [string, string, string];
   texto: string;
   bandeira: string | null; // caminho público; null = ainda sem arquivo (mostra faixas com as cores)
@@ -32,6 +32,10 @@ export const CIDADES: Cidade[] = [
   { ibge: 4217600, slug: "sideropolis", nome: "Siderópolis", uf: "SC", regiao: "AMREC", cores: ["#0093DD", "#FFFFFF", "#DA251D"], texto: "#ffffff", bandeira: "/bandeiras/sideropolis.png" },
   { ibge: 4218350, slug: "treviso", nome: "Treviso", uf: "SC", regiao: "AMREC", cores: ["#009C3B", "#FFDF00", "#ED1C24"], texto: "#ffffff", bandeira: "/bandeiras/treviso.png" },
   { ibge: 4219002, slug: "urussanga", nome: "Urussanga", uf: "SC", regiao: "AMREC", cores: ["#008000", "#FFFFFF", "#7cc47c"], texto: "#ffffff", bandeira: "/bandeiras/urussanga.png" },
+  { ibge: 4202800, slug: "braco-do-norte", nome: "Braço do Norte", uf: "SC", regiao: "Sul de SC", cores: ["#141414", "#FFFFFF", "#FFFFFF"], texto: "#ffffff", bandeira: null },
+  { ibge: 4203956, slug: "capivari-de-baixo", nome: "Capivari de Baixo", uf: "SC", regiao: "Sul de SC", cores: ["#141414", "#FFFFFF", "#FFFFFF"], texto: "#ffffff", bandeira: null },
+  { ibge: 4210407, slug: "maracaja", nome: "Maracajá", uf: "SC", regiao: "Sul de SC", cores: ["#141414", "#FFFFFF", "#FFFFFF"], texto: "#ffffff", bandeira: null },
+  { ibge: 4218707, slug: "tubarao", nome: "Tubarão", uf: "SC", regiao: "Sul de SC", cores: ["#141414", "#FFFFFF", "#FFFFFF"], texto: "#ffffff", bandeira: null },
   { ibge: 4205407, slug: "florianopolis", nome: "Florianópolis", uf: "SC", regiao: "Capital", cores: ["#E00000", "#FFFFFF", "#00A3E4"], texto: "#ffffff", bandeira: "/bandeiras/florianopolis.png" },
 ];
 

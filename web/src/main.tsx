@@ -46,7 +46,8 @@ function useRota() {
 
 function Bandeira({ c, tamanho = "m" }: { c: Cidade; tamanho?: "p" | "m" | "g" }) {
   const [falhou, setFalhou] = useState(false);
-  if (c.bandeira && !falhou) return <img className={`bandeira ${tamanho}`} src={c.bandeira} alt={`Bandeira de ${c.nome}`} onError={() => setFalhou(true)} />;
+  if (!c.bandeira) return tamanho === "p" ? <span aria-hidden="true" /> : null;
+  if (!falhou) return <img className={`bandeira ${tamanho}`} src={c.bandeira} alt={`Bandeira de ${c.nome}`} onError={() => setFalhou(true)} />;
   return (
     <span className={`bandeira ${tamanho} faixas`} role="img" aria-label={`Cores de ${c.nome}`}>
       {c.cores.map((cor, i) => <i key={i} style={{ background: cor }} />)}
@@ -101,7 +102,7 @@ function Inicio({ municipios }: { municipios: Municipio[] }) {
       <section className="capa">
         <AsciiMapa grupos={GRUPOS_AMREC} aspecto={MAPAS.amrec_aspecto} destaque={foco} />
         <div className="capa-conteudo">
-          <p className="mono">Sul de SC · AMREC</p>
+          <p className="mono">Santa Catarina</p>
           <h1>Para onde vai o dinheiro da sua cidade<span className="cursor">_</span></h1>
         </div>
       </section>

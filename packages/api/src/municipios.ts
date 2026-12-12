@@ -1,4 +1,4 @@
-/** Municípios do MVP (códigos IBGE verificados em docs/fontes-municipais.md). */
+/** Municípios disponíveis no Sentinela. A API consulta a cobertura no banco. */
 export const MUNICIPIOS_ATIVOS = [
   { ibge: 4204608, nome: "Criciúma", uf: "SC", dados: true },
   { ibge: 4205407, nome: "Florianópolis", uf: "SC", dados: true },
@@ -14,6 +14,10 @@ export const MUNICIPIOS_ATIVOS = [
   { ibge: 4211702, nome: "Orleans", uf: "SC", dados: false },
   { ibge: 4211207, nome: "Morro da Fumaça", uf: "SC", dados: false },
   { ibge: 4218350, nome: "Treviso", uf: "SC", dados: false },
+  { ibge: 4202800, nome: "Braço do Norte", uf: "SC", dados: false },
+  { ibge: 4203956, nome: "Capivari de Baixo", uf: "SC", dados: false },
+  { ibge: 4210407, nome: "Maracajá", uf: "SC", dados: false },
+  { ibge: 4218707, nome: "Tubarão", uf: "SC", dados: false },
 ] as const;
 
 /**

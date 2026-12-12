@@ -1,4 +1,4 @@
-# Fontes municipais — Criciúma e Florianópolis (SC)
+# Fontes municipais — Santa Catarina
 
 Verificado em 2026-12-02. Códigos IBGE: **Criciúma 4204608**, **Florianópolis 4205407**.
 
@@ -11,6 +11,17 @@ Verificado em 2026-12-02. Códigos IBGE: **Criciúma 4204608**, **Florianópolis
 | Florianópolis | Câmara Municipal (entidade **1018**) | e-Pública | idem | empenhos 2026 | idem |
 
 Ainda não conectados: Câmara de Criciúma (Betha `jg9kPQozoYHFBWPJJH8PTw==`), CriciúmaPrev (`xtm-oFnZ0bvw0RqYWghI0A==`), contratos/licitações via PNCP.
+
+## Expansão Betha no Sul de SC
+
+Consultas de empenhos das prefeituras verificadas em 2026-12-11. Cada ano foi conferido pelo total de registros únicos informado pela Betha.
+
+| Município | IBGE | Portal Betha | Consulta | 2025 | 2026 |
+|---|---:|---|---:|---:|---:|
+| Braço do Norte | 4202800 | `t8tRxaCxnprOrx3wT4j9Rg==` | 83101 | 10.686 | 10.647 |
+| Capivari de Baixo | 4203956 | `WoX7ri29kYSfRHb2NutHSA==` | 43606 | 8.387 | 8.269 |
+| Maracajá | 4210407 | `u2u6LKMwHbA9G1EAo4nZCA==` | 66559 | 6.437 | 5.722 |
+| Tubarão | 4218707 | `1LgSJKOS-4yIyqEJei_FhA==` | 367574 | 11.417 | 14.291 |
 
 ## Pegadinhas por fonte
 
